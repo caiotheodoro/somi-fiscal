@@ -123,7 +123,7 @@ class PrivateMarks(TempRoot):
         self.write("public/data/leak.json", json.dumps({"split": "test_frozen", "task_id": "test_frozen-001"}))
         findings, _ = marks.run(self.root)
         got = errors(findings)
-        self.assertIn("private.mark.avenza", got)
+        self.assertIn("private.mark.avenza", rules(findings, "warning"))
         self.assertIn("identity.cnpj-outside-synthetic-block", got)
         self.assertIn("private.heldout-split", got)
         for f in findings:

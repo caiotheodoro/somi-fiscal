@@ -32,6 +32,28 @@ export type ProofDagExplorerProps = {
   className?: string;
 };
 
+/**
+ * Shown only when the row's coverage label for post-2026 reference rates is the
+ * "estimated" one. It restates the label; it adds no rate, date or legal claim.
+ */
+const ESTIMATED_RATES_NOTE =
+  "Esta linha usa alíquotas de referência estimadas para depois de 2026. São estimativas, não alíquotas " +
+  "fixadas em lei. Os passos mostram a conta feita com elas; se as alíquotas definitivas forem outras, " +
+  "os valores mudam.";
+
+const NOTES_TITLE = "Como ler esta prova";
+const NOTE_VERBATIM =
+  "Citações, fórmulas e valores são exibidos como a engine contabench os emitiu, sem arredondamento: " +
+  "as casas decimais de cada valor são as da engine. A interface não soma, não arredonda e não recalcula.";
+const NOTE_LINKS_INFERRED =
+  "Os vínculos entre passos são inferidos pela interface quando um valor de entrada é idêntico a uma " +
+  "saída anterior; a engine emite a ordem, não as arestas. Valores iguais podem coincidir sem que um " +
+  "passo dependa do outro.";
+const NOTE_NO_LINKS = "A engine emite a ordem dos passos, não arestas entre eles.";
+const NOTE_STEP_LABELS =
+  "A engine rotula a cobertura por linha. A associação de um rótulo a cada passo é feita pela interface, " +
+  "pela regra citada; passos sem associação aparecem sem rótulo.";
+
 const TONE_CLASS: Record<CoverageBadge["tone"], string> = {
   verified: styles.toneVerified,
   own_model: styles.toneOwnModel,
@@ -111,7 +133,7 @@ function StepDetail({
   return (
     <div className={styles.detail}>
       <header className={styles.detailHeader}>
-        <p className={styles.eyebrow}>
+        <p className={styles.stepPosition}>
           Passo {node.index + 1} de {total} · {SCOPE_LABEL[node.scope]}
         </p>
         <H className={styles.ruleId}>{step.rule_id}</H>
@@ -217,6 +239,10 @@ export function ProofDagExplorer({
   const graph = useMemo(() => buildProofGraph(steps, coverage), [steps, coverage]);
   const { nodes } = graph;
   const badges = useMemo(() => rowBadges(coverage), [coverage]);
+  // Driven by the row's own coverage label, never by the year or by a rule id.
+  const usesEstimatedRates = badges.some(
+    (b) => b.field === "post_2026_reference_rates" && b.tone === "estimated",
+  );
 
   const clamp = useCallback(
     (i: number) => Math.min(Math.max(0, Number.isFinite(i) ? Math.trunc(i) : 0), Math.max(0, nodes.length - 1)),
@@ -281,7 +307,13 @@ export function ProofDagExplorer({
   };
 
   return (
-    <section className={[styles.root, className].filter(Boolean).join(" ")} aria-labelledby={titleId}>
+    <section
+      className={[styles.root, className].filter(Boolean).join(" ")}
+      aria-labelledby={titleId}
+      data-testid="proof-dag"
+      data-proof-steps={nodes.length}
+      data-proof-estimated-rates={usesEstimatedRates ? "true" : "false"}
+    >
       <header className={styles.header}>
         <div className={styles.titleRow}>
           <H id={titleId} className={styles.title}>
@@ -307,6 +339,11 @@ export function ProofDagExplorer({
           <p className={styles.scopeNote}>
             <strong>Escopo: </strong>
             {coverage.scope_note}
+          </p>
+        ) : null}
+        {usesEstimatedRates ? (
+          <p className={styles.estimateNote} role="note" data-testid="proof-estimate-note">
+            {ESTIMATED_RATES_NOTE}
           </p>
         ) : null}
       </header>
@@ -366,7 +403,7 @@ export function ProofDagExplorer({
                         onKeyDown={(e) => onItemKeyDown(e, node.index)}
                       >
                         <span className={styles.stepIndex} aria-hidden="true">
-                          {node.index + 1}
+                          {String(node.index + 1).padStart(2, "0")}
                         </span>
                         <span className={styles.stepText}>
                           <span className={styles.srOnly}>Passo {node.index + 1}: </span>
@@ -451,15 +488,23 @@ export function ProofDagExplorer({
             )}
           </div>
 
-          <p className={styles.footnote}>
-            Citações, fórmulas e valores são exibidos como a engine contabench os emitiu, sem arredondamento.
-            {graph.links.length > 0
-              ? " Os vínculos entre passos são inferidos pela interface quando um valor de entrada é idêntico a uma saída anterior; a engine emite a ordem, não as arestas."
-              : " A engine emite a ordem dos passos, não arestas entre eles."}
-            {graph.rejected > 0
-              ? ` ${graph.rejected} ${graph.rejected === 1 ? "item fora do formato esperado foi omitido" : "itens fora do formato esperado foram omitidos"}.`
-              : ""}
-          </p>
+          <div className={styles.readingNotes} role="note" aria-label={NOTES_TITLE} data-testid="proof-reading-notes">
+            <p className={styles.notesTitle}>{NOTES_TITLE}</p>
+            <ul className={styles.noteList}>
+              <li>{NOTE_VERBATIM}</li>
+              <li>{graph.links.length > 0 ? NOTE_LINKS_INFERRED : NOTE_NO_LINKS}</li>
+              {coverage ? <li>{NOTE_STEP_LABELS}</li> : null}
+              {graph.rejected > 0 ? (
+                <li>
+                  {graph.rejected}{" "}
+                  {graph.rejected === 1
+                    ? "item fora do formato esperado foi omitido"
+                    : "itens fora do formato esperado foram omitidos"}
+                  , sem tentativa de reparo.
+                </li>
+              ) : null}
+            </ul>
+          </div>
         </>
       )}
     </section>

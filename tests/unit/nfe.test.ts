@@ -12,8 +12,8 @@
  *  - Synthetic data only. CNPJs are in the reserved 99.xxx.xxx block.
  *  - No tax is computed or asserted. Amounts are compared as DECLARED strings;
  *    contabench is the only tax engine.
- *  - `it.fails` marks a KNOWN GAP between the implementation and the threat
- *    model. Such a test goes red the day the gap is closed: flip it to `it`.
+ *  - Tests named "closed gap" were `it.fails` markers in the first pass; the
+ *    implementation now meets them and they are ordinary assertions.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -151,6 +151,7 @@ function toDom(node: XNode): DomNodeLike {
     nodeType: 1,
     nodeName: `ns:${node.name}`,
     localName: node.name,
+    namespaceURI: node.ns,
     childNodes: kids,
     attributes: [{ name: "xmlns", value: "urn:x" }, ...Object.keys(node.attrs).map((k) => ({ name: k, value: node.attrs[k] }))],
   };
@@ -354,6 +355,7 @@ describe("malformed and non-NF-e input is rejected with a fixed code", () => {
     ["XML declaration with unknown pseudo-attribute", `<?xml version="1.0" foo="bar"?>${mini()}`, "MALFORMED"],
     ["XML declaration without version", `<?xml encoding="UTF-8"?>${mini()}`, "MALFORMED"],
     ["XML declaration with version 2.0", `<?xml version="2.0"?>${mini()}`, "MALFORMED"],
+    ["XML declaration with version 1.1", `<?xml version="1.1" encoding="UTF-8"?>${mini()}`, "MALFORMED"],
     ["XML declaration with mismatched quotes", `<?xml version="1.0'?>${mini()}`, "MALFORMED"],
     ["binary header", "MZ\u0090 this is not xml", "MALFORMED"],
     ["PDF header", "%PDF-1.7 not xml", "MALFORMED"],
@@ -368,12 +370,13 @@ describe("malformed and non-NF-e input is rejected with a fixed code", () => {
     ["infNFe as root", `${DECL}<infNFe><ide><mod>55</mod></ide><det nItem="1"/></infNFe>`, "NOT_NFE"],
     ["NFe without infNFe (TM 8.4)", `${DECL}<NFe xmlns="${NS}"/>`, "NOT_NFE"],
     ["nfeProc without NFe", `${DECL}<nfeProc xmlns="${NS}"><protNFe/></nfeProc>`, "NOT_NFE"],
-    ["NFe buried too deep in nfeProc", `${DECL}<nfeProc><a><b>${mini()}</b></a></nfeProc>`, "NOT_NFE"],
-    ["NFe without ide/mod", `${DECL}<NFe><infNFe><det nItem="1"/></infNFe></NFe>`, "NOT_NFE"],
-    ["NFe without items", `${DECL}<NFe><infNFe><ide><mod>55</mod></ide></infNFe></NFe>`, "NOT_NFE"],
-    ["two infNFe in one NFe (TM 8.4)", `${DECL}<NFe><infNFe/><infNFe/></NFe>`, "MALFORMED"],
-    ["batch with two notes", `${DECL}<enviNFe>${mini()}${mini()}</enviNFe>`, "MULTIPLE_NFE"],
-    ["nfeProc wrapping two notes", `${DECL}<nfeProc>${mini()}${mini()}</nfeProc>`, "MULTIPLE_NFE"],
+    ["NFe buried too deep in nfeProc", `${DECL}<nfeProc xmlns="${NS}"><a><b>${mini()}</b></a></nfeProc>`, "NOT_NFE"],
+    ["NFe without ide/mod", `${DECL}<NFe xmlns="${NS}"><infNFe><det nItem="1"/></infNFe></NFe>`, "NOT_NFE"],
+    ["NFe without items", `${DECL}<NFe xmlns="${NS}"><infNFe><ide><mod>55</mod></ide></infNFe></NFe>`, "NOT_NFE"],
+    ["two infNFe in one NFe (TM 8.4)", `${DECL}<NFe xmlns="${NS}"><infNFe/><infNFe/></NFe>`, "MALFORMED"],
+    ["two infNFe in the NFe of an nfeProc", `${DECL}<nfeProc xmlns="${NS}">${mini().replace("</NFe>", "<infNFe/></NFe>")}</nfeProc>`, "MALFORMED"],
+    ["batch with two notes", `${DECL}<enviNFe xmlns="${NS}">${mini()}${mini()}</enviNFe>`, "MULTIPLE_NFE"],
+    ["nfeProc wrapping two notes", `${DECL}<nfeProc xmlns="${NS}">${mini()}${mini()}</nfeProc>`, "MULTIPLE_NFE"],
     ["CT-e model 57", doc({ mod: "57" }), "UNSUPPORTED_MODEL"],
     ["model 01", doc({ mod: "01" }), "UNSUPPORTED_MODEL"],
     ["model with trailing junk", doc({ mod: "55x" }), "UNSUPPORTED_MODEL"],
@@ -396,17 +399,23 @@ describe("malformed and non-NF-e input is rejected with a fixed code", () => {
     expect(parseNfeBytes("<NFe/>" as unknown as Uint8Array).ok).toBe(false);
   });
 
-  // KNOWN GAP: parseNfeBytes dereferences its argument before validating it. Not reachable through
-  // readNfeFile (which always passes a Uint8Array), but the entry point is exported.
-  it.fails("GAP: parseNfeBytes(null) returns a coded rejection instead of throwing", () => {
-    expect(parseNfeBytes(null as unknown as Uint8Array).ok).toBe(false);
+  it("closed gap: the byte and file entry points return a coded rejection for any non-Uint8Array or null options", async () => {
+    const misuse: unknown[] = [null, undefined, 42, "<NFe/>", {}, { byteLength: 3 }, [60, 97, 47, 62], new ArrayBuffer(4), new Uint16Array(4), new DataView(new ArrayBuffer(4))];
+    for (const m of misuse) expect(code(parseNfeBytes(m as Uint8Array)), String(m)).toBe("READ_FAILED");
+    const nil = null as unknown as undefined;
+    expect(code(parseNfeBytes(enc.encode(doc()), nil))).toBe("OK");
+    expect(code(parseNfeXml(doc(), nil))).toBe("OK");
+    expect(code(parseNfeXml(doc(), 7 as unknown as undefined))).toBe("OK");
+    expect(code(await readNfeFile({ size: 0, arrayBuffer: async () => new ArrayBuffer(0) }, nil))).toBe("EMPTY");
+    // A subclass instance (Node's Buffer) is a Uint8Array and is accepted.
+    expect(code(parseNfeBytes(Buffer.from(doc(), "utf8"), { crossCheck: "scanner" }))).toBe("OK");
   });
 
   it("every error message is a constant pt-BR sentence with no markup (C9)", () => {
     const codes: NfeErrorCode[] = [
       "EMPTY", "TOO_LARGE", "FILE_TYPE", "READ_FAILED", "FORBIDDEN_DTD", "FORBIDDEN_ENTITY", "FORBIDDEN_PI", "FORBIDDEN_ENCODING",
       "FORBIDDEN_CHAR", "FORBIDDEN_XINCLUDE", "MALFORMED", "LIMIT_DEPTH", "LIMIT_NODES", "LIMIT_ATTRS", "LIMIT_ITEMS", "NOT_NFE",
-      "MULTIPLE_NFE", "UNSUPPORTED_MODEL", "PARSER_DISAGREEMENT",
+      "MULTIPLE_NFE", "UNSUPPORTED_MODEL", "PARSER_DISAGREEMENT", "WRONG_NAMESPACE", "DUPLICATE_ELEMENT",
     ];
     const seen = new Set<string>();
     for (const c of codes) {
@@ -563,6 +572,9 @@ describe("C2 — oversize and resource-exhaustion input", () => {
   it("parses a 990-item realistic document within a generous bound", () => {
     const one = /<det nItem="1">[\s\S]*?<\/det>/.exec(NFE55)![0];
     const xml = NFE55.replace(/<det nItem="2">[\s\S]*?<\/det>/, "").replace(one, one.repeat(990));
+    // Evidence for keeping the 2 MiB default: this layout-maximum note does not fit in 1 MiB.
+    expect(enc.encode(xml).byteLength).toBeGreaterThan(1_048_576);
+    expect(code(parse(xml, { maxBytes: 1_048_576 }))).toBe("TOO_LARGE");
     expect(enc.encode(xml).byteLength).toBeLessThan(DEFAULT_LIMITS.maxBytes);
     const t0 = performance.now();
     const r = ok(parse(xml));
@@ -894,17 +906,30 @@ describe("C7 — masking: identifiers never leave the parser", () => {
       }
     });
 
-    // KNOWN GAP (reported in swarm/wiki/nfe-tests.md): the digit-run rule starts at 11 digits,
-    // so a 10-digit landline with area code written in a product description survives.
-    it.fails("GAP: a 10-digit phone number in xProd is masked", () => {
-      expect(scrubFreeText("FONE 1130000000 FIM")).not.toContain("1130000000");
+    it("closed gap: phone numbers, CEPs and other 8+ digit runs are masked", () => {
+      expect(scrubFreeText("FONE 1130000000 FIM")).toBe("FONE [número omitido] FIM");
+      expect(scrubFreeText("tel (11) 3000-0000")).toBe("tel [número omitido]");
+      expect(scrubFreeText("cel (11) 9 8888-7777 ok")).toBe("cel [número omitido] ok");
+      expect(scrubFreeText("+55 11 98888-7777")).toBe("+[número omitido]");
+      expect(scrubFreeText("fixo 3000-0000")).toBe("fixo [número omitido]");
+      expect(scrubFreeText("CEP 01310-100")).toBe("CEP [número omitido]");
+      expect(scrubFreeText("CEP 01310100")).toBe("CEP [número omitido]");
+      for (const s of ["FONE 1130000000", "(11)30000000", "11 3000 0000", "11.3000.0000", "3000-0000", "98888-7777"]) {
+        expect(scrubFreeText(`a ${s} b`), s).not.toMatch(/[0-9]{4}/);
+      }
     });
-    it.fails("GAP: a punctuated landline in xProd is masked", () => {
-      expect(scrubFreeText("tel (11) 3000-0000")).not.toMatch(/3000-0000/);
+    it("ordinary short numbers in a description survive the scrub", () => {
+      for (const s of ["PARAFUSO M8 X 50 MM", "CABO 2 X 1,5 MM 100 M", "LOTE 1234567", "CX C/ 12 UN 500 ML", "TINTA 18 L REF 4521", "ACO 1020 3/4 POL"]) {
+        expect(scrubFreeText(s), s).toBe(s);
+      }
     });
-    // KNOWN GAP: the e-mail rule lets the first match swallow ",c", leaving "@d.example" behind.
-    it.fails("GAP: a comma-separated e-mail list leaves no domain behind", () => {
-      expect(scrubFreeText("dois a@b.example,c@d.example")).not.toContain("d.example");
+    it("closed gap: every address in an e-mail list is masked, whatever separates them", () => {
+      expect(scrubFreeText("dois a@b.example,c@d.example")).toBe("dois [e-mail omitido],[e-mail omitido]");
+      for (const sep of [",", ";", ", ", "; ", " ", "/", ":"]) {
+        const out = scrubFreeText(`x a@b.example${sep}c@d.example y`)!;
+        expect(out, sep).not.toMatch(/example|@/);
+      }
+      expect(scrubFreeText("<a@b.example> (c@d.example) [e@f.example] \"g@h.example\"")).not.toMatch(/example|@/);
     });
   });
 
@@ -915,9 +940,12 @@ describe("C7 — masking: identifiers never leave the parser", () => {
     expect(typeof r.summary.items[0].xProd).toBe("string");
   });
 
-  // KNOWN GAP: a lone UTF-16 surrogate in a pasted string is not an XML character but is accepted.
-  it.fails("GAP: lone surrogates in pasted text are rejected", () => {
-    expect(code(parse(doc({ xProd: "A\uD800B" })))).toBe("FORBIDDEN_CHAR");
+  it("closed gap: lone surrogates in pasted text are rejected; well-formed pairs are kept", () => {
+    for (const bad of ["A\uD800B", "A\uDC00B", "\uDC00", "A\uD800", "\uD800\uD800\uDC00", "\uD83D\uDE00\uDE00", "\uDE00\uD83D"]) {
+      expect(code(parse(doc({ xProd: bad }))), JSON.stringify(bad)).toBe("FORBIDDEN_CHAR");
+    }
+    expect(code(parse(`${doc()}\uD800`))).toBe("FORBIDDEN_CHAR");
+    expect(xProdOf(parse(doc({ xProd: "A\uD83D\uDE00B\uD83D\uDE00" })))).toBe("A\uD83D\uDE00B\uD83D\uDE00");
   });
 });
 
@@ -974,23 +1002,134 @@ describe("C6 — allow-list extraction", () => {
     expect(Object.keys(tree.attrs).sort()).toEqual(["__proto__", "constructor", "hasOwnProperty"]);
   });
 
-  it("a second, conflicting copy of a group does not override the first", () => {
-    // Signature-wrapping style: append a decoy group after the real one.
-    const r = ok(parse(NFE55.replace("</ide>", "</ide><ide><mod>65</mod><tpAmb>1</tpAmb></ide>").replace("<total>", "<total><ICMSTot><vNF>1.00</vNF></ICMSTot></total><total>")));
-    expect(r.summary.model).toBe("55");
-    expect(r.summary.tpAmb).toBe("2");
-    expect(r.summary.totals.vNF).toBe("1.00");
-    // The first `total` wins too, and the mismatch against the items is surfaced, not hidden.
-    expect(r.warnings.some((w) => w.code === "TOTAL_MISMATCH") || r.summary.totals.vProd === null).toBe(true);
+  it("a repeated element that the layout allows once rejects the document (no first-wins, no last-wins)", () => {
+    // Signature-wrapping style: a decoy copy placed before or after the real one.
+    const dup: [string, string][] = [
+      ["ide after", NFE55.replace("</ide>", "</ide><ide><mod>65</mod><tpAmb>1</tpAmb></ide>")],
+      ["ide before", NFE55.replace("<ide>", "<ide><mod>65</mod></ide><ide>")],
+      ["total", NFE55.replace("<total>", "<total><ICMSTot><vNF>1.00</vNF></ICMSTot></total><total>")],
+      ["ICMSTot", NFE55.replace("<ICMSTot>", "<ICMSTot><vNF>1.00</vNF></ICMSTot><ICMSTot>")],
+      ["emit", NFE55.replace("<emit>", "<emit><CRT>1</CRT></emit><emit>")],
+      ["dest", NFE55.replace("<dest>", "<dest><CPF>11144477735</CPF></dest><dest>")],
+      ["leaf mod", NFE55.replace("<mod>55</mod>", "<mod>55</mod><mod>65</mod>")],
+      ["leaf vNF", NFE55.replace("<vNF>", "<vNF>1.00</vNF><vNF>")],
+      ["leaf CNPJ", NFE55.replace("<CNPJ>", "<CNPJ>99000123000190</CNPJ><CNPJ>")],
+      ["prod", NFE55.replace("<prod>", "<prod><vProd>1.00</vProd></prod><prod>")],
+      ["imposto", NFE55.replace("<imposto>", "<imposto/><imposto>")],
+      ["two ICMS variants", NFE55.replace("<ICMS00>", "<ICMS20><vICMS>0.00</vICMS></ICMS20><ICMS00>")],
+      ["Signature", NFE55.replace("<Signature ", `<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"/><Signature `)],
+      ["protNFe", NFE55.replace("<protNFe", `<protNFe><infProt><cStat>100</cStat></infProt></protNFe><protNFe`)],
+    ];
+    for (const [name, xml] of dup) {
+      expect(xml, name).not.toBe(NFE55);
+      expect(parse(xml), name).toEqual({ ok: false, error: { code: "DUPLICATE_ELEMENT", message: messageFor("DUPLICATE_ELEMENT") } });
+    }
   });
 
-  // KNOWN GAP vs threat model C5 / TM 8.4 ("wrong namespace: rejected"): the scanner drops
-  // namespaces, so the NF-e namespace is not required.
-  it.fails("GAP (C5): a document in a foreign namespace is rejected", () => {
-    expect(parse(doc({ ns: "urn:evil" })).ok).toBe(false);
-  });
-  it.fails("GAP (C5): a document with no namespace is rejected", () => {
-    expect(parse(doc({ ns: null })).ok).toBe(false);
+  describe("C5 — namespace", () => {
+    const wrong = { ok: false, error: { code: "WRONG_NAMESPACE", message: messageFor("WRONG_NAMESPACE") } };
+
+    it("closed gap: a document in a foreign namespace, or in none, is rejected (TM 8.4)", () => {
+      expect(parse(doc({ ns: "urn:evil" }))).toEqual(wrong);
+      expect(parse(doc({ ns: null }))).toEqual(wrong);
+      for (const ns of ["http://www.portalfiscal.inf.br/nfe/", "HTTP://WWW.PORTALFISCAL.INF.BR/NFE", "http://www.portalfiscal.inf.br/cte", "https://www.portalfiscal.inf.br/nfe", "http://www.portalfiscal.inf.br/nfe#"]) {
+        expect(code(parse(doc({ ns }))), ns).toBe("WRONG_NAMESPACE");
+      }
+      expect(code(parse(`${DECL}<nfeProc>${mini()}</nfeProc>`))).toBe("WRONG_NAMESPACE");
+      expect(code(parse(`${DECL}<x:NFe xmlns:x="urn:evil" xmlns="${NS}"><infNFe/></x:NFe>`))).toBe("WRONG_NAMESPACE");
+      // Default namespace switched off on the root.
+      expect(code(parse(`${DECL}<NFe xmlns=""><infNFe/></NFe>`))).toBe("WRONG_NAMESPACE");
+    });
+
+    it("the namespace is resolved, not pattern-matched: any prefix bound to the NF-e namespace works", () => {
+      const base = ok(parse(NFE55)).summary;
+      const prefixed = NFE55.replace(/<(\/?)(?!\?|!)([A-Za-z])/g, "<$1nfe:$2").replace(/ xmlns="http:\/\/www\.portalfiscal\.inf\.br\/nfe"/g, ` xmlns:nfe="${NS}"`).replace(/<nfe:Signature xmlns=/, "<nfe:Signature xmlns:nfe=");
+      expect(prefixed).toContain("<nfe:infNFe ");
+      expect(ok(parse(prefixed)).summary).toEqual(base);
+      // Declaration after other attributes, single quotes, entity-encoded URI, redundant redeclaration.
+      expect(code(parse(`${DECL}<NFe versao="4.00" xmlns='${NS}'>${mini().replace(/^<NFe[^>]*>/, "")}`))).toBe("OK");
+      expect(code(parse(doc().replace(`xmlns="${NS}"`, `xmlns="http://www.portalfiscal.inf.br&#47;nfe"`)))).toBe("OK");
+      expect(code(parse(doc().replace("<infNFe ", `<infNFe xmlns="${NS}" `)))).toBe("OK");
+    });
+
+    it("elements outside the NF-e namespace are invisible to the extractor", () => {
+      const evil = (tag: string, body: string) => `<${tag} xmlns="urn:evil">${body}</${tag}>`;
+      // A foreign-namespace NFe inside a genuine envelope is not a note.
+      expect(code(parse(`${DECL}<nfeProc xmlns="${NS}">${mini({ ns: "urn:evil" })}</nfeProc>`))).toBe("NOT_NFE");
+      expect(code(parse(`${DECL}<nfeProc xmlns="${NS}">${mini({ ns: "urn:evil" })}${mini()}</nfeProc>`))).toBe("OK");
+      expect(code(parse(`${DECL}<NFe xmlns="${NS}"><infNFe xmlns="urn:evil"><ide><mod>55</mod></ide><det nItem="1"/></infNFe></NFe>`))).toBe("NOT_NFE");
+      // Foreign decoys next to the real groups neither override them nor count as duplicates.
+      const r = ok(parse(doc({
+        ide: "<tpAmb>2</tpAmb>",
+        inf: `${evil("ide", "<mod>65</mod><tpAmb>1</tpAmb>")}${evil("emit", "<CPF>11144477735</CPF>")}<x:det xmlns:x="urn:evil" nItem="9"><x:prod><x:vProd>9.99</x:vProd></x:prod></x:det>`,
+        prod: `${evil("vProd", "9.99")}${evil("xProd", "DECOY")}`,
+        after: `${evil("total", "<ICMSTot><vNF>9.99</vNF></ICMSTot>")}<total><ICMSTot><vNF>1.00</vNF></ICMSTot></total>`,
+      })));
+      expect(r.summary.model).toBe("55");
+      expect(r.summary.tpAmb).toBe("2");
+      expect(r.summary.emit.idKind).toBe("NONE");
+      expect(r.summary.items).toHaveLength(1);
+      expect(r.summary.totals.vNF).toBe("1.00");
+      expect(JSON.stringify(r)).not.toMatch(/9\.99|DECOY/);
+      // A leaf moved out of the namespace is simply absent.
+      expect(ok(parse(doc({ after: `<total><ICMSTot><vNF xmlns="">5.00</vNF></ICMSTot></total>` }))).summary.totals.vNF).toBeNull();
+    });
+
+    it("Signature counts only in the XML-DSig namespace", () => {
+      expect(ok(parse(NFE55)).summary.signaturePresent).toBe(true);
+      expect(ok(parse(doc({ after: "<Signature/>" }))).summary.signaturePresent).toBe(false);
+      expect(ok(parse(doc({ after: `<Signature xmlns="urn:evil"/>` }))).summary.signaturePresent).toBe(false);
+      expect(ok(parse(doc({ after: `<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"/>` }))).summary.signaturePresent).toBe(false);
+      const signed = `${DECL}${mini().replace("</NFe>", `<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"/></NFe>`)}`;
+      expect(ok(parse(signed)).summary.signaturePresent).toBe(true);
+    });
+
+    it("namespaced attributes are not data and cannot shadow the plain ones", () => {
+      const key = "35260699000123000190550010000012341123456780";
+      const other = "41260699000123000190650010000012341123456780";
+      const r = ok(parse(doc({ infAttrs: ` Id="NFe${key}" x:Id="NFe${other}" x:versao="9.99" xmlns:x="urn:evil"` })));
+      expect(r.summary.accessKeyMasked).toBe(maskAccessKey(key));
+      expect(r.summary.layoutVersion).toBe("4.00");
+      const r2 = ok(parse(doc({ prod: "" }).replace(`<det nItem="1">`, `<det x:nItem="7" xmlns:x="urn:evil">`)));
+      expect(r2.summary.items[0].nItem).toBeNull();
+      const tree = scanXml(`<a xmlns="urn:a" xmlns:p="urn:p" p:k="1" k="2" xml:lang="pt"><p:b/><c xmlns=""/></a>`, resolveLimits());
+      expect(Object.keys(tree.attrs)).toEqual(["k"]);
+      expect([tree.ns, tree.children[0].ns, tree.children[1].ns]).toEqual(["urn:a", "urn:p", null]);
+    });
+
+    it("namespace well-formedness errors are MALFORMED", () => {
+      const bad: [string, string][] = [
+        ["unbound element prefix", `<x:NFe xmlns="${NS}"/>`],
+        ["unbound attribute prefix", `<NFe xmlns="${NS}" x:a="1"/>`],
+        ["prefix used outside the scope that declared it", `<NFe xmlns="${NS}"><a xmlns:x="urn:x"/><x:b/></NFe>`],
+        ["prefix undeclared with an empty URI", `<NFe xmlns="${NS}" xmlns:x=""/>`],
+        ["xmlns prefix declared", `<NFe xmlns="${NS}" xmlns:xmlns="urn:x"/>`],
+        ["xmlns used as element prefix", `<xmlns:NFe xmlns="${NS}"/>`],
+        ["xml prefix rebound", `<NFe xmlns="${NS}" xmlns:xml="urn:x"/>`],
+        ["xml namespace bound to another prefix", `<NFe xmlns="${NS}" xmlns:x="http://www.w3.org/XML/1998/namespace"/>`],
+        ["xmlns namespace as default", `<NFe xmlns="http://www.w3.org/2000/xmlns/"/>`],
+        ["two prefixes, same namespace, same attribute", `<NFe xmlns="${NS}" xmlns:p="urn:x" xmlns:q="urn:x" p:a="1" q:a="2"/>`],
+        ["duplicate default declaration", `<NFe xmlns="${NS}" xmlns="urn:evil"/>`],
+        ["oversized namespace URI", `<NFe xmlns="${NS}${"a".repeat(300)}"/>`],
+      ];
+      for (const [name, xml] of bad) expect(code(parse(`${DECL}${xml}`)), name).toBe("MALFORMED");
+    });
+
+    it("the DOM cross-check sees namespaces too: a parser that reports another namespace is a disagreement or a rejection", () => {
+      const relabel = (pred: (el: DomNodeLike) => boolean, ns: string | null) => (el: DomNodeLike) => {
+        const walk = (n: DomNodeLike) => {
+          if (n.nodeType === 1 && pred(n)) n.namespaceURI = ns;
+          for (let k = 0; k < n.childNodes.length; k++) walk(n.childNodes[k]);
+        };
+        walk(el);
+      };
+      const run = (m: (el: DomNodeLike) => void) => code(parseNfeXml(NFE55, { crossCheck: fakeDom(undefined, {}, m) }));
+      expect(run(relabel(() => true, null))).toBe("WRONG_NAMESPACE");
+      expect(run(relabel((n) => n.localName === "infNFe", "urn:evil"))).toBe("NOT_NFE");
+      expect(run(relabel((n) => n.localName === "vNF", "urn:evil"))).toBe("PARSER_DISAGREEMENT");
+      expect(run(relabel((n) => n.localName === "Signature", NS))).toBe("PARSER_DISAGREEMENT");
+      expect(run(relabel((n) => n.localName === "xNome", "urn:evil"))).toBe("OK");
+    });
   });
 });
 
@@ -1026,11 +1165,11 @@ describe("extraction — declared values only, as exact strings", () => {
   });
 
   it("values are strings exactly as declared — no number coercion, no rounding", () => {
-    const tricky = ok(parse(doc({ prod: "<qCom>0.1000</qCom><vUnCom>0.3000000000</vUnCom>", after: "<total><ICMSTot><vNF>000123.40</vNF><vProd>999999999999999.99</vProd></ICMSTot></total>" })));
+    const tricky = ok(parse(doc({ prod: "<qCom>0.1000</qCom><vUnCom>0.3000000000</vUnCom>", after: "<total><ICMSTot><vNF>000123.40</vNF><vProd>9999999999999.99</vProd></ICMSTot></total>" })));
     expect(tricky.summary.items[0].qCom).toBe("0.1000");
     expect(tricky.summary.items[0].vUnCom).toBe("0.3000000000");
     expect(tricky.summary.totals.vNF).toBe("000123.40");
-    expect(tricky.summary.totals.vProd).toBe("999999999999999.99");
+    expect(tricky.summary.totals.vProd).toBe("9999999999999.99");
     const walk = (v: unknown, path: string): void => {
       if (typeof v === "number") expect(path).toMatch(/\.nItem$/);
       else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
@@ -1060,7 +1199,7 @@ describe("extraction — declared values only, as exact strings", () => {
       expect(code(parse(`${DECL}<${root} xmlns="${NS}" versao="4.00">${inner}</${root}>`)), root).toBe("OK");
     }
     expect(code(parse(inner))).toBe("OK");
-    expect(code(parse(`${DECL}<nfeProc><lote>${inner}</lote></nfeProc>`))).toBe("OK");
+    expect(code(parse(`${DECL}<nfeProc xmlns="${NS}"><lote>${inner}</lote></nfeProc>`))).toBe("OK");
   });
 
   it("accepts the XML features a real NF-e may use", () => {
@@ -1102,7 +1241,7 @@ describe("field validation — out-of-format values are dropped, never coerced (
   });
 
   it("accepts the numeric shapes the layout uses", () => {
-    for (const good of ["0", "0.00", "1", "1.5", "60000.00", "600.0000000000", "999999999999999.99"]) {
+    for (const good of ["0", "0.00", "1", "1.5", "60000.00", "600.0000000000", "9999999999999.99"]) {
       const r = ok(parse(doc().replace("<vProd>1.00</vProd>", `<vProd>${good}</vProd>`)));
       expect(r.summary.items[0].vProd, good).toBe(good);
     }
@@ -1344,13 +1483,16 @@ describe("decimal helpers — exact, string-based, no floats", () => {
     expect(toCentavos("0.10")! + toCentavos("0.20")!).toBe(BigInt(30));
     expect(toCentavos("1")).toBe(BigInt(100));
     expect(toCentavos("1.5")).toBe(BigInt(150));
-    expect(toCentavos("999999999999999.99")).toBe(BigInt("99999999999999999"));
+    expect(toCentavos("9999999999999.99")).toBe(BigInt("999999999999999"));
+    // 14+ integer digits are outside the layout's widest amount type (13v2) and are refused.
+    expect(toCentavos("10000000000000.00")).toBeNull();
+    expect(toCentavos("999999999999999.99")).toBeNull();
     for (const bad of ["1.005", "-1.00", "1,00", "", " 1.00", "1e2", ".5", "1.", "1234567890123456", null, undefined]) expect(toCentavos(bad), String(bad)).toBeNull();
     expect(fromCentavos(BigInt(0))).toBe("0.00");
     expect(fromCentavos(BigInt(5))).toBe("0.05");
     expect(fromCentavos(BigInt(-5))).toBe("-0.05");
     expect(fromCentavos(BigInt(123456))).toBe("1234.56");
-    expect(fromCentavos(sumCentavos(["0.10", "0.20", "999999999999999.99"])!)).toBe("1000000000000000.29");
+    expect(fromCentavos(sumCentavos(["0.10", "0.20", "9999999999999.99"])!)).toBe("10000000000000.29");
     expect(sumCentavos([])).toBe(BigInt(0));
     expect(sumCentavos(["1.00", null])).toBeNull();
     expect(sumCentavos(["1.00", "1.001"])).toBeNull();

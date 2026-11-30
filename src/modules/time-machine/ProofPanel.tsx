@@ -56,7 +56,7 @@ export function ProofPanel({ row, engine }: ProofPanelProps) {
         <h3 id={`tm-proof-${row.year}`} className={styles.sectionTitle}>
           Prova do cálculo de {row.year}
         </h3>
-        <span className={styles.statLabel}>
+        <span className={styles.meta}>
           {steps.length} {steps.length === 1 ? "passo" : "passos"} · data-base {row.as_of}
         </span>
       </div>

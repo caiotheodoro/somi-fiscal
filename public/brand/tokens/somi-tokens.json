@@ -1,0 +1,41 @@
+{
+  "_derived_from": "brand pack tokens/tokens.json; keys brand.parent, brand.descriptor, statesEngine and motion omitted, all kept values unchanged",
+  "brand": {
+    "product": "Somi"
+  },
+  "colour": {
+    "paper": "#fffff5",
+    "ink": "#111111",
+    "red": "#ff3333",
+    "rule": "#e0e0d8",
+    "muted": "#666660"
+  },
+  "type": {
+    "family": "Satoshi",
+    "wordmark": {
+      "family": "Satoshi",
+      "weight": 500,
+      "letterSpacing": "-0.04em",
+      "case": "lowercase"
+    },
+    "display": {
+      "weight": 500,
+      "letterSpacing": "-0.04em",
+      "lineHeight": 0.94
+    },
+    "body": {
+      "weight": 400,
+      "size": 16
+    }
+  },
+  "mark": {
+    "grid": "3x3",
+    "pattern": ".x./xxx/.x.",
+    "dots": 5,
+    "aspectRatio": "1:1",
+    "viewBox": "0 0 101.88 101.88",
+    "leanDegrees": 13.5,
+    "leanPerRow": 0.24,
+    "dotDiameter": 0.83
+  }
+}

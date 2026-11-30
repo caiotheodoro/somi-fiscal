@@ -16,7 +16,12 @@ export const ARM_KEYS: readonly ArmKey[] = ["closed_book", "oracle_statute"];
 /** Status string the exporter writes for recorded (non-live) runs. */
 export const RECORDED_REPLAY_STATUS = "real_recorded_replay_runs_not_live";
 
-export type Verdict = "exact" | "off" | "abstained" | "unparseable" | "no_prediction";
+/**
+ * `exact` is the strict metric: zero centavos of error. `within_tolerance` is a
+ * non-zero error no larger than the tolerance the artifact declares; it only
+ * exists when the artifact carries a tolerance. It is never folded into `exact`.
+ */
+export type Verdict = "exact" | "within_tolerance" | "off" | "abstained" | "unparseable" | "no_prediction";
 
 const DECIMAL_RE = /^([+-]?)(\d+)(?:\.(\d{1,2}))?$/;
 
@@ -76,7 +81,11 @@ export type SideResult = {
   consistent: boolean;
 };
 
-export function evaluateSide(side: DuelSide, truth: string | null): SideResult {
+export function evaluateSide(
+  side: DuelSide,
+  truth: string | null,
+  toleranceCentavos: number | null = null,
+): SideResult {
   const predicted = parseCentavos(side.predicted_tax_brl);
   const truthCents = parseCentavos(truth);
   const recorded = parseCentavos(side.error_brl);
@@ -88,7 +97,10 @@ export function evaluateSide(side: DuelSide, truth: string | null): SideResult {
   if (!side.parsed_ok) verdict = "unparseable";
   else if (side.abstained) verdict = "abstained";
   else if (errorCentavos === null) verdict = "no_prediction";
-  else verdict = errorCentavos === 0 ? "exact" : "off";
+  else if (errorCentavos === 0) verdict = "exact";
+  else if (toleranceCentavos !== null && toleranceCentavos > 0 && Math.abs(errorCentavos) <= toleranceCentavos)
+    verdict = "within_tolerance";
+  else verdict = "off";
 
   return { verdict, errorCentavos, recomputedErrorCentavos: recomputed, consistent };
 }
@@ -97,17 +109,36 @@ export type ArmTally = Record<Verdict, number>;
 
 export type ReplayTally = { n: number } & Record<ArmKey, ArmTally>;
 
-const emptyTally = (): ArmTally => ({ exact: 0, off: 0, abstained: 0, unparseable: 0, no_prediction: 0 });
+const emptyTally = (): ArmTally => ({
+  exact: 0,
+  within_tolerance: 0,
+  off: 0,
+  abstained: 0,
+  unparseable: 0,
+  no_prediction: 0,
+});
 
-/** Counts over the replayed examples only. This is not a benchmark score. */
-export function tallyReplay(replay: Pick<DuelReplay, "examples">): ReplayTally {
+/**
+ * Counts over the replayed examples only. This is not a benchmark score.
+ * Without a tolerance, `within_tolerance` stays 0 and only the strict count is meaningful.
+ */
+export function tallyReplay(
+  replay: Pick<DuelReplay, "examples">,
+  toleranceCentavos: number | null = null,
+): ReplayTally {
   const out: ReplayTally = { n: replay.examples.length, closed_book: emptyTally(), oracle_statute: emptyTally() };
   for (const ex of replay.examples) {
     const truth = truthTaxBrl(ex);
-    for (const arm of ARM_KEYS) out[arm][evaluateSide(ex[arm], truth).verdict] += 1;
+    for (const arm of ARM_KEYS) out[arm][evaluateSide(ex[arm], truth, toleranceCentavos).verdict] += 1;
   }
   return out;
 }
+
+/** Strict count: zero centavos of error. */
+export const strictCount = (t: ArmTally): number => t.exact;
+
+/** Tolerance count: strict hits plus non-zero errors inside the declared tolerance. */
+export const toleranceCount = (t: ArmTally): number => t.exact + t.within_tolerance;
 
 export function shortHash(hash: string | null | undefined, head = 10): string {
   if (!hash) return "\u2014";

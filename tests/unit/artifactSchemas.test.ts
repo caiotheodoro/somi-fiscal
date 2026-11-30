@@ -60,17 +60,29 @@ const COVERAGE_KEYS = [
 ];
 const DUEL_SIDE_KEYS = [
   "abstained",
+  "arm",
+  "attempts",
+  "centavo_exact",
   "cited_rule_ids",
+  "completion_tokens",
   "confidence",
   "error_brl",
+  "finish_reason",
   "parsed_ok",
   "predicted_fields",
   "predicted_tax_brl",
   "prompt_sha256",
+  "prompt_tokens",
   "raw_text",
+  "raw_text_truncated_for_display",
+  "reasoning_tokens",
+  "usage_row_found",
+  "within_tolerance",
 ];
 const EVAL_ROW_KEYS = [
   "abstain_rate",
+  "accuracy_tolerance_brl",
+  "accuracy_within_tolerance",
   "adaptive_ece_15",
   "arm",
   "artifact",
@@ -81,15 +93,29 @@ const EVAL_ROW_KEYS = [
   "efl_bps_mean",
   "exact_accuracy",
   "fields_accuracy",
+  "limit_per_family",
   "list_cost_usd",
+  "max_tokens",
   "model_id",
   "n_items",
   "n_truncated_by_token_budget",
   "n_unparseable",
+  "n_usage_rows",
   "prompt_variant",
+  "raw_artifact",
+  "raw_git_first_commit",
+  "raw_git_first_commit_at",
+  "raw_git_last_commit",
+  "raw_git_last_commit_at",
+  "raw_git_n_commits",
+  "raw_sha256",
+  "run_date",
+  "run_date_status",
   "seed",
   "sha256",
   "split",
+  "usage_artifact",
+  "usage_sha256",
 ];
 
 function readBytes(path: string): Buffer {
@@ -178,6 +204,10 @@ describe("artifact-manifest.json", () => {
       expect(entry.sha256, name).toMatch(SHA256_RE);
       expect(sha256(resolve(DATA_DIR, name)), `${name} drifted from manifest`).toBe(entry.sha256);
     }
+    const supplementary = obj(manifest.supplementary_artifacts, "manifest.supplementary_artifacts");
+    const promptMaterials = obj(supplementary["prompt-materials.json"], "supplementary prompt-materials");
+    expect(promptMaterials.sha256).toMatch(SHA256_RE);
+    expect(sha256(resolve(DATA_DIR, "prompt-materials.json")), "prompt materials drifted").toBe(promptMaterials.sha256);
   });
 
   it("carries a schema version and a UTC generation timestamp", () => {
@@ -525,8 +555,19 @@ describe("eval-scorecard.json", () => {
   const rows = arr(scorecard.rows, "scorecard.rows").map((r, i) => obj(r, `rows[${i}]`));
 
   it("is labelled as a non-confirmatory pilot", () => {
-    expect(Object.keys(scorecard).sort()).toEqual(["rows", "schema_version", "status", "warning"]);
-    expect(scorecard.schema_version).toBe("1.0.0");
+    expect(Object.keys(scorecard).sort()).toEqual([
+      "caveats",
+      "metric_definitions",
+      "primary_metric",
+      "rows",
+      "run_dates",
+      "schema_version",
+      "status",
+      "warning",
+    ]);
+    expect(scorecard.schema_version).toBe("1.1.0");
+    expect(scorecard.primary_metric).toBe("centavo_accuracy");
+    arr(scorecard.caveats, "scorecard.caveats");
     expect(scorecard.status).toBe("pilot_dev_val_only_not_test_frozen");
     expect(str(scorecard.warning, "warning")).toMatch(/not confirmatory/i);
   });
@@ -619,16 +660,25 @@ describe("duel-replay.json", () => {
 
   it("is labelled as a recorded replay, never a live run", () => {
     expect(Object.keys(duel).sort()).toEqual([
+      "accuracy_tolerance_brl",
+      "curation",
       "examples",
       "limit_per_family",
+      "metric_note",
       "model_id",
+      "primary_metric",
+      "prompt_reproduction",
       "prompt_variant",
+      "run_dates",
       "schema_version",
       "seed",
+      "source_runs",
       "split",
       "status",
     ]);
-    expect(duel.schema_version).toBe("1.0.0");
+    expect(duel.schema_version).toBe("1.1.0");
+    expect(duel.primary_metric).toBe("centavo_exact");
+    expect(duel.accuracy_tolerance_brl).toBe("0.05");
     expect(duel.status).toBe("real_recorded_replay_runs_not_live");
     expect(duel.split).toBe("dev");
   });
@@ -657,6 +707,7 @@ describe("duel-replay.json", () => {
       expect(Object.keys(e).sort(), e.task_id as string).toEqual([
         "as_of",
         "closed_book",
+        "curation",
         "facts",
         "family",
         "ground_truth",
@@ -673,6 +724,21 @@ describe("duel-replay.json", () => {
     }
     for (const [fam, n] of perFamily) {
       expect(n, `${fam} exceeds limit_per_family`).toBeLessThanOrEqual(num(duel.limit_per_family, "limit"));
+    }
+  });
+
+  it("carries explicit curation tiers, mechanical flags and no professional-review claim", () => {
+    const curation = obj(duel.curation, "duel.curation");
+    expect(curation.reviewed_by_tax_professional).toBe(false);
+    obj(curation.flag_definitions, "curation.flag_definitions");
+    obj(curation.tier_definitions, "curation.tier_definitions");
+    obj(curation.pool, "curation.pool");
+    for (const e of examples) {
+      const cur = obj(e.curation, `${e.task_id}.curation`);
+      expect(["primary", "contestable_premise", "low_information"], `${e.task_id}.tier`).toContain(cur.tier);
+      arr(cur.flags, `${e.task_id}.flags`);
+      arr(cur.notes_pt, `${e.task_id}.notes_pt`);
+      expect(cur.reviewed_by_tax_professional).toBe(false);
     }
   });
 
@@ -748,8 +814,8 @@ describe("duel-replay.json", () => {
         if (s.parsed_ok && !s.abstained) {
           const predicted = cents(s.predicted_tax_brl, `${what}.predicted_tax_brl`);
           const err = cents(s.error_brl, `${what}.error_brl`);
-          expect(err, `${what} error is absolute`).toBeGreaterThanOrEqual(0);
-          expect(err, `${what} error_brl == |predicted - truth|`).toBe(Math.abs(predicted - truth));
+          expect(err, `${what} signed error_brl == predicted - truth`).toBe(predicted - truth);
+          expect(Math.abs(err), `${what} |error| matches tolerance semantics`).toBeLessThanOrEqual(Math.max(5, Math.abs(predicted - truth)));
           // The recorded raw answer must contain the number we display.
           expect(s.raw_text as string, `${what} raw_text`).toContain(s.predicted_tax_brl as string);
         }

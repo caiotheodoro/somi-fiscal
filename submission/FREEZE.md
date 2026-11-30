@@ -55,3 +55,37 @@ The three skipped browser tests are NF-e upload/security tests. NF-e upload is i
 ## Freeze-note commit semantics
 
 This file is documentation-only. The validated product commit is `01c5491d483c0cd045873a33ad36425d4edec622`. Committing this freeze note is documentation-only and does not change product code or generated artifacts; any later Vercel deployment of that documentation commit serves the same application source and generated data artifacts.
+
+## Addendum — 2026-11-30, about 13:30–13:40 UTC (hardening pass, before any redeploy)
+
+The text above is the freeze note as committed and is left unchanged. This addendum records what was re-checked afterwards, one correction, and the state of the uncommitted working tree.
+
+### Deployed state, re-checked
+
+| Item | Value | How checked |
+|---|---|---|
+| Repository HEAD | `9de366f454ebc58b65c4170b49d83fb0197d455a` (local `main` equals local `origin/main`) | `git rev-parse` |
+| Validated product commit | `01c5491d483c0cd045873a33ad36425d4edec622` | unchanged |
+| Production alias | HTTP 200, no login | unauthenticated request |
+| Deployment referenced by the production HTML | `dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7` | string search in the served HTML |
+| Served manifest | `21a0a433a2f3913b2905b75f7f92c5c31227378ac1a940fa7aeff6e6c4841191` | fetched and hashed |
+| Served artifacts | the five hashes in the table above | fetched and hashed; identical to the repository files at HEAD |
+
+Correction: the deployment table above names `dpl_28ugLHTfu5aTL4Cqb12J8cxgnSDe`. The alias now serves `dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7`, which is consistent with the later documentation-only commit `9de366f` having been deployed, as the last paragraph above anticipated. The served artifacts are unchanged. The Vercel dashboard was not consulted, so the mapping from deployment to commit is inferred, not verified.
+
+Not re-verified here: GitHub CI status for `9de366f` (the unauthenticated API refused the request), the unit, end-to-end and static fallback counts (taken from the freeze note and the regrade), and the Receita receipt (not regenerated).
+
+### Working tree, not frozen and not deployed
+
+The model-evidence artifacts were regenerated at `2026-11-30T13:36:24Z` with the same engine commit. `presets.json`, `evidence.json` and `scenario-vectors.json` are byte-identical to the deployed files.
+
+| Artifact | SHA-256 in the working tree | Against deployed |
+|---|---|---|
+| `public/data/artifact-manifest.json` | `195f85e8f27c1c0d86233532822a5c99c3729c3359ab87a32de59c6205ecad84` | changed (timestamped; changes on every export) |
+| `public/data/eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` | changed |
+| `public/data/duel-replay.json` | `7ad8a1d986216e996c5d20637f3956357d78c95a1b50e41efd8bb75af14efdd6` | changed |
+| `public/data/prompt-materials.json` | `64dba5c283f201d80b24598ad648bcd718ee2263075a249a82c942d6d71faee8` | new, listed under `supplementary_artifacts` |
+
+`python3 submission/verify_hashes.py --offline` passes on the working tree (every file matches its manifest entry). Without `--offline` it fails against production, which is the correct result until the working tree is deployed. None of this is a freeze: the working tree had failing unit tests and a failing typecheck in files under change when this was written.
+
+**Integrator TODO:** after integration, the final export, commit and deploy, add a new dated section below with the product commit, deployment identifier, test counts and the output of `python3 submission/verify_hashes.py` (it must print `result: PASS`). Do not edit the sections above.

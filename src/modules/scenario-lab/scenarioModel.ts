@@ -1,5 +1,9 @@
 import type { ScenarioInput, ScenarioResult } from "@/lib/types";
-import { calculateScenario } from "./scenarioMath";
+import {
+  analyzeScenarioRounding,
+  calculateScenario,
+  type ScenarioRoundingReport,
+} from "./scenarioMath";
 
 /**
  * UI state model for the Scenario Lab. No tax rule lives here: the only arithmetic is
@@ -115,11 +119,35 @@ export function evaluateScenario(
   return calculateScenario(toScenarioInput(baseBrl, controls));
 }
 
+/**
+ * Rounding diagnostics for the current UI state: half-centavo ties, the same scenario under
+ * half-up, and whether the base was snapped to the centavo grid. Null when the lab is off
+ * or the base is not a valid amount, so nothing is reported for a scenario that is not shown.
+ */
+export function evaluateScenarioRounding(
+  enabled: boolean,
+  baseBrl: number | null,
+  controls: ScenarioControls,
+): ScenarioRoundingReport | null {
+  if (!enabled) return null;
+  if (baseBrl === null || !Number.isFinite(baseBrl) || baseBrl < 0) return null;
+  return analyzeScenarioRounding(toScenarioInput(baseBrl, controls));
+}
+
 const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 export function formatBrl(n: number): string {
   // Normalise the non-breaking space so text matching is stable across ICU versions.
   return BRL.format(n).replace(/\u00a0/g, " ");
+}
+
+/** A value exactly half a centavo above `floorBrl`, with three decimals: 38.88 -> "R$ 38,885". */
+export function formatBrlHalfCentavo(floorBrl: number): string {
+  return `${formatBrl(floorBrl)}5`;
+}
+
+export function formatCentavos(n: number): string {
+  return `${n} ${n === 1 ? "centavo" : "centavos"}`;
 }
 
 export function formatPct(fraction: number, digits = 0): string {

@@ -1,0 +1,4 @@
+# Large binaries are local build outputs; hashes are in ../MANIFEST.sha256.
+# Remove this file only if the orchestrator decides to track them.
+*.mp4
+*.wav

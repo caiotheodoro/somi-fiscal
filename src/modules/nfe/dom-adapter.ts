@@ -13,6 +13,7 @@ export interface DomNodeLike {
   nodeType: number;
   nodeName: string;
   localName?: string | null;
+  namespaceURI?: string | null;
   nodeValue?: string | null;
   childNodes: ArrayLike<DomNodeLike>;
   attributes?: ArrayLike<{ name: string; value: string }> | null;
@@ -70,14 +71,16 @@ export function domToXNode(xmlAlreadyScanned: string, parser: DomParserLike, lim
   const convert = (el: DomNodeLike, depth: number): XNode => {
     if (++nodes > limits.maxNodes) throw new NfeReject("LIMIT_NODES");
     if (depth > limits.maxDepth) throw new NfeReject("LIMIT_DEPTH");
-    const out: XNode = { name: el.localName || strip(el.nodeName), attrs: Object.create(null) as Record<string, string>, children: [], text: "" };
+    const ns = typeof el.namespaceURI === "string" && el.namespaceURI !== "" ? el.namespaceURI : null;
+    const out: XNode = { name: el.localName || strip(el.nodeName), ns, attrs: Object.create(null) as Record<string, string>, children: [], text: "" };
     const attrs = el.attributes;
     if (attrs) {
       if (attrs.length > limits.maxAttrsPerElement) throw new NfeReject("LIMIT_ATTRS");
       for (let k = 0; k < attrs.length; k++) {
         const a = attrs[k];
-        if (a.name === "xmlns" || a.name.startsWith("xmlns:")) continue;
-        out.attrs[strip(a.name)] = a.value.length > limits.maxTextChars ? a.value.slice(0, limits.maxTextChars) : a.value;
+        // Same rule as the scanner: declarations and namespaced attributes are not data.
+        if (a.name === "xmlns" || a.name.indexOf(":") !== -1) continue;
+        out.attrs[a.name] = a.value.length > limits.maxTextChars ? a.value.slice(0, limits.maxTextChars) : a.value;
       }
     }
     for (let k = 0; k < el.childNodes.length; k++) {

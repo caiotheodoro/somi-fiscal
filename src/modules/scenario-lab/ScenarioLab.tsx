@@ -4,12 +4,17 @@
 
 import { useId, useMemo, useState } from "react";
 import type { ScenarioResult } from "@/lib/types";
+import type { ScenarioRoundedField, ScenarioRoundingReport } from "./scenarioMath";
 import {
   SCENARIO_COPY as T,
   SCENARIO_DISCLAIMER_EN,
   SCENARIO_DISCLAIMER_PT,
   SCENARIO_RATE_NOTE_PT,
   SCENARIO_RESULT_CAPTION_PT,
+  SCENARIO_ROUNDING_ENGINE_PT,
+  SCENARIO_ROUNDING_NOTE_EN,
+  SCENARIO_ROUNDING_NOTE_PT,
+  SCENARIO_ROUNDING_STEPS_PT,
   SCENARIO_SHORT_DISCLAIMER_PT,
 } from "./copy";
 import {
@@ -19,7 +24,10 @@ import {
   SCENARIO_ILLUSTRATIVE_BASE_BRL,
   clampControls,
   evaluateScenario,
+  evaluateScenarioRounding,
   formatBrl,
+  formatBrlHalfCentavo,
+  formatCentavos,
   formatDays,
   formatPct,
   parseBrlAmount,
@@ -34,7 +42,90 @@ export type ScenarioLabChange = {
   controls: ScenarioControls;
   /** null whenever the lab is off. */
   result: ScenarioResult | null;
+  /** Rounding diagnostics for `result`; null when the lab is off or the base is invalid. */
+  rounding: ScenarioRoundingReport | null;
 };
+
+const TIE_LABEL: Record<ScenarioRoundedField, string> = {
+  withheldBrl: T.rowWithheld,
+  settlementFloatCostBrl: T.rowSettlement,
+  creditRecoveryCostBrl: T.rowRecovery,
+};
+
+const COMPARE_ROWS: ReadonlyArray<[keyof ScenarioResult, string]> = [
+  ["withheldBrl", T.rowWithheld],
+  ["settlementFloatCostBrl", T.rowSettlement],
+  ["creditRecoveryCostBrl", T.rowRecovery],
+  ["totalTimingCostBrl", T.rowTotal],
+];
+
+function TieMark({ show }: { show: boolean }) {
+  return show ? (
+    <span className={styles.tieMark} data-testid="scenario-tie-mark">
+      {T.roundingTieMark}
+    </span>
+  ) : null;
+}
+
+function RoundingPanel({
+  result,
+  rounding,
+  titleId,
+}: {
+  result: ScenarioResult;
+  rounding: ScenarioRoundingReport;
+  titleId: string;
+}) {
+  return (
+    <div
+      className={styles.rounding}
+      role="group"
+      aria-labelledby={titleId}
+      data-testid="scenario-rounding"
+      data-rounding-differs={rounding.differs ? "true" : "false"}
+      data-rounding-ties={rounding.ties.length}
+    >
+      <h3 id={titleId} className={styles.roundingTitle}>
+        {T.roundingTitle}
+      </h3>
+      {rounding.ties.map((tie) => (
+        <p key={tie.field} className={styles.roundingLine} data-testid="scenario-rounding-tie">
+          {T.roundingTie} em {TIE_LABEL[tie.field].toLowerCase()}: {T.roundingTieExact}{" "}
+          {formatBrlHalfCentavo(tie.floorBrl)}. Meio para o par: {formatBrl(tie.halfEvenBrl)}. Meio para
+          cima: {formatBrl(tie.halfUpBrl)}.
+        </p>
+      ))}
+      {rounding.differs ? (
+        <>
+          <p className={styles.roundingLine}>
+            {T.roundingDiffers} {T.roundingMaxDiff}: {formatCentavos(rounding.maxDiffCents)}.
+          </p>
+          <table className={styles.compare}>
+            <thead>
+              <tr>
+                <th scope="col">{T.roundingColLine}</th>
+                <th scope="col">{T.roundingColEven}</th>
+                <th scope="col">{T.roundingColUp}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE_ROWS.map(([key, label]) => (
+                <tr key={key} data-differs={result[key] !== rounding.halfUp[key] ? "true" : "false"}>
+                  <th scope="row">{label}</th>
+                  <td>{formatBrl(result[key])}</td>
+                  <td>{formatBrl(rounding.halfUp[key])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className={styles.roundingLine}>{T.roundingNeither}</p>
+        </>
+      ) : (
+        <p className={styles.roundingLine}>{T.roundingSame}</p>
+      )}
+    </div>
+  );
+}
 
 export type ScenarioLabProps = {
   /**
@@ -116,12 +207,20 @@ export default function ScenarioLab({
     [enabled, baseBrl, controls],
   );
 
+  const rounding = useMemo(
+    () => evaluateScenarioRounding(enabled, baseBrl, controls),
+    [enabled, baseBrl, controls],
+  );
+  const tied = (field: ScenarioRoundedField) =>
+    rounding?.ties.some((tie) => tie.field === field) ?? false;
+
   const emit = (nextEnabled: boolean, nextControls: ScenarioControls) =>
     onChange?.({
       enabled: nextEnabled,
       baseBrl,
       controls: nextControls,
       result: evaluateScenario(nextEnabled, baseBrl, nextControls),
+      rounding: evaluateScenarioRounding(nextEnabled, baseBrl, nextControls),
     });
 
   const update = (patch: Partial<ScenarioControls>) => {
@@ -175,19 +274,30 @@ export default function ScenarioLab({
         </button>
       </header>
 
-      <p className={styles.disclaimer} role="note" lang="pt-BR" data-testid="scenario-lab-disclaimer">
-        {SCENARIO_DISCLAIMER_PT}
-      </p>
-      <p className={styles.disclaimerEn} lang="en">
-        {SCENARIO_DISCLAIMER_EN}
-      </p>
+      <div className={styles.notes} data-testid="scenario-lab-notes">
+        <p className={styles.disclaimer} role="note" lang="pt-BR" data-testid="scenario-lab-disclaimer">
+          {SCENARIO_DISCLAIMER_PT}
+        </p>
+        <p className={styles.disclaimerEn} lang="en">
+          {SCENARIO_DISCLAIMER_EN}
+        </p>
+        <p className={styles.roundingNote} role="note" lang="pt-BR" data-testid="scenario-lab-rounding-note">
+          {SCENARIO_ROUNDING_NOTE_PT}
+        </p>
+        <p className={styles.disclaimerEn} lang="en">
+          {SCENARIO_ROUNDING_NOTE_EN}
+        </p>
+      </div>
 
       <div id={`${uid}-body`}>
         {!enabled ? (
           <p className={styles.offHint}>{T.offHint}</p>
         ) : (
           <div className={styles.body}>
-            <div className={styles.controls}>
+            <div className={styles.controls} role="group" aria-labelledby={`${uid}-controls-title`}>
+              <h3 id={`${uid}-controls-title`} className={styles.columnTitle}>
+                {T.controlsTitle}
+              </h3>
               <div className={styles.control}>
                 <div className={styles.controlHead}>
                   <label htmlFor={`${uid}-base`} className={styles.controlLabel}>
@@ -267,27 +377,37 @@ export default function ScenarioLab({
 
             {result && (
               <div className={styles.results} aria-live="polite" data-testid="scenario-lab-results">
+                <h3 className={styles.columnTitle}>{T.resultsTitle}</h3>
                 <dl className={styles.rows}>
                   <div className={styles.row}>
                     <dt>{T.withheld}</dt>
-                    <dd data-testid="scenario-withheld">{formatBrl(result.withheldBrl)}</dd>
+                    <dd>
+                      <TieMark show={tied("withheldBrl")} />
+                      <span data-testid="scenario-withheld">{formatBrl(result.withheldBrl)}</span>
+                    </dd>
                   </div>
                   <div className={styles.row}>
                     <dt>{T.settlementCost}</dt>
-                    <dd data-testid="scenario-settlement-cost">
-                      {formatBrl(result.settlementFloatCostBrl)}
+                    <dd>
+                      <TieMark show={tied("settlementFloatCostBrl")} />
+                      <span data-testid="scenario-settlement-cost">
+                        {formatBrl(result.settlementFloatCostBrl)}
+                      </span>
                     </dd>
                   </div>
                   <div className={styles.row}>
                     <dt>{T.recoveryCost}</dt>
-                    <dd data-testid="scenario-recovery-cost">
-                      {formatBrl(result.creditRecoveryCostBrl)}
+                    <dd>
+                      <TieMark show={tied("creditRecoveryCostBrl")} />
+                      <span data-testid="scenario-recovery-cost">
+                        {formatBrl(result.creditRecoveryCostBrl)}
+                      </span>
                     </dd>
                   </div>
                   <div className={`${styles.row} ${styles.total}`}>
                     <dt>{T.total}</dt>
-                    <dd data-testid="scenario-total">
-                      {formatBrl(result.totalTimingCostBrl)}
+                    <dd>
+                      <span data-testid="scenario-total">{formatBrl(result.totalTimingCostBrl)}</span>
                       {share !== null && (
                         <span className={styles.share}>
                           {formatPct(share, 2)} {T.shareOfBase}
@@ -297,7 +417,15 @@ export default function ScenarioLab({
                   </div>
                 </dl>
                 {baseBrl === 0 && <p className={styles.help}>{T.baseZero}</p>}
+                {rounding?.baseSnapped && (
+                  <p className={styles.help} data-testid="scenario-base-snapped">
+                    {T.baseSnapped} {formatBrl(rounding.baseUsedBrl)}, {T.baseSnappedTail}
+                  </p>
+                )}
                 <p className={styles.caption}>{SCENARIO_RESULT_CAPTION_PT}</p>
+                {rounding && (
+                  <RoundingPanel result={result} rounding={rounding} titleId={`${uid}-rounding`} />
+                )}
                 <details className={styles.formula}>
                   <summary>{T.formulaSummary}</summary>
                   <ul>
@@ -307,9 +435,11 @@ export default function ScenarioLab({
                     <li>custo total = custo de liquidação + custo de recuperação</li>
                   </ul>
                   <p>
-                    Juros simples, arredondados ao centavo. Aritmética de prazo apenas; nenhuma
-                    alíquota ou regra tributária é aplicada aqui.
+                    Juros simples, arredondados ao centavo (meio centavo para o par). Aritmética de
+                    prazo apenas; nenhuma alíquota ou regra tributária é aplicada aqui.
                   </p>
+                  <p>{SCENARIO_ROUNDING_STEPS_PT}</p>
+                  <p>{SCENARIO_ROUNDING_ENGINE_PT}</p>
                 </details>
               </div>
             )}

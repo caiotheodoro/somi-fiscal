@@ -107,6 +107,21 @@ describe("coverage", () => {
     expect(rowBadges(null)).toEqual([]);
   });
 
+  it("display tone follows the label wording and never upgrades an out-of-scope row", () => {
+    const tones = new Map<string, string>();
+    for (const { coverage } of allDags) {
+      if (!coverage) continue;
+      for (const b of rowBadges(coverage)) tones.set(`${b.field}|${b.label}`, b.tone);
+    }
+    expect(Object.fromEntries(tones)).toEqual({
+      "cbs_ibs_is_arithmetic|Método comparado com Receita": "verified",
+      "cbs_ibs_is_arithmetic|Fora da conferência RFB": "neutral",
+      "legacy_tax_arithmetic|Modelo próprio": "own_model",
+      "post_2026_reference_rates|Alíquota estimada": "estimated",
+      "post_2026_reference_rates|Alíquota estatutária": "statutory",
+    });
+  });
+
   it("legacy steps never receive the RFB-checked label", () => {
     for (const { dag, coverage } of allDags) {
       if (!coverage) continue;
@@ -155,6 +170,44 @@ describe("ProofDagExplorer (static render)", () => {
     expect(html).toContain(`Passo 2 de ${r.proof_dag.length}`);
     expect(html).toContain(esc(r.proof_dag[1].formula));
     expect(html).not.toContain(esc(r.proof_dag[2].formula));
+  });
+
+  it("states the estimated-rate caveat only where the row's own label says estimated", () => {
+    const render = (r: Row) =>
+      renderToStaticMarkup(createElement(ProofDagExplorer, { steps: r.proof_dag, coverage: r.coverage }));
+    let estimated = 0;
+    let other = 0;
+    for (const p of presets.presets) {
+      for (const r of p.rows as Row[]) {
+        const html = render(r);
+        const isEstimated = /estimad/i.test(r.coverage.post_2026_reference_rates);
+        expect(html.includes('data-testid="proof-estimate-note"'), `${p.id}/${r.year}`).toBe(isEstimated);
+        expect(html).toContain(`data-proof-estimated-rates="${isEstimated}"`);
+        if (isEstimated) estimated += 1;
+        else other += 1;
+      }
+    }
+    expect(estimated).toBeGreaterThan(0);
+    expect(other).toBeGreaterThan(0);
+    // no coverage object: no caveat is invented
+    const bare = renderToStaticMarkup(createElement(ProofDagExplorer, { steps: row("industria-moveis", 2029).proof_dag }));
+    expect(bare).not.toContain("proof-estimate-note");
+  });
+
+  it("keeps the reading notes and the selector contract", () => {
+    const r = row("industria-moveis", 2029);
+    const html = renderToStaticMarkup(
+      createElement(ProofDagExplorer, { steps: r.proof_dag, coverage: r.coverage }),
+    );
+    expect(html).toContain('data-testid="proof-dag"');
+    expect(html).toContain(`data-proof-steps="${r.proof_dag.length}"`);
+    expect(html).toContain("Como ler esta prova");
+    expect(html).toContain("sem arredondamento");
+    expect(html).toContain("não soma, não arredonda e não recalcula");
+    expect(html).toContain("A associação de um rótulo a cada passo é feita pela interface");
+    expect(html).toContain("fixadas em lei");
+    expect(html).not.toContain("!<");
+    expect(html).not.toMatch(/split payment (está|esta) em vigor/i);
   });
 
   it("shows an honest empty state and never invents steps", () => {

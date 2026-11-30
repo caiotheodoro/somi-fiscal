@@ -28,10 +28,11 @@ export function ComparisonTable({ preset, selectedYear, baselineYear, onSelectYe
   const scale = maxHighlightedCents(preset);
 
   return (
+    <>
     <div className={styles.tableScroll} role="region" aria-label="Tabela comparativa por ano" tabIndex={0}>
       <table className={styles.table}>
         <caption className={styles.srOnly}>
-          {preset.label}: tributos por ano. Selecione um ano para ver a narrativa e a prova do cálculo.
+          {preset.label}: valores do motor por ano. Selecione um ano para ver as regras aplicadas e a prova do cálculo.
         </caption>
         <thead>
           <tr>
@@ -46,7 +47,9 @@ export function ComparisonTable({ preset, selectedYear, baselineYear, onSelectYe
                 {column.label}
               </th>
             ))}
-            <th scope="col">Caixa vs {baselineYear}</th>
+            <th scope="col" title="Diferença do valor a recolher calculado pelo motor em relação ao ano de comparação">
+              Débito vs {baselineYear}
+            </th>
             <th scope="col" className={styles.alignLeft} aria-hidden="true">
               Composição
             </th>
@@ -65,6 +68,7 @@ export function ComparisonTable({ preset, selectedYear, baselineYear, onSelectYe
                 onClick={() => onSelectYear(row.year)}
               >
                 <th scope="row" className={styles.alignLeft}>
+                  <span className={styles.yearCell}>
                   <button
                     type="button"
                     className={styles.yearButton}
@@ -78,6 +82,7 @@ export function ComparisonTable({ preset, selectedYear, baselineYear, onSelectYe
                     {row.year}
                   </button>
                   {isBaseline && <span className={styles.baselineTag}>base</span>}
+                  </span>
                 </th>
                 <td className={styles.alignLeft}>
                   <span className={`${styles.eraChip} ${styles[`era_${era.key}`]}`} title={era.label}>
@@ -101,5 +106,7 @@ export function ComparisonTable({ preset, selectedYear, baselineYear, onSelectYe
         </tbody>
       </table>
     </div>
+    <p className={styles.note}>O total da nota é arredondado pelo motor em separado e pode diferir em R$ 0,01 da soma das linhas.</p>
+    </>
   );
 }

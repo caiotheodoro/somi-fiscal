@@ -22,6 +22,8 @@ export type NfeErrorCode =
   | "LIMIT_ATTRS"
   | "LIMIT_ITEMS"
   | "NOT_NFE"
+  | "WRONG_NAMESPACE"
+  | "DUPLICATE_ELEMENT"
   | "MULTIPLE_NFE"
   | "UNSUPPORTED_MODEL"
   | "PARSER_DISAGREEMENT";
@@ -43,7 +45,10 @@ export interface NfeLimits {
 
 /** Minimal tree both parsers are reduced to. Namespace prefixes and xmlns attributes are dropped. */
 export interface XNode {
+  /** Local name (prefix removed). */
   name: string;
+  /** Resolved namespace URI; null when the element is in no namespace. */
+  ns: string | null;
   attrs: Record<string, string>;
   children: XNode[];
   text: string;

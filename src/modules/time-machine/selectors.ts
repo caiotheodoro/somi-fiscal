@@ -32,11 +32,11 @@ export const AMOUNT_COLUMNS: ReadonlyArray<AmountColumn> = [
   {
     field: "highlighted_tax_brl",
     label: "Total destacado",
-    hint: "Soma dos tributos destacados na nota",
+    hint: "Total de tributos destacados na nota, como o motor o emitiu",
   },
   {
     field: "net_cash_payable_brl",
-    label: "Débito bruto (sem créditos)",
+    label: "Valor a recolher calculado pelo motor",
     hint: "Valor devido antes de créditos recuperáveis; créditos são zero em todas as linhas destes presets",
   },
   {
@@ -145,6 +145,49 @@ export function cashDiffersFromHighlighted(row: PresetRow): boolean {
 /** True when the row depends on reference rates that the engine labels as estimates rather than enacted rates. */
 export function usesEstimatedRates(row: PresetRow): boolean {
   return /estimad/i.test(row.coverage?.post_2026_reference_rates ?? "");
+}
+
+/**
+ * Proof steps whose output is a legacy tax amount in BRL (ICMS, ISS, PIS/COFINS).
+ * Used only to tell the reader how much of `legacy_tax_brl` has a step of its own.
+ */
+export const LEGACY_AMOUNT_RULES: ReadonlySet<string> = new Set([
+  "LC87_ART13_ICMS_POR_DENTRO",
+  "LC116_ART7_ISS_BASE",
+  "LEI10637_10833_PIS_COFINS_NC",
+  "LEI9718_9715_PIS_COFINS_CUM",
+]);
+
+export type ProofGaps = {
+  /** Part of `legacy_tax_brl` with no amount step in the row's proof, in centavos. Null when it cannot be read. */
+  unprovenLegacyCents: number | null;
+  /** Net price + highlighted tax − invoice total, in centavos. Null when it cannot be read. */
+  componentGapCents: number | null;
+};
+
+/**
+ * Differences the reader should know about before trusting a row as fully cited.
+ * Both are plain subtractions of values the engine emitted; nothing is recomputed.
+ */
+export function proofGaps(preset: Preset, row: PresetRow): ProofGaps {
+  const legacy = toCentavos(row.answer.legacy_tax_brl);
+  let proven: number | null = 0;
+  for (const step of row.proof_dag ?? []) {
+    if (!LEGACY_AMOUNT_RULES.has(step.rule_id)) continue;
+    const cents = toCentavos(typeof step.output === "string" ? step.output : null);
+    if (cents === null || proven === null) {
+      proven = null;
+      break;
+    }
+    proven += cents;
+  }
+  const net = toCentavos(typeof preset.facts.net_price_ex_tax_brl === "string" ? preset.facts.net_price_ex_tax_brl : null);
+  const highlighted = toCentavos(row.answer.highlighted_tax_brl);
+  const total = toCentavos(row.answer.total_invoice_brl);
+  return {
+    unprovenLegacyCents: legacy !== null && proven !== null ? legacy - proven : null,
+    componentGapCents: net !== null && highlighted !== null && total !== null ? net + highlighted - total : null,
+  };
 }
 
 export type TimeMachineSelection = {

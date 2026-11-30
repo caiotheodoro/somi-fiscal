@@ -47,7 +47,7 @@ const ERAS: Record<EraKey, EraInfo> = {
     short: "Ano-teste",
     span: "2026",
     title: "Ano-teste: CBS e IBS aparecem na nota",
-    body: "Os tributos legados seguem integrais. A nota passa a destacar CBS de 0,9% e IBS de 0,1%. Com as obrigações acessórias cumpridas, esses valores não são recolhidos; caso contrário, são compensados com PIS/COFINS. Por isso o total destacado e o débito bruto sem créditos divergem neste ano.",
+    body: "Os tributos legados seguem integrais. A nota passa a destacar CBS de 0,9% e IBS de 0,1%. Com as obrigações acessórias cumpridas, esses valores não são recolhidos; caso contrário, são compensados com PIS/COFINS. Por isso o total destacado e o valor a recolher calculado pelo motor divergem neste ano.",
   },
   cbs_full_ibs_test: {
     key: "cbs_full_ibs_test",
@@ -79,7 +79,7 @@ const ERAS: Record<EraKey, EraInfo> = {
     short: "Imune",
     span: "2025–2033",
     title: "Exportação direta: zero em todos os anos",
-    body: "Exportações diretas são imunes ou tributadas à alíquota zero tanto no sistema atual quanto no novo. Este preset funciona como controle negativo: todos os tributos devem ser zero em qualquer ano.",
+    body: "O motor trata a exportação direta como imune ou sujeita a alíquota zero em todos os anos e devolve zero em todos os campos de tributo. Créditos do exportador não são calculados nesta linha. O preset funciona como controle negativo: qualquer tributo diferente de zero indicaria erro.",
   },
   unknown: {
     key: "unknown",

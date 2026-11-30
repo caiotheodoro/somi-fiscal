@@ -41,7 +41,7 @@ export function CompositionBar({ row, scaleCents, mini = false }: CompositionBar
 
   return (
     <div className={styles.composition}>
-      <p className={styles.sectionLabel}>Composição do total destacado</p>
+      <h4 className={styles.subTitle}>Composição do total destacado</h4>
       {bar}
       <ul className={styles.legend}>
         {slices.map((slice) => (

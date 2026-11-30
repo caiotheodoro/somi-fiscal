@@ -1,0 +1,169 @@
+1
+00:00:00,800 --> 00:00:05,567
+A reforma tributária muda o cálculo da
+mesma operação ano a ano, até 2033.
+
+2
+00:00:06,057 --> 00:00:11,219
+No Somi Fiscal, quem calcula é o motor. O
+modelo de linguagem só é comparado com ele.
+
+3
+00:00:11,709 --> 00:00:14,060
+Esta é a aplicação em produção, sem login.
+
+4
+00:00:15,350 --> 00:00:20,166
+A operação é sintética: uma indústria de móveis
+vende R$ 100.000,00 antes dos tributos.
+
+5
+00:00:21,356 --> 00:00:29,032
+Em 2025, o débito bruto, sem
+créditos, é de R$ 47.483,71.
+
+6
+00:00:29,922 --> 00:00:35,467
+Em 2026, ano de teste, CBS e IBS aparecem
+na nota; o débito bruto não muda.
+
+7
+00:00:36,357 --> 00:00:45,164
+Em 2027, acaba a cobrança de PIS e Cofins e
+a CBS passa a valer: R$ 30.751,22.
+
+8
+00:00:46,154 --> 00:00:51,262
+Em 2033, restam CBS e IBS: R$ 26.500,00.
+
+9
+00:00:52,252 --> 00:00:57,154
+Depois de 2026, as alíquotas são
+estimativas, não alíquotas fixadas em lei.
+
+10
+00:00:58,344 --> 00:01:02,131
+A tabela compara os nove anos e
+pode ser exportada em CSV.
+
+11
+00:01:03,921 --> 00:01:06,773
+Cada linha traz a prova
+emitida pelo motor: regra,
+
+12
+00:01:06,813 --> 00:01:09,146
+citação legal, fórmula, entradas e saída.
+
+13
+00:01:09,936 --> 00:01:13,477
+Se existe lacuna, o aviso aparece
+na tela: em 2025, parte
+
+14
+00:01:13,517 --> 00:01:16,430
+do total legado não tem
+passo próprio na prova.
+
+15
+00:01:17,620 --> 00:01:21,994
+O duelo não chama modelo ao vivo. São
+execuções gravadas de um piloto.
+
+16
+00:01:23,884 --> 00:01:28,714
+Neste exemplo, sem a lei, o
+modelo erra por R$ 1.968,34.
+
+17
+00:01:28,754 --> 00:01:32,454
+Com o texto legal, chega ao valor do motor.
+
+18
+00:01:33,644 --> 00:01:40,597
+Nem sempre: neste outro, mesmo com o texto
+legal, a diferença ainda é de R$ 939,30.
+
+19
+00:01:41,787 --> 00:01:47,234
+A evidência externa é estreita. De 10.000
+vetores, a calculadora aberta da
+
+20
+00:01:47,274 --> 00:01:51,831
+Receita aceitou 9.897, sem
+discrepância nos campos comparados.
+
+21
+00:01:52,321 --> 00:01:56,168
+Um controle negativo, com
+arredondamento trocado, gerou 11
+
+22
+00:01:56,208 --> 00:02:00,056
+discrepâncias em 986 casos: a
+verificação consegue falhar.
+
+23
+00:02:01,246 --> 00:02:05,974
+O recibo cobre apenas a aritmética de
+CBS, IBS e Imposto Seletivo. Não
+
+24
+00:02:06,014 --> 00:02:10,538
+cobre tributos legados, créditos,
+Simples nem as alíquotas futuras.
+
+25
+00:02:11,028 --> 00:02:14,970
+Os resultados são de piloto, não
+confirmatórios. Aqui, a coluna de
+
+26
+00:02:15,010 --> 00:02:18,770
+acerto tolera até cinco centavos; ao
+centavo, o acerto é menor.
+
+27
+00:02:19,260 --> 00:02:22,054
+Parte dos exemplos depende de
+uma hipótese de crédito
+
+28
+00:02:22,094 --> 00:02:24,782
+discutível, e as execuções não
+têm data registrada.
+
+29
+00:02:25,972 --> 00:02:32,116
+O laboratório de cenários é só hipótese e vem
+desligado. O split payment, artigos 31 a 35 da
+
+30
+00:02:32,156 --> 00:02:37,695
+Lei Complementar 214, depende de ato conjunto
+do Comitê Gestor do IBS e da Receita.
+
+31
+00:02:38,885 --> 00:02:43,833
+Quando ligado, calcula apenas custo de prazo
+no caixa. Não calcula imposto devido.
+
+32
+00:02:45,023 --> 00:02:48,201
+Não é parecer fiscal, contábil ou
+jurídico, e o conteúdo legal
+
+33
+00:02:48,241 --> 00:02:50,693
+não foi revisado por um
+profissional tributário.
+
+34
+00:02:51,183 --> 00:02:55,852
+O que fica na tela é a diferença entre
+cálculo, evidência, estimativa e hipótese.
+
+35
+00:02:56,342 --> 00:02:58,377
+Esta narração usa voz sintética.

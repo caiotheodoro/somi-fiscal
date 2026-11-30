@@ -19,8 +19,14 @@ const FORBIDDEN_DECL = /<!\s*(?:DOCTYPE|ENTITY|ELEMENT|ATTLIST|NOTATION)/i;
 const XINCLUDE_NS = /www\.w3\.org\/\d{4}\/XInclude/i;
 // XML 1.0 forbids these outright; U+FFFE/U+FFFF are non-characters.
 const FORBIDDEN_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/;
+// A surrogate that is not half of a well-formed pair is not an XML character. Only reachable
+// through pasted strings: the byte path decodes UTF-8 strictly and cannot produce one.
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+const XML_NS = "http://www.w3.org/XML/1998/namespace";
+const XMLNS_NS = "http://www.w3.org/2000/xmlns/";
+const MAX_NS_URI_CHARS = 256;
 const NAME = /[A-Za-z_][A-Za-z0-9_.\-]*(?::[A-Za-z_][A-Za-z0-9_.\-]*)?/y;
-const XML_DECL = /^<\?xml\s+version\s*=\s*(["'])1\.[01]\1(?:\s+encoding\s*=\s*(["'])([A-Za-z0-9._\-]+)\2)?(?:\s+standalone\s*=\s*(["'])(?:yes|no)\4)?\s*\?>/;
+const XML_DECL = /^<\?xml\s+version\s*=\s*(["'])1\.0\1(?:\s+encoding\s*=\s*(["'])([A-Za-z0-9._\-]+)\2)?(?:\s+standalone\s*=\s*(["'])(?:yes|no)\4)?\s*\?>/;
 const PREDEFINED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
 function isXmlChar(cp: number): boolean {
@@ -77,7 +83,7 @@ export function preflight(xml: string, limits: NfeLimits): string {
   // Same line-ending normalisation an XML processor applies (XML 1.0 §2.11).
   const s = (xml.charCodeAt(0) === 0xfeff ? xml.slice(1) : xml).replace(/\r\n?/g, "\n");
   if (s.trim().length === 0) throw new NfeReject("EMPTY");
-  if (FORBIDDEN_CHARS.test(s)) throw new NfeReject("FORBIDDEN_CHAR");
+  if (FORBIDDEN_CHARS.test(s) || LONE_SURROGATE.test(s)) throw new NfeReject("FORBIDDEN_CHAR");
   // Blanket rejection, even inside comments or CDATA: an NF-e never needs these tokens.
   if (FORBIDDEN_DECL.test(s)) throw new NfeReject("FORBIDDEN_DTD");
   if (XINCLUDE_NS.test(s)) throw new NfeReject("FORBIDDEN_XINCLUDE");
@@ -102,6 +108,10 @@ export function scanXml(xml: string, limits: NfeLimits): XNode {
   let nodes = 0;
   const stack: XNode[] = [];
   const qnames: string[] = [];
+  // Namespace scopes, one per open element. A scope is shared with the parent unless the
+  // element declares something, so the common case allocates nothing.
+  const rootScope = new Map<string, string>([["xml", XML_NS]]);
+  const scopes: Map<string, string>[] = [];
 
   const appendText = (t: string) => {
     const top = stack[stack.length - 1];
@@ -151,6 +161,7 @@ export function scanXml(xml: string, limits: NfeLimits): XNode {
       i++;
       stack.pop();
       qnames.pop();
+      scopes.pop();
       if (stack.length === 0) rootClosed = true;
       continue;
     }
@@ -162,9 +173,12 @@ export function scanXml(xml: string, limits: NfeLimits): XNode {
     if (rootClosed) throw new NfeReject("MALFORMED");
     if (++nodes > limits.maxNodes) throw new NfeReject("LIMIT_NODES");
     if (stack.length + 1 > limits.maxDepth) throw new NfeReject("LIMIT_DEPTH");
-    const node: XNode = { name: localName(m[0]), attrs: Object.create(null) as Record<string, string>, children: [], text: "" };
+    const node: XNode = { name: localName(m[0]), ns: null, attrs: Object.create(null) as Record<string, string>, children: [], text: "" };
     i = NAME.lastIndex;
     const seen = new Set<string>();
+    const parentScope = scopes.length > 0 ? scopes[scopes.length - 1] : rootScope;
+    let scope = parentScope;
+    let prefixedAttrs: string[] | null = null;
     let selfClosing = false;
     for (;;) {
       const hadWs = i < n && isWs(s.charCodeAt(i));
@@ -202,8 +216,48 @@ export function scanXml(xml: string, limits: NfeLimits): XNode {
       if (seen.size > limits.maxAttrsPerElement) throw new NfeReject("LIMIT_ATTRS");
       // Attribute-value normalisation (XML 1.0 §3.3.3): literal whitespace becomes a space.
       const value = decodeEntities(rawValue.replace(/[\t\n]/g, " "));
-      if (a[0] === "xmlns" || a[0].startsWith("xmlns:")) continue;
-      node.attrs[localName(a[0])] = value.length > limits.maxTextChars ? value.slice(0, limits.maxTextChars) : value;
+      if (a[0] === "xmlns" || a[0].startsWith("xmlns:")) {
+        // Namespace declaration (Namespaces in XML 1.0 §3). "" is the default-namespace key.
+        const prefix = a[0] === "xmlns" ? "" : a[0].slice(6);
+        const uri = value.trim();
+        if (uri.length > MAX_NS_URI_CHARS) throw new NfeReject("MALFORMED");
+        if (prefix === "xmlns" || uri === XMLNS_NS) throw new NfeReject("MALFORMED");
+        if ((prefix === "xml") !== (uri === XML_NS)) throw new NfeReject("MALFORMED");
+        if (prefix !== "" && uri === "") throw new NfeReject("MALFORMED");
+        if (scope === parentScope) scope = new Map(parentScope);
+        if (uri === "") scope.delete("");
+        else scope.set(prefix, uri);
+        continue;
+      }
+      const colon = a[0].indexOf(":");
+      if (colon !== -1) {
+        // Namespaced attributes are checked for a bound prefix and then ignored: the NF-e
+        // layout has none, and keeping them under their local name would let `x:Id` shadow `Id`.
+        (prefixedAttrs || (prefixedAttrs = [])).push(a[0]);
+        continue;
+      }
+      node.attrs[a[0]] = value.length > limits.maxTextChars ? value.slice(0, limits.maxTextChars) : value;
+    }
+
+    // Resolve the element's namespace only now: declarations may follow other attributes.
+    const ec = m[0].indexOf(":");
+    if (ec === -1) {
+      node.ns = scope.get("") ?? null;
+    } else {
+      const uri = scope.get(m[0].slice(0, ec));
+      if (uri === undefined || uri === XMLNS_NS) throw new NfeReject("MALFORMED");
+      node.ns = uri;
+    }
+    if (prefixedAttrs) {
+      const expanded = new Set<string>();
+      for (const q of prefixedAttrs) {
+        const c = q.indexOf(":");
+        const uri = scope.get(q.slice(0, c));
+        if (uri === undefined) throw new NfeReject("MALFORMED");
+        const key = `${uri}\u0000${q.slice(c + 1)}`;
+        if (expanded.has(key)) throw new NfeReject("MALFORMED");
+        expanded.add(key);
+      }
     }
 
     if (stack.length === 0) root = node;
@@ -213,6 +267,7 @@ export function scanXml(xml: string, limits: NfeLimits): XNode {
     } else {
       stack.push(node);
       qnames.push(m[0]);
+      scopes.push(scope);
     }
   }
 

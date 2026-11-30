@@ -13,6 +13,7 @@ import {
   composition,
   findPreset,
   findRow,
+  proofGaps,
   usesEstimatedRates,
   visibleColumns,
   yearsOf,
@@ -151,6 +152,23 @@ describe("selectors", () => {
       AMOUNT_COLUMNS.map((column) => column.field).filter((field) => !hidden.includes(field)),
     );
     expect(visibleColumns(preset("bebida-acucarada")).map((column) => column.field)).toContain("is_highlighted_brl");
+  });
+
+  it("reports a legacy proof gap only where the operation carries a tax the proof has no step for", () => {
+    for (const item of data.presets) {
+      const hasIpi = typeof item.facts.legacy_ipi_rate === "string" && Number(item.facts.legacy_ipi_rate) !== 0;
+      for (const row of item.rows) {
+        const gaps = proofGaps(item, row);
+        expect(gaps.unprovenLegacyCents, `${item.id} ${row.year}`).not.toBeNull();
+        expect(gaps.componentGapCents, `${item.id} ${row.year}`).not.toBeNull();
+        // ISS and cumulative PIS/COFINS have amount steps; only IPI is left without one in this artifact.
+        if (!hasIpi) expect(gaps.unprovenLegacyCents, `${item.id} ${row.year}`).toBe(0);
+        expect(gaps.unprovenLegacyCents!, `${item.id} ${row.year}`).toBeGreaterThanOrEqual(0);
+        expect(Math.abs(gaps.componentGapCents!), `${item.id} ${row.year}`).toBeLessThanOrEqual(1);
+      }
+    }
+    const moveis2025 = proofGaps(preset("industria-moveis"), findRow(preset("industria-moveis"), 2025)!);
+    expect(moveis2025.unprovenLegacyCents).toBeGreaterThan(0);
   });
 
   it("describes preset facts without inventing values", () => {

@@ -18,7 +18,7 @@ export function PresetPicker({ presets, selectedId, onSelect, name }: PresetPick
 
   return (
     <fieldset className={styles.fieldset}>
-      <legend className={styles.sectionLabel}>1. Escolha a operação</legend>
+      <legend className={styles.sectionLabel}>Operação</legend>
       <div className={styles.presetGrid}>
         {presets.map((preset) => (
           <label key={preset.id} className={styles.presetCard}>

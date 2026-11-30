@@ -30,6 +30,7 @@ function fingerprint(v: unknown): string {
 
 export function parseNfeXml(xml: string, options: ParseOptions = {}): NfeParseResult {
   try {
+    if (options === null || typeof options !== "object") options = {};
     const limits = resolveLimits(options.limits);
     const tree = scanXml(xml, limits);
     const primary = extractNfe(tree, limits);
@@ -50,7 +51,14 @@ export function parseNfeXml(xml: string, options: ParseOptions = {}): NfeParseRe
 
 /** Strict UTF-8 decoding of raw bytes, then `parseNfeXml`. UTF-16/32 and invalid UTF-8 are rejected. */
 export function parseNfeBytes(bytes: Uint8Array, options: ParseOptions = {}): NfeParseResult {
-  const limits = resolveLimits(options.limits);
+  // Tag check instead of `instanceof`, so a Uint8Array from another realm (iframe, worker) is accepted.
+  if (Object.prototype.toString.call(bytes) !== "[object Uint8Array]") return fail("READ_FAILED");
+  let limits: NfeLimits;
+  try {
+    limits = resolveLimits(options === null ? undefined : options.limits);
+  } catch {
+    return fail("MALFORMED");
+  }
   if (bytes.byteLength === 0) return fail("EMPTY");
   if (bytes.byteLength > limits.maxBytes) return fail("TOO_LARGE");
   const b0 = bytes[0];
@@ -80,7 +88,12 @@ const XML_MIME = new Set(["", "text/xml", "application/xml", "application/octet-
  * so an oversized file is never loaded into memory.
  */
 export async function readNfeFile(file: FileLike, options: ParseOptions = {}): Promise<NfeParseResult> {
-  const limits = resolveLimits(options.limits);
+  let limits: NfeLimits;
+  try {
+    limits = resolveLimits(options === null ? undefined : options.limits);
+  } catch {
+    return fail("MALFORMED");
+  }
   if (!file || typeof file.size !== "number" || typeof file.arrayBuffer !== "function") return fail("READ_FAILED");
   if (file.size === 0) return fail("EMPTY");
   if (file.size > limits.maxBytes) return fail("TOO_LARGE");

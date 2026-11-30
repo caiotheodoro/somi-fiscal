@@ -1,0 +1,224 @@
+{
+ "base_url": "https://somi-fiscal.vercel.app/",
+ "started_at": "2026-11-30T14:06:21.557Z",
+ "page_errors": [],
+ "bad_responses": [],
+ "data_responses": {
+  "data/artifact-manifest.json": "21a0a433a2f3913b2905b75f7f92c5c31227378ac1a940fa7aeff6e6c4841191",
+  "data/presets.json": "82d9d7c6c24a902ed89188fcd5825bc989dd2ee2700efe24bc62d5bc9958fc15",
+  "data/evidence.json": "a7e1240eb52ec13217c9e9f907f96bb0c754978f61509d795005c6f3be5ef79e",
+  "data/eval-scorecard.json": "ac719566263bd12015f6cd75be674462c59bee22833a5b52b8214e56b83a54ab",
+  "data/duel-replay.json": "ac18257dc5fdc98dbbb5a19bbb0fd7ad271ded6770708f2dd7d1f3fd922a6e3e",
+  "data/scenario-vectors.json": "b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97"
+ },
+ "downloads": [
+  {
+   "file": "download-somi-fiscal_industria-moveis_2025-2033.csv",
+   "sha256": "55c3c5fd34a9fc7c5373bb61a84621982eb77e84ab55b00be8989787daea9725",
+   "bytes": 5350
+  }
+ ],
+ "actions": [
+  {
+   "beat": "b02",
+   "t": 6.067,
+   "do": "move",
+   "x": 102,
+   "y": 674
+  },
+  {
+   "beat": "b04",
+   "t": 14.267,
+   "do": "scroll",
+   "to": 749
+  },
+  {
+   "beat": "b04",
+   "t": 15.667,
+   "do": "click",
+   "x": 171,
+   "y": 269
+  },
+  {
+   "beat": "b05",
+   "t": 20.367,
+   "do": "scroll",
+   "to": 1043
+  },
+  {
+   "beat": "b05",
+   "t": 21.367,
+   "do": "click",
+   "x": 114,
+   "y": 177
+  },
+  {
+   "beat": "b06",
+   "t": 29.233,
+   "do": "click",
+   "x": 265,
+   "y": 177
+  },
+  {
+   "beat": "b07",
+   "t": 35.667,
+   "do": "click",
+   "x": 417,
+   "y": 177
+  },
+  {
+   "beat": "b08",
+   "t": 45.367,
+   "do": "click",
+   "x": 1326,
+   "y": 177
+  },
+  {
+   "beat": "b09",
+   "t": 51.467,
+   "do": "scroll",
+   "to": 1189
+  },
+  {
+   "beat": "b09",
+   "t": 52.467,
+   "do": "move",
+   "x": 171,
+   "y": 472
+  },
+  {
+   "beat": "b10",
+   "t": 57.367,
+   "do": "scroll",
+   "to": 1769
+  },
+  {
+   "beat": "b10",
+   "t": 59.367,
+   "do": "click",
+   "x": 1327,
+   "y": 51
+  },
+  {
+   "beat": "b11",
+   "t": 62.333,
+   "do": "click",
+   "x": 78,
+   "y": 165
+  },
+  {
+   "beat": "b11",
+   "t": 63.333,
+   "do": "scroll",
+   "to": 2611
+  },
+  {
+   "beat": "b11",
+   "t": 66.933,
+   "do": "click",
+   "x": 1316,
+   "y": 775
+  },
+  {
+   "beat": "b12",
+   "t": 69.367,
+   "do": "move",
+   "x": 520,
+   "y": 81
+  },
+  {
+   "beat": "b14",
+   "t": 76.633,
+   "do": "scroll",
+   "to": 3503
+  },
+  {
+   "beat": "b16",
+   "t": 82.2,
+   "do": "scroll",
+   "to": 3890
+  },
+  {
+   "beat": "b16",
+   "t": 83.2,
+   "do": "click",
+   "x": 796,
+   "y": 137
+  },
+  {
+   "beat": "b17",
+   "t": 92.667,
+   "do": "click",
+   "x": 94,
+   "y": 137
+  },
+  {
+   "beat": "b18",
+   "t": 100.8,
+   "do": "scroll",
+   "to": 4685
+  },
+  {
+   "beat": "b19",
+   "t": 112.033,
+   "do": "move",
+   "x": 542,
+   "y": 280
+  },
+  {
+   "beat": "b20",
+   "t": 120.267,
+   "do": "scroll",
+   "to": 4845
+  },
+  {
+   "beat": "b20",
+   "t": 121.467,
+   "do": "move",
+   "x": 1077,
+   "y": 338
+  },
+  {
+   "beat": "b21",
+   "t": 130.733,
+   "do": "move",
+   "x": 424,
+   "y": 368
+  },
+  {
+   "beat": "b23",
+   "t": 145,
+   "do": "scroll",
+   "to": 5495
+  },
+  {
+   "beat": "b24",
+   "t": 157.9,
+   "do": "click",
+   "x": 1306,
+   "y": 272
+  },
+  {
+   "beat": "b24",
+   "t": 159,
+   "do": "scroll",
+   "to": 5713
+  },
+  {
+   "beat": "b25",
+   "t": 164.033,
+   "do": "scroll",
+   "to": 6123
+  }
+ ],
+ "http_status": 200,
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+ "html_sha256": "f9d9f56d89b74a70c384172a34d135f2a45129682d4139f01435893fb99d2c99",
+ "deployment_ids": [
+  "dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7"
+ ],
+ "finished_at": "2026-11-30T14:10:24.622Z",
+ "frames_total": 5380,
+ "frames_captured": 1430,
+ "final_scroll_y": 6123
+}

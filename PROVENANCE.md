@@ -12,7 +12,7 @@ The upstream engine repository is controlled by the same author as this submissi
 
 ## Data policy
 
-Synthetic data only. No client invoices, private tax data, Avenza marks, or private runtime dependencies.
+Synthetic data only. No client invoices, private tax data, or private runtime dependencies. Avenza/Somi family brand marks are present only because the owner explicitly directed the 2026-11-30 rebrand; no unrelated private Avenza material is shipped.
 
 ## Claim policy
 

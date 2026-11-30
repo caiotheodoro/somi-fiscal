@@ -4,8 +4,9 @@
  * never apply a tax rate to a base.
  */
 
-const MONEY = /^[0-9]{1,15}(?:\.[0-9]{1,2})?$/;
-const DECIMAL = /^[0-9]{1,15}(?:\.[0-9]{1,10})?$/;
+/** Integer part capped at 13 digits, the widest amount type of the NF-e layout (13v2). */
+const MONEY = /^[0-9]{1,13}(?:\.[0-9]{1,2})?$/;
+const DECIMAL = /^[0-9]{1,13}(?:\.[0-9]{1,10})?$/;
 
 export function isDecimal(v: string): boolean {
   return DECIMAL.test(v);

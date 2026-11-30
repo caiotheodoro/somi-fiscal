@@ -134,7 +134,12 @@ export function scopeOf(ruleId: string): CoverageScope {
 
 function toneOf(field: CoverageBadge["field"], label: string): CoverageBadge["tone"] {
   const l = label.toLocaleLowerCase("pt-BR");
-  if (field === "cbs_ibs_is_arithmetic") return l.includes("conferido") ? "verified" : "neutral";
+  // "verified" is a display tone only (solid marker). The label text stays verbatim; the tone
+  // never upgrades what the label says. "Fora da conferência RFB" must stay neutral.
+  if (field === "cbs_ibs_is_arithmetic") {
+    if (l.includes("fora")) return "neutral";
+    return l.includes("conferido") || l.includes("comparado") ? "verified" : "neutral";
+  }
   if (field === "legacy_tax_arithmetic") return l.includes("modelo") ? "own_model" : "neutral";
   if (l.includes("estimad")) return "estimated";
   if (l.includes("estatut")) return "statutory";

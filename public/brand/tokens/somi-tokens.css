@@ -1,0 +1,13 @@
+/* Somi brand tokens. Derived from the brand pack's tokens/tokens.css:
+   the seven --somi-* declarations are kept with identical values; the parent-brand
+   alias block is omitted. "Satoshi" is named but no font file ships here, so the
+   stack falls through to the system sans unless a licensed copy is added. */
+:root {
+  --somi-paper: #fffff5;
+  --somi-ink: #111111;
+  --somi-red: #ff3333;
+  --somi-rule: #e0e0d8;
+  --somi-muted: #666660;
+  --somi-font: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --somi-lean: 13.5deg;
+}

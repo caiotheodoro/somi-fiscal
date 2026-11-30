@@ -4,8 +4,8 @@
     {
       "id": "avenza",
       "pattern": "\\bavenza\\b",
-      "severity": "error",
-      "why": "PROVENANCE.md data policy: no Avenza marks"
+      "severity": "warning",
+      "why": "owner-directed Avenza/Somi family rebrand; reviewed as warning, not a leak"
     }
   ],
   "heldout_splits": [

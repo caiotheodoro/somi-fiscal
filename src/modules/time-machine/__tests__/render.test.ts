@@ -60,6 +60,22 @@ describe("TimeMachine (server render)", () => {
     expect(text(render({ initialYear: 2027 }))).not.toContain("é diferente do total destacado");
   });
 
+  it("declares a legacy proof gap only on rows that have one, and never blames a tax the proof does cite", () => {
+    const moveis = text(render({ initialPresetId: "industria-moveis", initialYear: 2025 }));
+    expect(moveis).toContain("Lacuna de prova legada.");
+    expect(moveis).toContain("a prova não registra passo de IPI");
+    for (const id of ["servico-tecnologia", "cesta-reducao", "exportacao"]) {
+      for (const year of data.years) {
+        expect(text(render({ initialPresetId: id, initialYear: year })), `${id} ${year}`).not.toContain(
+          "Lacuna de prova legada.",
+        );
+      }
+    }
+    expect(text(render({ initialPresetId: "industria-moveis", initialYear: 2033 }))).not.toContain(
+      "Lacuna de prova legada.",
+    );
+  });
+
   it("hands the selected row to a host proof renderer", () => {
     const html = render({
       initialPresetId: "exportacao",

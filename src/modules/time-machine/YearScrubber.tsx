@@ -21,7 +21,7 @@ export function YearScrubber({ preset, selectedYear, onSelect, name }: YearScrub
 
   return (
     <fieldset className={styles.fieldset}>
-      <legend className={styles.sectionLabel}>2. Avance no tempo</legend>
+      <legend className={styles.sectionLabel}>Ano</legend>
       <div className={styles.yearTrack}>
         {preset.rows.map((row) => {
           const era = eraInfoOf(row.answer.regime_era);

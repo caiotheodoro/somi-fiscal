@@ -83,11 +83,13 @@ def check_manifest() -> dict[str, Any] | None:
     if manifest is None:
         return None
     listed = manifest.get("artifacts", {})
+    supplementary = manifest.get("supplementary_artifacts", {})
+    listed_all = {**listed, **supplementary}
     missing = [n for n in ARTIFACTS if n not in listed]
     if missing:
         fail("manifest.coverage", f"not listed in manifest: {missing}")
     bad = []
-    for name, meta in listed.items():
+    for name, meta in listed_all.items():
         path = DATA / name
         if not path.is_file():
             bad.append(f"{name}: missing on disk")
@@ -98,8 +100,8 @@ def check_manifest() -> dict[str, Any] | None:
     if bad:
         fail("manifest.sha256", "; ".join(bad))
     elif not missing:
-        ok("manifest.sha256", f"{len(listed)} artifacts match artifact-manifest.json")
-    unlisted = sorted(p.name for p in DATA.glob("*.json") if p.name not in listed and p.name != "artifact-manifest.json")
+        ok("manifest.sha256", f"{len(listed_all)} artifacts match artifact-manifest.json")
+    unlisted = sorted(p.name for p in DATA.glob("*.json") if p.name not in listed_all and p.name != "artifact-manifest.json")
     if unlisted:
         warn("manifest.unlisted", f"public/data files not hash-pinned by the manifest: {unlisted}")
     return manifest
@@ -456,7 +458,7 @@ def check_url(base: str, samples: int, timeout: float) -> None:
         warn("deploy.ssr_floor", "no preset label in initial HTML; first paint depends on client JS")
     manifest = load("artifact-manifest.json") or {}
     drift = []
-    for name, meta in manifest.get("artifacts", {}).items():
+    for name, meta in {**manifest.get("artifacts", {}), **manifest.get("supplementary_artifacts", {})}.items():
         try:
             s, b, _, _ = _get(f"{base}/data/{name}", timeout)
         except (urllib.error.URLError, OSError) as exc:
@@ -469,7 +471,7 @@ def check_url(base: str, samples: int, timeout: float) -> None:
     if drift:
         fail("deploy.artifact_parity", "; ".join(drift))
     else:
-        ok("deploy.artifact_parity", f"{len(manifest.get('artifacts', {}))} served /data/*.json files byte-identical to the local manifest")
+        ok("deploy.artifact_parity", f"{len(manifest.get('artifacts', {})) + len(manifest.get('supplementary_artifacts', {}))} served /data/*.json files byte-identical to the local manifest")
 
 
 def main() -> int:

@@ -1,21 +1,27 @@
-/* Self-contained styles. Host tokens (--somi-*) are optional; every one has a fallback. */
+/*
+ * Self-contained styles. Host tokens are optional; every one has a fallback derived from
+ * currentColor, so the lab stays legible on whatever page colours the shell ships.
+ * Token names follow swarm/brand/assets/somi/tokens/tokens.css (--somi-rule, --somi-muted).
+ * Brand rules applied here: hairlines instead of tinted panels, sentence case, no accent hue
+ * (red is the mark only), ink for the active state, tabular numerals for money.
+ */
 .lab {
-  --lab-line: var(--somi-border, color-mix(in srgb, currentColor 16%, transparent));
-  --lab-muted: var(--somi-muted, color-mix(in srgb, currentColor 62%, transparent));
-  --lab-soft: color-mix(in srgb, currentColor 5%, transparent);
-  --lab-warn: var(--somi-warn, #b45309);
-  --lab-warn-bg: color-mix(in srgb, var(--lab-warn) 10%, transparent);
-  --lab-accent: var(--somi-accent, var(--lab-warn));
-  border: 1px dashed var(--lab-line);
-  border-radius: 14px;
+  --lab-line: var(--somi-rule, var(--somi-border, color-mix(in srgb, currentColor 16%, transparent)));
+  --lab-line-strong: color-mix(in srgb, currentColor 52%, transparent);
+  --lab-muted: var(--somi-muted, color-mix(in srgb, currentColor 68%, transparent));
+  --lab-soft: color-mix(in srgb, currentColor 4%, transparent);
+  --lab-accent: currentColor;
+  border: 1px dashed var(--lab-line-strong);
+  border-radius: 12px;
   padding: 20px;
   display: grid;
   gap: 14px;
   font-variant-numeric: tabular-nums;
   min-width: 0;
+  container-type: inline-size;
 }
 .on {
-  border-color: color-mix(in srgb, var(--lab-warn) 55%, transparent);
+  border-color: currentColor;
 }
 
 .header {
@@ -40,13 +46,11 @@
   gap: 8px;
 }
 .badge {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lab-warn);
-  background: var(--lab-warn-bg);
-  border: 1px solid color-mix(in srgb, var(--lab-warn) 40%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--lab-line-strong);
   border-radius: 999px;
   padding: 2px 8px;
 }
@@ -70,28 +74,35 @@
   color: inherit;
   cursor: pointer;
 }
+/* Theme-agnostic switch: outlined track; hollow thumb when off, solid ink thumb when on. */
 .switchTrack {
   width: 40px;
   height: 22px;
   border-radius: 999px;
-  background: color-mix(in srgb, currentColor 22%, transparent);
+  border: 1px solid var(--lab-line-strong);
+  background: transparent;
   padding: 2px;
+  box-sizing: border-box;
   flex: none;
   transition: background-color 150ms ease-out;
 }
 .switchThumb {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  border: 2px solid var(--lab-line-strong);
+  background: transparent;
   transition: transform 150ms ease-out;
 }
 .switch[aria-checked="true"] .switchTrack {
-  background: var(--lab-warn);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 .switch[aria-checked="true"] .switchThumb {
+  border-color: currentColor;
+  background: currentColor;
   transform: translateX(18px);
 }
 .switch:focus-visible,
@@ -104,21 +115,47 @@
   border-radius: 6px;
 }
 
+/* Limits first: pt-BR on the left carries the weight, the English text sits beside it.
+   One column on narrow screens, in the same reading order. */
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lab-line);
+}
+@container (min-width: 46rem) {
+  .notes {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 10px 24px;
+    align-items: start;
+  }
+}
+
 .disclaimer {
   margin: 0;
   padding: 10px 12px;
-  border-left: 3px solid var(--lab-warn);
-  background: var(--lab-warn-bg);
-  border-radius: 0 8px 8px 0;
+  border-left: 2px solid currentColor;
+  background: var(--lab-soft);
+  border-radius: 0;
   font-size: 0.875rem;
   line-height: 1.5;
   max-width: 78ch;
 }
 .disclaimerEn {
-  margin: -6px 0 0;
+  margin: 0;
+  padding-top: 2px;
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--lab-muted);
+  max-width: 78ch;
+}
+.roundingNote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--lab-line-strong);
+  font-size: 0.8125rem;
+  line-height: 1.5;
   max-width: 78ch;
 }
 .offHint {
@@ -140,6 +177,15 @@
   .body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.columnTitle {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--lab-line-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .controls {
@@ -171,7 +217,7 @@
   width: 100%;
   height: 28px;
   margin: 0;
-  accent-color: var(--lab-warn);
+  accent-color: var(--lab-accent);
 }
 .text {
   font: inherit;
@@ -210,12 +256,10 @@
   background: var(--lab-soft);
 }
 
+/* Hairlines, not a tinted card: the result is a ruled column like the controls. */
 .results {
   display: grid;
   gap: 12px;
-  background: var(--lab-soft);
-  border-radius: 10px;
-  padding: 16px;
   min-width: 0;
 }
 .rows {
@@ -241,23 +285,79 @@
   white-space: nowrap;
 }
 .total {
-  border-bottom: 0;
-  padding-top: 12px;
-  font-size: 1rem;
+  border-top: 1px solid var(--lab-line-strong);
+  border-bottom: 1px solid var(--lab-line-strong);
+  margin-top: -1px;
+  padding: 10px 0;
+  font-size: 0.9375rem;
 }
 .total dt {
   color: inherit;
   font-weight: 600;
 }
 .total dd {
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-weight: 600;
+  font-size: 1.125rem;
 }
 .share {
   display: block;
   font-size: 0.75rem;
   font-weight: 400;
   color: var(--lab-muted);
+}
+.tieMark {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--lab-line-strong);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.rounding {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lab-line-strong);
+  min-width: 0;
+}
+.roundingTitle {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.roundingLine {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.compare th,
+.compare td {
+  padding: 6px 0 6px 12px;
+  border-bottom: 1px solid var(--lab-line);
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.compare th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+.compare thead th {
+  color: var(--lab-muted);
+  white-space: normal;
+  vertical-align: bottom;
+}
+.compare tr[data-differs="true"] td {
+  font-weight: 600;
 }
 .caption {
   margin: 0;

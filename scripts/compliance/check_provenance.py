@@ -148,18 +148,20 @@ def run(root: Path, opts=None):
     else:
         manifest = load_json(man_p)
     listed = manifest.get("artifacts", {})
+    supplementary = manifest.get("supplementary_artifacts", {})
+    listed_all = {**listed, **supplementary}
     on_disk = sorted(p.name for p in data_dir.glob("*.json") if p.name != man_p.name) if data_dir.is_dir() else []
     for name in on_disk:
         r = f"public/data/{name}"
-        if name not in listed:
+        if name not in listed_all:
             out.append(F("artifact.unlisted", "error", r, "artifact is not listed in artifact-manifest.json (no hash, no provenance)"))
             continue
         actual = sha256_file(data_dir / name)
         stats["artifacts_hashed"] += 1
-        if actual != listed[name].get("sha256"):
+        if actual != listed_all[name].get("sha256"):
             out.append(F("artifact.hash-mismatch", "error", r,
-                         f"sha256 {actual} != manifest {listed[name].get('sha256')} (edited by hand or manifest stale)"))
-    for name in sorted(set(listed) - set(on_disk)):
+                         f"sha256 {actual} != manifest {listed_all[name].get('sha256')} (edited by hand or manifest stale)"))
+    for name in sorted(set(listed_all) - set(on_disk)):
         out.append(F("artifact.listed-but-missing", "error", f"public/data/{name}", "listed in manifest but absent on disk"))
     for p in iter_files(root, include_dirs=["public"]):
         r = rel(root, p)

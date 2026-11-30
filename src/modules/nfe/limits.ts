@@ -1,6 +1,8 @@
 import type { NfeErrorCode, NfeLimits } from "./types";
 
 export const DEFAULT_LIMITS: Readonly<NfeLimits> = Object.freeze({
+  // 2 MiB, not the 1 MiB the threat model suggests: a 990-item note carrying the IBS/CBS groups
+  // measures 1.18-1.40 MB in the synthetic fixture. Callers may tighten it, never loosen it.
   maxBytes: 2 * 1024 * 1024,
   maxDepth: 24,
   maxNodes: 120_000,
@@ -26,6 +28,8 @@ const MESSAGES: Record<NfeErrorCode, string> = {
   LIMIT_ATTRS: "XML recusado: número de atributos acima do limite.",
   LIMIT_ITEMS: "XML recusado: número de itens acima do limite do leiaute da NF-e.",
   NOT_NFE: "O arquivo não é uma NF-e/NFC-e (grupo infNFe ausente).",
+  WRONG_NAMESPACE: "O arquivo não está no namespace da NF-e (http://www.portalfiscal.inf.br/nfe).",
+  DUPLICATE_ELEMENT: "XML recusado: elemento repetido onde o leiaute da NF-e admite apenas um.",
   MULTIPLE_NFE: "O arquivo contém mais de uma nota; envie uma NF-e por vez.",
   UNSUPPORTED_MODEL: "Modelo de documento não suportado (apenas 55 e 65).",
   PARSER_DISAGREEMENT: "XML recusado: os dois analisadores discordaram sobre o conteúdo.",

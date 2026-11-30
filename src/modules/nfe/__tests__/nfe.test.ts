@@ -182,10 +182,10 @@ describe("hostile XML is rejected", () => {
     ["HTML", "<html><body><script>alert(1)</script></body></html>", "NOT_NFE"],
     ["SVG with script", `<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`, "NOT_NFE"],
     ["NFS-e-like root", wrap("<CompNfse><Nfse/></CompNfse>"), "NOT_NFE"],
-    ["NFe without infNFe", wrap("<NFe/>"), "NOT_NFE"],
-    ["NFe without items", wrap(`<NFe><infNFe><ide><mod>55</mod></ide></infNFe></NFe>`), "NOT_NFE"],
+    ["NFe without infNFe", wrap(`<NFe xmlns="http://www.portalfiscal.inf.br/nfe"/>`), "NOT_NFE"],
+    ["NFe without items", wrap(`<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe><ide><mod>55</mod></ide></infNFe></NFe>`), "NOT_NFE"],
     ["CT-e model 57", wrap(MINI()).replace("<mod>55", "<mod>57"), "UNSUPPORTED_MODEL"],
-    ["batch with two notes", wrap(`<enviNFe>${MINI()}${MINI()}</enviNFe>`), "MULTIPLE_NFE"],
+    ["batch with two notes", wrap(`<enviNFe xmlns="http://www.portalfiscal.inf.br/nfe">${MINI()}${MINI()}</enviNFe>`), "MULTIPLE_NFE"],
   ];
   it.each(cases)("%s", (_name, xml, expected) => {
     const r = parseNfeXml(xml);
@@ -235,7 +235,7 @@ describe("resource limits", () => {
 
   it("rejects more than 990 items", () => {
     const det = `<det nItem="1"><prod><vProd>1.00</vProd></prod></det>`;
-    const xml = wrap(`<NFe><infNFe><ide><mod>55</mod></ide>${det.repeat(991)}</infNFe></NFe>`);
+    const xml = wrap(`<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe><ide><mod>55</mod></ide>${det.repeat(991)}</infNFe></NFe>`);
     expect(code(parseNfeXml(xml))).toBe("LIMIT_ITEMS");
     expect(code(parseNfeXml(xml.replace(det, "")))).toBe("OK");
   });
@@ -323,6 +323,7 @@ describe("DOMParser cross-check", () => {
       nodeType: 1,
       nodeName: `ns:${node.name}`,
       localName: node.name,
+      namespaceURI: node.ns,
       childNodes: kids,
       attributes: [{ name: "xmlns", value: "urn:x" }, ...Object.keys(node.attrs).map((k) => ({ name: k, value: node.attrs[k] }))],
     };
@@ -431,7 +432,7 @@ describe("masking and decimal helpers", () => {
 
   it("does exact centavo arithmetic", () => {
     expect(toCentavos("0.10")! + toCentavos("0.20")!).toBe(BigInt(30));
-    expect(fromCentavos(sumCentavos(["0.10", "0.20", "999999999999999.99"])!)).toBe("1000000000000000.29");
+    expect(fromCentavos(sumCentavos(["0.10", "0.20", "9999999999999.99"])!)).toBe("10000000000000.29");
     expect(fromCentavos(BigInt(-5))).toBe("-0.05");
     expect(toCentavos("1.005")).toBeNull();
     expect(sumCentavos(["1.00", null])).toBeNull();

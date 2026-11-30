@@ -22,14 +22,28 @@ import type {
   XNode,
 } from "./types";
 
-function child(node: XNode | null, name: string): XNode | null {
+export const NFE_NS = "http://www.portalfiscal.inf.br/nfe";
+const DSIG_NS = "http://www.w3.org/2000/09/xmldsig#";
+
+/**
+ * The single child with this local name in the given namespace. Elements in any other
+ * namespace are invisible to the extractor, and a repeated element rejects the document:
+ * every name read through here occurs at most once in the layout, so a second copy is
+ * either a broken file or a decoy, and neither "first wins" nor "last wins" is safe.
+ */
+function child(node: XNode | null, name: string, ns: string = NFE_NS): XNode | null {
   if (!node) return null;
-  for (const c of node.children) if (c.name === name) return c;
-  return null;
+  let hit: XNode | null = null;
+  for (const c of node.children) {
+    if (c.name !== name || c.ns !== ns) continue;
+    if (hit) throw new NfeReject("DUPLICATE_ELEMENT");
+    hit = c;
+  }
+  return hit;
 }
 
 function childrenOf(node: XNode | null, name: string): XNode[] {
-  return node ? node.children.filter((c) => c.name === name) : [];
+  return node ? node.children.filter((c) => c.name === name && c.ns === NFE_NS) : [];
 }
 
 function path(node: XNode | null, ...names: string[]): XNode | null {
@@ -41,7 +55,7 @@ function path(node: XNode | null, ...names: string[]): XNode | null {
 function collect(node: XNode, name: string, maxDepth: number, out: XNode[]): void {
   if (maxDepth < 0) return;
   for (const c of node.children) {
-    if (c.name === name) out.push(c);
+    if (c.name === name && c.ns === NFE_NS) out.push(c);
     else collect(c, name, maxDepth - 1, out);
   }
 }
@@ -90,8 +104,12 @@ function party(node: XNode | null, base: string, warn: Warn): MaskedParty {
   return { idKind: id.kind, idMasked: id.masked, uf: pick(ender, "UF", UF, `${base}.UF`, warn) };
 }
 
+/** The one variant group under ICMS/PIS/COFINS (ICMS00, PISAliq, ...); the layout is a choice of exactly one. */
 function firstGroup(node: XNode | null): XNode | null {
-  return node && node.children.length > 0 ? node.children[0] : null;
+  if (!node) return null;
+  const own = node.children.filter((c) => c.ns === NFE_NS);
+  if (own.length > 1) throw new NfeReject("DUPLICATE_ELEMENT");
+  return own.length === 1 ? own[0] : null;
 }
 
 function icms(imposto: XNode | null, f: string, warn: Warn): IcmsFields | null {
@@ -266,16 +284,18 @@ const ROOTS = new Set(["nfeProc", "NFe", "enviNFe", "procNFe"]);
 
 export function extractNfe(root: XNode, limits: NfeLimits): { summary: NfeSummary; warnings: NfeWarning[] } {
   if (!ROOTS.has(root.name)) throw new NfeReject("NOT_NFE");
+  if (root.ns !== NFE_NS) throw new NfeReject("WRONG_NAMESPACE");
   const found: XNode[] = [];
   if (root.name === "NFe") {
+    if (childrenOf(root, "infNFe").length > 1) throw new NfeReject("MALFORMED");
     const inf = child(root, "infNFe");
     if (inf) found.push(inf);
-    if (childrenOf(root, "infNFe").length > 1) throw new NfeReject("MALFORMED");
   } else {
     const nfes: XNode[] = [];
     collect(root, "NFe", 1, nfes);
     if (nfes.length > 1) throw new NfeReject("MULTIPLE_NFE");
     if (nfes.length === 1) {
+      if (childrenOf(nfes[0], "infNFe").length > 1) throw new NfeReject("MALFORMED");
       const inf = child(nfes[0], "infNFe");
       if (inf) found.push(inf);
     }
@@ -321,7 +341,7 @@ export function extractNfe(root: XNode, limits: NfeLimits): { summary: NfeSummar
 
   const prot = path(root, "protNFe", "infProt");
   const protocolStatus = pick(prot, "cStat", /^[0-9]{3}$/, "protNFe.cStat", warn);
-  const signaturePresent = child(nfeNode, "Signature") !== null;
+  const signaturePresent = child(nfeNode, "Signature", DSIG_NS) !== null;
 
   // Document-internal reconciliation only (declared items vs. declared total).
   const composing = items.filter((it) => it.indTot !== "0" && it.issqn === null);

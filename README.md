@@ -34,16 +34,22 @@ That receipt validates arithmetic given the supplied rates. It does not validate
 ```bash
 npm ci
 npm run validate
-PLAYWRIGHT_CHROME_PATH=/home/ubuntu/.local/bin/google-chrome npm run test:e2e
+npm run test:e2e
 ```
 
-`npm run validate` runs typecheck, 559 unit tests, compliance gates, static fallback checks and a production static build. The latest local production run had 32 passing end-to-end tests; NF-e browser tests are intentionally skipped because that unfinished Layer-1 feature is hidden from production.
+`npm run validate` runs typecheck, the unit suite, the compliance gates, the static fallback checks and a production static build. `npm run test:e2e` serves the built `out/` directory and runs the Playwright suite against it, so run it after `npm run validate`. If Playwright has no browser installed, point `PLAYWRIGHT_CHROME_PATH` at a local Chrome or Chromium binary.
+
+Test counts are not repeated here because they change with the suite; the counts recorded at freeze are in `submission/FREEZE.md`. NF-e browser tests are intentionally skipped because that unfinished Layer-1 feature is hidden from production.
 
 ## Engine and provenance
 
 `contabench` is the only tax engine. The generated artifacts pin `caiotheodoro/contabench` commit `9a708df74f5916ffdaad70efc75fec8c1f17c503`; three source files are vendored verbatim under `engine/contabench_vendored/` for audit reference. The upstream repository is currently private and has no LICENSE at the pinned commit, so those files are a non-runnable reference in this repository; redistribution permission and hashes are documented in `PROVENANCE.md`.
 
 Generated artifact hashes are in `public/data/artifact-manifest.json`. See `PROVENANCE.md` for the complete evidence inventory and verification command.
+
+## Demo video script
+
+`docs/video/final-demo-script.md` is the only current script. `docs/video/script-a.md`, `script-b.md`, `script-c.md` and `storyboard.md` are superseded exploratory drafts; each file says why and where its full text is kept in git history.
 
 ## License
 

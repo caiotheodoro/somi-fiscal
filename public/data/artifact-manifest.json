@@ -1,10 +1,10 @@
 {
   "artifacts": {
     "duel-replay.json": {
-      "sha256": "ac18257dc5fdc98dbbb5a19bbb0fd7ad271ded6770708f2dd7d1f3fd922a6e3e"
+      "sha256": "b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8"
     },
     "eval-scorecard.json": {
-      "sha256": "ac719566263bd12015f6cd75be674462c59bee22833a5b52b8214e56b83a54ab"
+      "sha256": "de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e"
     },
     "evidence.json": {
       "sha256": "a7e1240eb52ec13217c9e9f907f96bb0c754978f61509d795005c6f3be5ef79e"
@@ -16,8 +16,13 @@
       "sha256": "b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97"
     }
   },
-  "generated_at_utc": "2026-11-30T07:35:57Z",
+  "generated_at_utc": "2026-11-30T14:46:10Z",
   "schema_version": "1.0.0",
+  "supplementary_artifacts": {
+    "prompt-materials.json": {
+      "sha256": "64dba5c283f201d80b24598ad648bcd718ee2263075a249a82c942d6d71faee8"
+    }
+  },
   "vendored_engine": {
     "copied_files": [
       {

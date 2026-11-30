@@ -14,3 +14,5 @@ __pycache__/
 
 tsconfig.tsbuildinfo
 .vercel
+# Local brand reference copies; source remains on owner machine
+swarm/brand/
