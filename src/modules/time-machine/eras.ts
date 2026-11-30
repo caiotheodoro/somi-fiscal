@@ -176,7 +176,7 @@ export function eraHighlights(row: PresetRow): EraHighlight[] {
     if (ramp) {
       highlights.push({
         ruleId: porFora.rule_id,
-        text: `O IBS é cobrado a ${ramp} da alíquota de referência em ${row.year}.`,
+        text: `O IBS é calculado, por premissa do modelo, a ${ramp} da alíquota de referência em ${row.year}.`,
       });
     }
   }

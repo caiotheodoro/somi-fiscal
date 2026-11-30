@@ -9,7 +9,7 @@ import { CompositionBar } from "./CompositionBar";
 import { buildPresetCsv, csvFilename, downloadCsv } from "./csv";
 import { EraNarrative } from "./EraNarrative";
 import { eraInfoOf } from "./eras";
-import { formatBrl, formatCentavos, formatRate, formatRelativeChange } from "./money";
+import { formatBrl, formatCentavos, formatRate, formatRelativeChange, fromCentavos, toCentavos } from "./money";
 import { PresetPicker } from "./PresetPicker";
 import { ProofPanel } from "./ProofPanel";
 import {
@@ -25,6 +25,45 @@ import {
 } from "./selectors";
 import styles from "./TimeMachine.module.css";
 import { YearScrubber } from "./YearScrubber";
+
+
+const PROVEN_LEGACY_RULES = new Set(["LC87_ART13_ICMS_POR_DENTRO", "LEI10637_10833_PIS_COFINS_NC"]);
+
+function centsSum(values: Array<number | null>): number | null {
+  let total = 0;
+  for (const value of values) {
+    if (value === null) return null;
+    total += value;
+  }
+  return total;
+}
+
+function ProofCoverageNotes({ preset, row }: { preset: Preset; row: PresetRow }) {
+  const legacy = toCentavos(row.answer.legacy_tax_brl);
+  const proven = centsSum(row.proof_dag.filter((step) => PROVEN_LEGACY_RULES.has(step.rule_id)).map((step) => toCentavos(typeof step.output === "string" ? step.output : String(step.output))));
+  const unprovenLegacy = legacy !== null && proven !== null ? legacy - proven : null;
+  const net = toCentavos(typeof preset.facts.net_price_ex_tax_brl === "string" ? preset.facts.net_price_ex_tax_brl : null);
+  const highlighted = toCentavos(row.answer.highlighted_tax_brl);
+  const total = toCentavos(row.answer.total_invoice_brl);
+  const componentGap = net !== null && highlighted !== null && total !== null ? net + highlighted - total : null;
+  if ((unprovenLegacy === null || unprovenLegacy === 0) && (componentGap === null || componentGap === 0)) return null;
+  return (
+    <div className={styles.safeNote} role="note">
+      {unprovenLegacy !== null && unprovenLegacy !== 0 && (
+        <p>
+          Lacuna de prova legada: {formatBrl(fromCentavos(unprovenLegacy))} do total legado não têm nó específico no DAG desta linha
+          (principalmente IPI). O valor vem do motor, mas essa parcela não deve ser apresentada como totalmente citada.
+        </p>
+      )}
+      {componentGap !== null && componentGap !== 0 && (
+        <p>
+          Nota de arredondamento do motor: preço líquido + tributo destacado difere do total da nota em {formatBrl(fromCentavos(componentGap))}.
+          A interface exibe o campo do motor; não recompute a soma das colunas.
+        </p>
+      )}
+    </div>
+  );
+}
 
 /** Everything a host-provided proof view needs to render the selected row. */
 export type ProofSlotContext = {
@@ -236,6 +275,7 @@ export function TimeMachine({
         </p>
       </section>
 
+      <ProofCoverageNotes preset={preset} row={row} />
       {renderProof ? renderProof({ preset, row, baselineRow, data }) : <ProofPanel row={row} engine={data.engine} />}
     </section>
   );

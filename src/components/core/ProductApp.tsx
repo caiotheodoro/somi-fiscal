@@ -67,7 +67,7 @@ function Evidence() {
           <div className="eyebrow">evidência antes da narrativa</div>
           <h2>O que foi conferido — e o que não foi.</h2>
         </div>
-        <p>A cobertura é explícita. A calculadora da Receita valida aritmética CBS/IBS/IS; ela não valida todo o direito tributário brasileiro.</p>
+        <p>A cobertura é explícita. A aritmética CBS/IBS/IS do motor foi comparada com a calculadora open-source da Receita; isso não valida todo o direito tributário brasileiro nem certifica esta linha individual.</p>
       </div>
       <div className="grid-4">
         <div className="card evidence-card">

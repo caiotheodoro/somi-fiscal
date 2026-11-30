@@ -89,7 +89,7 @@ describe("eras", () => {
     const moveis = preset("industria-moveis");
     const y2029 = eraHighlights(findRow(moveis, 2029)!).map((h) => h.text);
     expect(y2029).toContain("Alíquota de ICMS/ISS reduzida de 18% para 16,2% em 2029.");
-    expect(y2029).toContain("O IBS é cobrado a 10% da alíquota de referência em 2029.");
+    expect(y2029).toContain("O IBS é calculado, por premissa do modelo, a 10% da alíquota de referência em 2029.");
     const y2026 = eraHighlights(findRow(moveis, 2026)!);
     expect(y2026.map((h) => h.ruleId)).toEqual(["LC214_ART348_2026_TEST_WAIVER"]);
     expect(eraHighlights(findRow(moveis, 2025)!)).toEqual([]);
