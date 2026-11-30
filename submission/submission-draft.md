@@ -20,7 +20,7 @@ Final integrated state: 2026-11-30. Operator-only fields remain marked rather th
 | Repository | https://github.com/caiotheodoro/somi-fiscal |
 | License | Apache-2.0 (`LICENSE`) |
 | Product commit | `839758507e017f54b711705896685b342f5bb171` |
-| Production deployment | `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` |
+| Production deployment | `dpl_9K6PbtMQdKCgWtjDyAc7ieSPjkHn` |
 | Engine reference | `caiotheodoro/contabench` @ `9a708df74f5916ffdaad70efc75fec8c1f17c503` (private/licenseless upstream; redistribution documented in `PROVENANCE.md`) |
 | Receita reference | `ReceitaFederal/calculadora-rtc-regime-regular` @ `f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073` |
 
@@ -73,7 +73,7 @@ The pre-rebrand performance report is historical only. For the integrated deploy
 
 ## Video
 
-A new narrated pt-BR product video was recorded against production deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` after the rebrand. It is 3:00, 1920×1080, product-led, no music, no login, with real scripted browser actions and synthetic Piper narration. Recorder log: 1,429 captured frames, 0 page errors, 0 bad responses, HTML sha256 `b85b0daa83193a0e49bcb2d19a7a17e523c898427b40ab740540379b07e6fa2b`.
+A new narrated pt-BR product video was recorded against production deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` after the rebrand; the current production deployment `dpl_9K6PbtMQdKCgWtjDyAc7ieSPjkHn` differs only by documentation/video metadata and serves the same application artifacts. It is 3:00, 1920×1080, product-led, no music, no login, with real scripted browser actions and synthetic Piper narration. Recorder log: 1,429 captured frames, 0 page errors, 0 bad responses, HTML sha256 `b85b0daa83193a0e49bcb2d19a7a17e523c898427b40ab740540379b07e6fa2b`.
 
 Primary local file: `/home/ubuntu/somi-video2/out/somi-fiscal-demo-pt-BR.narrated.mp4`, sha256 `2d989c297289573c675a58201462145f8b464edf86d98748991ac9aa4a2075eb`, 18,969,112 bytes. Captioned/burned, silent and narration-only variants are in the same directory. Captions, timeline, contact sheet and record log are committed under `docs/video/final-assets/`; media files are intentionally gitignored. Public upload remains operator-required.
 
