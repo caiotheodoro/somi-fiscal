@@ -326,9 +326,9 @@ def run(root: Path, opts=None):
             sha = listed[name].get("sha256", "")
             if name not in prov:
                 out.append(F("provenance.artifact-unreferenced", soft, "PROVENANCE.md", f"artifact `{name}` not referenced"))
-            elif sha and sha[:12] not in prov and "artifact-manifest.json" not in prov:
+            elif sha and sha[:12] not in prov:
                 out.append(F("provenance.artifact-hash", soft, "PROVENANCE.md",
-                             f"`{name}` referenced without its sha256 or a pointer to artifact-manifest.json"))
+                             f"`{name}` sha256 `{sha[:12]}…` missing or stale in PROVENANCE.md"))
         for dest in sorted(copied):
             if dest not in prov and "VENDORED_PROVENANCE.json" not in prov:
                 out.append(F("provenance.vendored-inventory", soft, "PROVENANCE.md", f"copied file `{dest}` not inventoried"))

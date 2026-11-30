@@ -118,4 +118,4 @@ Verification for this interface: TypeScript pass; 617 unit tests across 16 files
 
 The deterministic voice guide is implemented as browser speech synthesis of a fixed artifact-derived script. In the Linux test Chrome used for evidence, `speechSynthesis.getVoices()` exposed zero voices, so audible speech is not validated there; the deterministic visual script, start/stop state and timeline progression are validated.
 
-Primary current video evidence: `/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes, 33.3 seconds. This supersedes the earlier narrated dashboard video, which shows the superseded interface.
+Primary current video evidence: `<local-screencast>/rec-8aa5a74f-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes, 33.3 seconds. This supersedes the earlier narrated dashboard video, which shows the superseded interface.

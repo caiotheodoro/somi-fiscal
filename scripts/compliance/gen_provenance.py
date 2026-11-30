@@ -54,6 +54,11 @@ def build(root: Path) -> str:
         fp = data / name
         actual = sha256_file(fp) if fp.is_file() else "MISSING"
         L.append(f"| `public/data/{name}` | `{actual}` | {'yes' if actual == man['artifacts'][name]['sha256'] else 'NO'} |")
+    for name in sorted(man.get("supplementary_artifacts", {})):
+        fp = data / name
+        actual = sha256_file(fp) if fp.is_file() else "MISSING"
+        expected = man["supplementary_artifacts"][name]["sha256"]
+        L.append(f"| `public/data/{name}` | `{actual}` | {'yes' if actual == expected else 'NO'} |")
     L.append("")
     if rfb:
         L.append("### Receita Federal differential receipt")

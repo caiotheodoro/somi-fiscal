@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTABENCH = Path(os.environ.get("CONTABENCH_REPO", "/home/ubuntu/repos/contabench"))
+CONTABENCH = Path(os.environ.get("CONTABENCH_REPO", str(Path(__file__).resolve().parents[2] / "contabench")))
 OUT = ROOT / "public" / "data"
 ENGINE_OUT = ROOT / "engine" / "contabench_vendored"
 

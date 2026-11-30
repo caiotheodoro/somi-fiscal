@@ -278,15 +278,18 @@ export default function ScenarioLab({
         <p className={styles.disclaimer} role="note" lang="pt-BR" data-testid="scenario-lab-disclaimer">
           {SCENARIO_DISCLAIMER_PT}
         </p>
-        <p className={styles.disclaimerEn} lang="en">
-          {SCENARIO_DISCLAIMER_EN}
-        </p>
         <p className={styles.roundingNote} role="note" lang="pt-BR" data-testid="scenario-lab-rounding-note">
           {SCENARIO_ROUNDING_NOTE_PT}
         </p>
-        <p className={styles.disclaimerEn} lang="en">
-          {SCENARIO_ROUNDING_NOTE_EN}
-        </p>
+        <details className={styles.enDetails}>
+          <summary>English scope and rounding note</summary>
+          <p className={styles.disclaimerEn} lang="en">
+            {SCENARIO_DISCLAIMER_EN}
+          </p>
+          <p className={styles.disclaimerEn} lang="en">
+            {SCENARIO_ROUNDING_NOTE_EN}
+          </p>
+        </details>
       </div>
 
       <div id={`${uid}-body`}>

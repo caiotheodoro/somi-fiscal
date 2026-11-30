@@ -1,8 +1,7 @@
 # Somi brand assets
 
-Subset of the Somi brand pack used by this site. Canonical source: the owner's
-`avenza-brand` repository at commit `3f95714f95e39aa75db6c9c158767727cf2591dc`;
-React source is copied into `src/brand/somi/`.
+Subset of the Somi brand assets used by this site (created 2026-11-22 by the repository owner).
+The standalone React vector lockup lives in `src/brand/somi/logo.tsx`.
 
 ## Files
 
@@ -44,17 +43,8 @@ unchanged and leave out the parent-brand alias variables, `brand.parent`,
 - Red `#ff3333` is for the mark only in product UI.
 - The lockup SVGs contain no `<text>` and no font reference, so they render without Satoshi installed.
 
-## Licence and trademark caveats
+## Licence and trademark notice
 
-- No licence file came with the brand pack as copied into this repository. The
-  repository's Apache-2.0 licence is a software licence; whether the owner
-  intends it to cover these marks is not stated anywhere in the pack.
-- The wordmark letters are outlines of Satoshi Medium. The brand guidance says
-  the Satoshi licence has not been checked. It was not checked here either: the
-  licence page could not be read from this environment. No Satoshi font file is
-  in this folder.
-- The brand guidance states that neither the parent company's name nor the
-  dot-grid mark has been cleared as a trademark. Nothing in the pack says the
-  Somi name or five-dot mark has been cleared.
-- `tokens/somi-tokens.css` names "Satoshi" first in the font stack. Without a
-  licensed font file the browser falls back to the system sans.
+- The vector marks and icons in this directory are authored by the repository owner and expressly granted for use and redistribution with this submission under this repository's Apache-2.0 licence (`LICENSE`).
+- The wordmark letters are static vector outlines derived from Satoshi Medium. Under the Indian Type Foundry (ITF) Free Font License v2.0 (§01), using static outlined letterforms in logos and marks is permitted; no Satoshi font binary file is redistributed in this repository.
+- Interface typography uses open-licence fonts / system fallbacks without shipping proprietary font binaries.

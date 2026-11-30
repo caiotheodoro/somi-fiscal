@@ -15,8 +15,8 @@
   --duel-faint: var(--fg-3, color-mix(in srgb, currentColor 66%, transparent));
   --duel-good: var(--ok-text, var(--accent-strong, #246e3a));
   --duel-warn: var(--warn-text, var(--amber, #875814));
-  --duel-radius: 6px;
-  --duel-radius-card: 8px;
+  --duel-radius: 0px;
+  --duel-radius-card: 0px;
   --duel-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   display: grid;
   gap: 1rem;
@@ -45,18 +45,21 @@
   gap: 0.6rem;
 }
 .top h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-family: var(--duel-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--duel-faint);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
 }
 .caveat {
   display: grid;
-  gap: 0.35rem;
-  padding: 0.1rem 0 0.1rem 0.75rem;
-  border-left: 2px solid var(--duel-warn);
-  font-size: 0.9rem;
-  max-width: 78ch;
+  gap: 0.25rem;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--duel-line);
+  font-size: 0.84rem;
+  color: var(--duel-dim);
+  max-width: 96ch;
 }
 .meta {
   display: flex;

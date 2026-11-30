@@ -347,40 +347,6 @@ function SideCard({
             )}
           </dd>
         </div>
-        {finish && (
-          <div>
-            <dt>{L.finishReason}</dt>
-            <dd data-testid={`duel-${arm}-finish`}>
-              <FoundValue found={finish} />
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>{L.runDate}</dt>
-          <dd data-testid={`duel-${arm}-run-date`}>
-            <RunDateValue found={runDate} status={runDateStatus} />
-          </dd>
-        </div>
-        {bounds && (
-          <div className={styles.factWide}>
-            <dt>{C.COMMIT_BOUNDS_LABEL}</dt>
-            <dd data-testid={`duel-${arm}-commit-bounds`}>
-              <span className={styles.mono}>
-                {C.COMMIT_FIRST} {bounds.first ?? "\u2014"} · {C.COMMIT_LAST} {bounds.last ?? "\u2014"}
-              </span>
-              <span className={styles.dimBlock}>{C.COMMIT_BOUNDS_NOTE}</span>
-            </dd>
-          </div>
-        )}
-        <div className={styles.factWide}>
-          <dt>{L.promptHash}</dt>
-          <dd>
-            <code className={styles.hash} data-testid={`duel-${arm}-prompt-hash`}>
-              {side.prompt_sha256 || "\u2014"}
-            </code>
-            <span className={styles.dim}> sha256</span>
-          </dd>
-        </div>
       </dl>
 
       {result.verdict === "unparseable" && <p className={styles.note}>{C.UNPARSEABLE_NOTE}</p>}
@@ -428,22 +394,60 @@ function SideCard({
         </details>
       )}
 
-      {extras.length > 0 && (
-        <details className={styles.details} data-testid={`duel-${arm}-extras`}>
-          <summary>{L.sideExtras(extras.length)}</summary>
-          <ArtifactFields entries={extras} />
-        </details>
-      )}
-
-      {armRunEntries.length > 0 && armRun && (
-        <details className={styles.details} data-testid={`duel-${arm}-run`}>
-          <summary>{L.armRun(armRunEntries.length)}</summary>
-          <p className={styles.dim}>
-            {L.field} <code>{armRun.field}</code>
-          </p>
-          <ArtifactFields entries={armRunEntries} />
-        </details>
-      )}
+      <details className={styles.details}>
+        <summary>Auditoria técnica e hash do prompt</summary>
+        <dl className={styles.facts}>
+          {finish && (
+            <div>
+              <dt>{L.finishReason}</dt>
+              <dd data-testid={`duel-${arm}-finish`}>
+                <FoundValue found={finish} />
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>{L.runDate}</dt>
+            <dd data-testid={`duel-${arm}-run-date`}>
+              <RunDateValue found={runDate} status={runDateStatus} />
+            </dd>
+          </div>
+          {bounds && (
+            <div className={styles.factWide}>
+              <dt>{C.COMMIT_BOUNDS_LABEL}</dt>
+              <dd data-testid={`duel-${arm}-commit-bounds`}>
+                <span className={styles.mono}>
+                  {C.COMMIT_FIRST} {bounds.first ?? "\u2014"} / {C.COMMIT_LAST} {bounds.last ?? "\u2014"}
+                </span>
+                <span className={styles.dimBlock}>{C.COMMIT_BOUNDS_NOTE}</span>
+              </dd>
+            </div>
+          )}
+          <div className={styles.factWide}>
+            <dt>{L.promptHash}</dt>
+            <dd>
+              <code className={styles.hash} data-testid={`duel-${arm}-prompt-hash`}>
+                {side.prompt_sha256 || "\u2014"}
+              </code>
+              <span className={styles.dim}> sha256</span>
+            </dd>
+          </div>
+        </dl>
+        {extras.length > 0 && (
+          <details className={styles.details} data-testid={`duel-${arm}-extras`}>
+            <summary>{L.sideExtras(extras.length)}</summary>
+            <ArtifactFields entries={extras} />
+          </details>
+        )}
+        {armRunEntries.length > 0 && armRun && (
+          <details className={styles.details} data-testid={`duel-${arm}-run`}>
+            <summary>{L.armRun(armRunEntries.length)}</summary>
+            <p className={styles.dim}>
+              {L.field} <code>{armRun.field}</code>
+            </p>
+            <ArtifactFields entries={armRunEntries} />
+          </details>
+        )}
+      </details>
     </section>
   );
 }
@@ -475,7 +479,7 @@ function Verbatim({ text }: { text: string }) {
   );
 }
 
-type ExampleMeta = { verdicts: Verdict[]; marks: string[] };
+type ExampleMeta = { verdicts: Verdict[]; marks: string[]; tierRank: number };
 
 function ExamplePicker({
   examples,
@@ -488,38 +492,53 @@ function ExamplePicker({
   selected: number;
   onSelect: (i: number) => void;
 }) {
+  const orderedIndices = useMemo(() => {
+    const idxs = examples.map((_, i) => i);
+    idxs.sort((a, b) => {
+      if (meta[a].tierRank !== meta[b].tierRank) return meta[a].tierRank - meta[b].tierRank;
+      // Put dev_T6_0007 first among primary items when present so the cleanest contrast leads.
+      if (examples[a].task_id === "dev_T6_0007") return -1;
+      if (examples[b].task_id === "dev_T6_0007") return 1;
+      return a - b;
+    });
+    return idxs;
+  }, [examples, meta]);
+
   return (
     <ul className={styles.picker} aria-label={L.examples}>
-      {examples.map((ex, i) => (
-        <li key={ex.task_id}>
-          <button
-            type="button"
-            className={cx(styles.pick, i === selected && styles.pickOn)}
-            aria-pressed={i === selected}
-            onClick={() => onSelect(i)}
-          >
-            <span className={styles.pickId}>{ex.task_id}</span>
-            <span className={styles.pickMeta}>
-              <span>{ex.as_of.slice(0, 4)}</span>
-              <span className={styles.marks}>
-                {ARM_KEYS.map((arm, k) => (
-                  <span
-                    key={arm}
-                    className={cx(styles.mark, VERDICT_CLASS[meta[i].verdicts[k]])}
-                    title={`${ARM_LABEL[arm]}: ${VERDICT_LABEL[meta[i].verdicts[k]]}`}
-                  >
-                    <span aria-hidden="true">{VERDICT_MARK[meta[i].verdicts[k]]}</span>
-                    <span className={styles.srOnly}>
-                      {ARM_LABEL[arm]}: {VERDICT_LABEL[meta[i].verdicts[k]]}.
+      {orderedIndices.map((i) => {
+        const ex = examples[i];
+        return (
+          <li key={ex.task_id}>
+            <button
+              type="button"
+              className={cx(styles.pick, i === selected && styles.pickOn)}
+              aria-pressed={i === selected}
+              onClick={() => onSelect(i)}
+            >
+              <span className={styles.pickId}>{ex.task_id}</span>
+              <span className={styles.pickMeta}>
+                <span>{ex.as_of.slice(0, 4)}</span>
+                <span className={styles.marks}>
+                  {ARM_KEYS.map((arm, k) => (
+                    <span
+                      key={arm}
+                      className={cx(styles.mark, VERDICT_CLASS[meta[i].verdicts[k]])}
+                      title={`${ARM_LABEL[arm]}: ${VERDICT_LABEL[meta[i].verdicts[k]]}`}
+                    >
+                      <span aria-hidden="true">{VERDICT_MARK[meta[i].verdicts[k]]}</span>
+                      <span className={styles.srOnly}>
+                        {ARM_LABEL[arm]}: {VERDICT_LABEL[meta[i].verdicts[k]]}.
+                      </span>
                     </span>
-                  </span>
-                ))}
+                  ))}
+                </span>
               </span>
-            </span>
-            {meta[i].marks.length > 0 && <span className={styles.pickNote}>{meta[i].marks.join(" · ")}</span>}
-          </button>
-        </li>
-      ))}
+              {meta[i].marks.length > 0 && <span className={styles.pickNote}>{meta[i].marks.join(", ")}</span>}
+            </button>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -793,7 +812,8 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
           else if (ann.length > 0) marks.push(PICK_MARK.annotated);
           for (const d of deriveNotes(ex)) marks.push(PICK_MARK[d]);
         }
-        return { verdicts: ARM_KEYS.map((arm) => evaluateSide(ex[arm], truth, tolCentavos).verdict), marks };
+        const tierRank = cur?.contestable ? 2 : cur?.tier === "primary" ? 0 : 1;
+        return { verdicts: ARM_KEYS.map((arm) => evaluateSide(ex[arm], truth, tolCentavos).verdict), marks, tierRank };
       }),
     [examples, tolCentavos],
   );
@@ -836,6 +856,37 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
             {C.DUEL_UNEXPECTED_STATUS} <code>{displayValue(replay.status)}</code>
           </p>
         )}
+      </header>
+
+      {examples.length === 0 || !example ? (
+        <p className={styles.note} data-testid="duel-empty">
+          {C.EMPTY_REPLAY_NOTE}
+        </p>
+      ) : (
+        <>
+          <ExamplePicker examples={examples} meta={meta} selected={selected} onSelect={setSelected} />
+          <ExampleView
+            key={example.task_id}
+            replay={replay}
+            example={example}
+            tolerance={tolerance}
+            runDateStatus={runDateStatus}
+            replayCuration={curation}
+            repro={repro}
+          />
+          <MetricTable
+            n={tally.n}
+            tally={tally}
+            tolerance={tolerance}
+            curation={curation}
+            primaryMetric={primaryMetric}
+            metricNote={metricNote}
+          />
+        </>
+      )}
+
+      <details className={cx(styles.details, styles.detailsFlat)} data-testid="duel-audit-drawer">
+        <summary>Proveniência, curadoria e metadados do artefato ({replay.model_id}, split {replay.split})</summary>
         <dl className={styles.meta} aria-label={C.PROVENANCE_HEADING} data-testid="duel-provenance">
           <div>
             <dt>{L.model}</dt>
@@ -910,7 +961,7 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
           </details>
         )}
         {curation && (
-          <details className={cx(styles.details, styles.detailsFlat)} data-testid="duel-replay-curation" open>
+          <details className={cx(styles.details, styles.detailsFlat)} data-testid="duel-replay-curation">
             <summary>{C.REPLAY_CURATION_HEADING}</summary>
             <div className={styles.stack}>
               {curation.selectionRule && (
@@ -965,34 +1016,7 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
             <ArtifactFields entries={replayExtras} />
           </details>
         )}
-      </header>
-
-      {examples.length === 0 || !example ? (
-        <p className={styles.note} data-testid="duel-empty">
-          {C.EMPTY_REPLAY_NOTE}
-        </p>
-      ) : (
-        <>
-          <MetricTable
-            n={tally.n}
-            tally={tally}
-            tolerance={tolerance}
-            curation={curation}
-            primaryMetric={primaryMetric}
-            metricNote={metricNote}
-          />
-          <ExamplePicker examples={examples} meta={meta} selected={selected} onSelect={setSelected} />
-          <ExampleView
-            key={example.task_id}
-            replay={replay}
-            example={example}
-            tolerance={tolerance}
-            runDateStatus={runDateStatus}
-            replayCuration={curation}
-            repro={repro}
-          />
-        </>
-      )}
+      </details>
     </section>
   );
 }
@@ -1045,7 +1069,15 @@ function ExampleView({
         </dl>
       </header>
 
-      {curation && <CurationBlock curation={curation} replayCuration={replayCuration} />}
+      {curation &&
+        (curation.contestable ? (
+          <CurationBlock curation={curation} replayCuration={replayCuration} />
+        ) : (
+          <details className={cx(styles.details, styles.detailsFlat)}>
+            <summary>Notas de curadoria deste exemplo ({tierName(curation.tier ?? "primary")})</summary>
+            <CurationBlock curation={curation} replayCuration={replayCuration} />
+          </details>
+        ))}
       <Annotations items={ann.annotations} testId="duel-annotations" />
 
       {derived.length > 0 && (

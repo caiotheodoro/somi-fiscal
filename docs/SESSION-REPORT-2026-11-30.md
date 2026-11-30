@@ -81,7 +81,7 @@ A second large shared-VM swarm hardened weak points found in the regrade:
 
 The correct brand source was eventually taken from Caio's local machine, not from stale copies on the VM:
 
-- canonical source: `/Users/caiotheodoro/Documents/avenza/avenza-brand`;
+- canonical source: `avenza-brand` (owner brand repo, created 2026-11-22);
 - canonical commit inspected: `3f95714f95e39aa75db6c9c158767727cf2591dc`;
 - official React source copied into `src/brand/somi/`;
 - logo/icon files were found to match the already shipped SVG assets byte-for-byte;
@@ -188,7 +188,7 @@ All seven artifacts match local files, manifest entries, and production:
 
 Current timeline-interface evidence video:
 
-- file: `/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4`
+- file: `<local-screencast>/rec-8aa5a74f-edited.mp4`
 - sha256: `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`
 - bytes: 26,537,466
 - duration: 33.3 seconds
@@ -348,7 +348,7 @@ Relevant final commits:
 
 8. **Run a fresh full validation after any further UI change**
    - `npm run validate`;
-   - `PLAYWRIGHT_CHROME_PATH=/home/ubuntu/.local/bin/google-chrome npm run test:e2e`;
+   - `PLAYWRIGHT_CHROME_PATH=<path-to-chrome> npm run test:e2e`;
    - `python3 submission/verify_hashes.py` after deployment.
 
 ### Priority 2 — optional/cut scope

@@ -44,7 +44,7 @@
       "duration_seconds": 33.3,
       "bytes": 26537466,
       "sha256": "46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765",
-      "path": "/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4"
+      "path": "local-screencast/rec-8aa5a74f-edited.mp4"
     },
     "speech_validation_limit": "Chrome exposed zero speechSynthesis voices; deterministic UI/script validated, audible speech not validated"
   }

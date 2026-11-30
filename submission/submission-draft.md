@@ -75,7 +75,7 @@ The pre-rebrand performance report is historical only. For the integrated deploy
 
 Current timeline-interface evidence is a concise product-led visible-Chrome recording of production deployment `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t`: hero → guided tour start/stop → timeline progression → 2033 selection → proof drawer → footer signature. It is 33.3 seconds, zero-login and shows no horizontal page overflow after the layout fix.
 
-Primary local file: `/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes. The earlier 3:00 narrated dashboard video remains local historical evidence but shows the superseded interface. Public upload remains operator-required.
+Primary local file: `<local-screencast>/rec-8aa5a74f-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes. The earlier 3:00 narrated dashboard video remains local historical evidence but shows the superseded interface. Public upload remains operator-required.
 
 The deterministic voice guide uses browser speech synthesis of a fixed artifact-derived script. In the Linux evidence browser, `speechSynthesis.getVoices()` exposed zero voices, so audible speech was not validated there; deterministic script state, start/stop behavior and timeline progression were validated.
 
