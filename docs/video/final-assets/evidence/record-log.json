@@ -1,224 +1,218 @@
 {
  "base_url": "https://somi-fiscal.vercel.app/",
- "started_at": "2026-11-30T14:06:21.557Z",
+ "started_at": "2026-11-30T14:52:59.318Z",
  "page_errors": [],
  "bad_responses": [],
  "data_responses": {
-  "data/artifact-manifest.json": "21a0a433a2f3913b2905b75f7f92c5c31227378ac1a940fa7aeff6e6c4841191",
+  "data/artifact-manifest.json": "ca015e69a3660c0951f7f725aa2d2c0053a776154d42fe117d77b40d11d1df19",
   "data/presets.json": "82d9d7c6c24a902ed89188fcd5825bc989dd2ee2700efe24bc62d5bc9958fc15",
   "data/evidence.json": "a7e1240eb52ec13217c9e9f907f96bb0c754978f61509d795005c6f3be5ef79e",
-  "data/eval-scorecard.json": "ac719566263bd12015f6cd75be674462c59bee22833a5b52b8214e56b83a54ab",
-  "data/duel-replay.json": "ac18257dc5fdc98dbbb5a19bbb0fd7ad271ded6770708f2dd7d1f3fd922a6e3e",
+  "data/eval-scorecard.json": "de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e",
+  "data/duel-replay.json": "b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8",
   "data/scenario-vectors.json": "b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97"
  },
- "downloads": [
-  {
-   "file": "download-somi-fiscal_industria-moveis_2025-2033.csv",
-   "sha256": "55c3c5fd34a9fc7c5373bb61a84621982eb77e84ab55b00be8989787daea9725",
-   "bytes": 5350
-  }
- ],
+ "downloads": [],
  "actions": [
   {
    "beat": "b02",
    "t": 6.067,
    "do": "move",
-   "x": 102,
-   "y": 674
+   "x": 157,
+   "y": 486
   },
   {
    "beat": "b04",
    "t": 14.267,
    "do": "scroll",
-   "to": 749
+   "to": 657
   },
   {
    "beat": "b04",
    "t": 15.667,
    "do": "click",
-   "x": 171,
-   "y": 269
+   "x": 222,
+   "y": 259
   },
   {
    "beat": "b05",
    "t": 20.367,
    "do": "scroll",
-   "to": 1043
+   "to": 896
   },
   {
    "beat": "b05",
    "t": 21.367,
    "do": "click",
-   "x": 114,
-   "y": 177
+   "x": 168,
+   "y": 172
   },
   {
    "beat": "b06",
-   "t": 29.233,
+   "t": 29.733,
    "do": "click",
-   "x": 265,
-   "y": 177
+   "x": 306,
+   "y": 172
   },
   {
    "beat": "b07",
-   "t": 35.667,
+   "t": 36.333,
    "do": "click",
-   "x": 417,
-   "y": 177
+   "x": 444,
+   "y": 172
   },
   {
    "beat": "b08",
-   "t": 45.367,
+   "t": 46.033,
    "do": "click",
-   "x": 1326,
-   "y": 177
+   "x": 1272,
+   "y": 172
   },
   {
    "beat": "b09",
-   "t": 51.467,
+   "t": 52.133,
    "do": "scroll",
-   "to": 1189
+   "to": 1074
   },
   {
    "beat": "b09",
-   "t": 52.467,
+   "t": 53.133,
    "do": "move",
-   "x": 171,
+   "x": 219,
    "y": 472
   },
   {
    "beat": "b10",
-   "t": 57.367,
+   "t": 58.033,
    "do": "scroll",
-   "to": 1769
+   "to": 1808
   },
   {
    "beat": "b10",
-   "t": 59.367,
+   "t": 60.033,
    "do": "click",
-   "x": 1327,
-   "y": 51
+   "x": 1275,
+   "y": 50
   },
   {
    "beat": "b11",
-   "t": 62.333,
+   "t": 63,
    "do": "click",
-   "x": 78,
-   "y": 165
+   "x": 136,
+   "y": 140
   },
   {
    "beat": "b11",
-   "t": 63.333,
+   "t": 64,
    "do": "scroll",
-   "to": 2611
+   "to": 2242
   },
   {
    "beat": "b11",
-   "t": 66.933,
+   "t": 67.6,
    "do": "click",
-   "x": 1316,
-   "y": 775
+   "x": 1254,
+   "y": 835
   },
   {
    "beat": "b12",
-   "t": 69.367,
+   "t": 70.033,
    "do": "move",
-   "x": 520,
-   "y": 81
+   "x": 21,
+   "y": -517
   },
   {
    "beat": "b14",
-   "t": 76.633,
+   "t": 77.3,
    "do": "scroll",
-   "to": 3503
+   "to": 3327
   },
   {
    "beat": "b16",
-   "t": 82.2,
+   "t": 82.867,
    "do": "scroll",
-   "to": 3890
+   "to": 4824
   },
   {
    "beat": "b16",
-   "t": 83.2,
+   "t": 83.867,
    "do": "click",
-   "x": 796,
-   "y": 137
+   "x": 1023,
+   "y": 136
   },
   {
    "beat": "b17",
-   "t": 92.667,
+   "t": 93.333,
    "do": "click",
-   "x": 94,
-   "y": 137
+   "x": 169,
+   "y": 136
   },
   {
    "beat": "b18",
-   "t": 100.8,
+   "t": 101.467,
    "do": "scroll",
-   "to": 4685
+   "to": 6295
   },
   {
    "beat": "b19",
-   "t": 112.033,
+   "t": 112.7,
    "do": "move",
-   "x": 542,
-   "y": 280
+   "x": 656,
+   "y": 478
   },
   {
    "beat": "b20",
-   "t": 120.267,
+   "t": 120.933,
    "do": "scroll",
-   "to": 4845
+   "to": 6492
   },
   {
    "beat": "b20",
-   "t": 121.467,
+   "t": 122.133,
    "do": "move",
-   "x": 1077,
-   "y": 338
+   "x": 1044,
+   "y": 68
   },
   {
    "beat": "b21",
-   "t": 130.733,
+   "t": 131.4,
    "do": "move",
-   "x": 424,
-   "y": 368
+   "x": 780,
+   "y": 634
   },
   {
    "beat": "b23",
-   "t": 145,
+   "t": 145.667,
    "do": "scroll",
-   "to": 5495
+   "to": 7391
   },
   {
    "beat": "b24",
-   "t": 157.9,
+   "t": 158.567,
    "do": "click",
-   "x": 1306,
-   "y": 272
+   "x": 1242,
+   "y": 216
   },
   {
    "beat": "b24",
-   "t": 159,
+   "t": 159.667,
    "do": "scroll",
-   "to": 5713
+   "to": 7553
   },
   {
    "beat": "b25",
-   "t": 164.033,
+   "t": 164.7,
    "do": "scroll",
-   "to": 6123
+   "to": 8036
   }
  ],
  "http_status": 200,
  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
- "html_sha256": "f9d9f56d89b74a70c384172a34d135f2a45129682d4139f01435893fb99d2c99",
+ "html_sha256": "b85b0daa83193a0e49bcb2d19a7a17e523c898427b40ab740540379b07e6fa2b",
  "deployment_ids": [
-  "dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7"
+  "dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6"
  ],
- "finished_at": "2026-11-30T14:10:24.622Z",
- "frames_total": 5380,
- "frames_captured": 1430,
- "final_scroll_y": 6123
+ "finished_at": "2026-11-30T14:55:24.188Z",
+ "frames_total": 5400,
+ "frames_captured": 1429,
+ "final_scroll_y": 8036
 }

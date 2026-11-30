@@ -89,3 +89,17 @@ The model-evidence artifacts were regenerated at `2026-11-30T13:36:24Z` with the
 `python3 submission/verify_hashes.py --offline` passes on the working tree (every file matches its manifest entry). Without `--offline` it fails against production, which is the correct result until the working tree is deployed. None of this is a freeze: the working tree had failing unit tests and a failing typecheck in files under change when this was written.
 
 **Integrator TODO:** after integration, the final export, commit and deploy, add a new dated section below with the product commit, deployment identifier, test counts and the output of `python3 submission/verify_hashes.py` (it must print `result: PASS`). Do not edit the sections above.
+
+## Final integrated freeze — 2026-11-30 15:00 UTC
+
+| Item | Value |
+|---|---|
+| Product commit | `839758507e017f54b711705896685b342f5bb171` |
+| Production deployment | `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` |
+| Public production URL | https://somi-fiscal.vercel.app |
+| Production HTML sha256 | `b85b0daa83193a0e49bcb2d19a7a17e523c898427b40ab740540379b07e6fa2b` |
+| GitHub CI | success, run 46443232866 |
+
+Verification: TypeScript pass; 617 unit tests across 16 files passed; 42 end-to-end tests passed and 3 NF-e tests intentionally skipped; accessibility regression suite 10/10 passed; static fallback 14 pass/2 warnings/0 failures; release compliance 0 errors/178 warnings/243 info; `npm audit` and `npm audit --omit=dev` both zero vulnerabilities; `python3 submission/verify_hashes.py` printed PASS for all seven artifacts. Build: `/` 70.5 kB, first-load JS 173 kB.
+
+Production artifact hashes match the table in `submission/submission-draft.md`. The new narrated post-rebrand production video was recorded from this deployment; its hashes and limits are recorded in the same file. A later commit that only updates this documentation and video pipeline metadata does not change product code or generated artifacts.

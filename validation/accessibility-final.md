@@ -192,3 +192,16 @@ Limits of the test: it uses a simplified accessible-name computation, samples th
 - Criteria that need judgement: 1.3.2 reading order, 1.3.3, 1.4.1 use of colour (the composition bar and coverage badges were not assessed), 1.4.5, 1.4.13, 2.4.4 link purpose, 2.5.x gestures, 3.2.x, 3.3.x, cognitive load of the dense tables.
 - The working tree after the rebrand and the scenario-lab, duel and time-machine edits in progress.
 - Evidence files live in `/tmp/a11y/out/{prod,local}/` (axe JSON, tab sequences, aria snapshot, screenshots) and are not retained in Git.
+
+## Addendum — integrated rebrand build, 2026-11-30
+
+The audit above measured the pre-rebrand deployment. The integrated warm-paper build was then re-verified locally from the same static export used for production commit `839758507e017f54b711705896685b342f5bb171`:
+
+| Check | Result |
+|---|---|
+| `tests/e2e/accessibility.spec.ts` | 10/10 passed |
+| Keyboard tab walk, names, grouping, skip link, radio operation, target size, reduced motion, 320 px reflow, 200% zoom | passed in that suite |
+| Rendered-text contrast probe | passed in that suite |
+| Full WCAG certification / screen-reader review | still not claimed |
+
+The production deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` serves the same static export. This remains a programmatic smoke/regression audit, not a WCAG conformance claim.

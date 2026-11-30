@@ -76,8 +76,8 @@ const CURSOR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="2
   const rect = (a) => page.evaluate((a) => {
     const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
     let els = [...document.querySelectorAll(a.sel)];
-    if (a.text) els = els.filter((e) => (e.innerText || e.textContent || '').includes(a.text));
-    if (a.exact) els = els.filter((e) => (e.innerText || '').trim() === a.exact);
+    if (a.text) els = els.filter((e) => (e.innerText || e.textContent || '').toLowerCase().includes(String(a.text).toLowerCase()));
+    if (a.exact) els = els.filter((e) => (e.innerText || '').trim().toLowerCase() === String(a.exact).toLowerCase());
     if (a.closest) els = els.map((e) => e.closest(a.closest)).filter(Boolean);
     // prefer the innermost match when filtering by text
     if (a.text || a.exact) els = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));

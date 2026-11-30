@@ -358,3 +358,9 @@ async function measure(context, label) {
 ```
 
 The scripts and raw outputs live in `/tmp/somi-perf/` on the orchestrator VM. They are not committed, because this lane may write only this file and its wiki report; copy them into `scripts/` if the measurement should be rerun after the rebrand deploys.
+
+## Addendum — integrated rebrand deployment, 2026-11-30
+
+The measurements above are for pre-rebrand deployment `dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7` and must not be quoted for the current interface. The integrated deployment is `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` at product commit `839758507e017f54b711705896685b342f5bb171`; production build output was `/` 70.5 kB and first-load JS 173 kB.
+
+A limited root-document curl probe of the new production alias (25 fresh curl processes, same build VM, edge cache hits; not a browser or Lighthouse run) measured TTFB min/p50/p90/max 69.0/74.4/90.3/246.5 ms and total time 75.7/86.8/102.8/262.1 ms. The maxima coincided with concurrent video encoding on the VM and should be read as noise-affected. No edge-miss, Brazil, real-device or Lighthouse measurement is claimed here.

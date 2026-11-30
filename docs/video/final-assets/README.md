@@ -19,23 +19,20 @@ it with a human narrator or re-record it against a new deployment.
 | `evidence/` | `record-log.json`, `timeline.json`, `contact-sheet.jpg`, the CSV exported during the recording, voice model card |
 | `MANIFEST.sha256` | Hashes of every file above |
 
-`media/*.mp4` and `media/*.wav` are git-ignored by `media/.gitignore` (about 98 MB). The same files are in
+`media/*.mp4` and `media/*.wav` are git-ignored by `media/.gitignore` (about 69 MB). The same files are in
 `~/somi-video2/out/` on the build VM. Whoever integrates decides whether to track or host them.
 
 ## What the video is, plainly
 
-- One continuous take of `https://somi-fiscal.vercel.app/` (deployment `dpl_2SDyvqbT4C1SuVoRiTFPCwGhhGP7`), no login, no cuts, no zoom, no music, no title cards.
-- It shows the app as deployed at record time: the earlier dark-green interface, 12 duel examples, and the
-  "acerto piloto" column that uses a R$ 0,05 tolerance. It does not show the Avenza rebrand or the regenerated
-  artifacts in the working tree, because those are not deployed.
+- One continuous take of `https://somi-fiscal.vercel.app/` (post-rebrand deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6`), no login, no cuts, no zoom, no music, no title cards.
+- It shows the warm-paper Somi interface deployed at record time, 16 annotated duel examples, strict centavo accuracy as the primary scorecard metric, and the regenerated artifacts in production.
 - The voice is synthetic (Piper `pt_BR-faber-medium`). The last line of the narration says so.
 - Clicks and scrolls are real browser events driven by a script. Two things are injected into the page for the
   recording only: a pointer image, because headless Chrome draws none, and a style that turns off smooth
   scrolling so the script controls scroll speed.
 - The picture is assembled from screenshots at a virtual 30 fps, not captured in real time. Interface
   transitions shorter than a frame step look instantaneous.
-- No human has watched the video end to end or listened to the narration. Checks were frame samples and an
-  automatic transcription (see `swarm/wiki2/video-production.md`).
+- No human has watched the video end to end or listened to the narration. Automated checks were frame samples/contact sheet plus the recorder log (0 page errors, 0 bad responses).
 
 ## Re-voice with a human narrator
 
@@ -60,9 +57,7 @@ bash pipeline/03_mux.sh                              # about 2 min
 
 The recorder stops with an error if a target is missing. Selectors and visible strings in
 `pipeline/script.json` match the current production DOM ("Proof-DAG citável", "Scorecard real de pilotos",
-`dev_T6_0006`, `[data-testid=scenario-lab-toggle]`, section ids). After the rebrand is deployed, expect to
-update some of them, and re-check beats b16, b17 and b21 against the new artifacts: the duel figures and the
-"tolerates five centavos" sentence are only true for the current production data.
+`dev_T6_0006`, `[data-testid=scenario-lab-toggle]`, section ids). Selectors and beats were updated for the post-rebrand production DOM. If the interface changes again, re-check them before recording.
 
 Requirements used: Node with Playwright 1.65.1 (loaded from the repo's `node_modules`; override with
 `PLAYWRIGHT_MODULE`), Chrome for Testing 156 (`CHROME_PATH`), ffmpeg 4.4.2, Python 3 with `piper-tts` 1.8.0

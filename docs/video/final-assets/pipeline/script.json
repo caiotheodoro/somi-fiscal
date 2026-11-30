@@ -1,453 +1,453 @@
 {
- "title": "Somi Fiscal — demonstração narrada (pt-BR)",
- "base_url": "https://somi-fiscal.vercel.app/",
- "viewport": {
-  "width": 1440,
-  "height": 810,
-  "device_scale_factor": 1.3333333333333333
- },
- "fps": 30,
- "voice": {
-  "engine": "piper-tts 1.8.0",
-  "model": "pt_BR-faber-medium",
-  "length_scale": 0.92,
-  "sentence_silence": 0.25
- },
- "defaults": {
-  "lead": 0.3,
-  "tail": 0.15
- },
- "beats": [
-  {
-   "id": "b01",
-   "shot": "S1 Abertura",
-   "lead": 0.8,
-   "caption": "A reforma tributária muda o cálculo da mesma operação ano a ano, até 2033.",
-   "say": "A reforma tributária muda o cálculo da mesma operação ano a ano, até 2033.",
-   "actions": []
+  "title": "Somi Fiscal — demonstração narrada (pt-BR)",
+  "base_url": "https://somi-fiscal.vercel.app/",
+  "viewport": {
+    "width": 1440,
+    "height": 810,
+    "device_scale_factor": 1.3333333333333333
   },
-  {
-   "id": "b02",
-   "shot": "S1 Abertura",
-   "caption": "No Somi Fiscal, quem calcula é o motor. O modelo de linguagem só é comparado com ele.",
-   "say": "No Sômi Fiscal, quem calcula é o motor. O modelo de linguagem só é comparado com ele.",
-   "actions": [
+  "fps": 30,
+  "voice": {
+    "engine": "piper-tts 1.8.0",
+    "model": "pt_BR-faber-medium",
+    "length_scale": 0.92,
+    "sentence_silence": 0.25
+  },
+  "defaults": {
+    "lead": 0.3,
+    "tail": 0.15
+  },
+  "beats": [
     {
-     "do": "move",
-     "sel": "a",
-     "text": "abrir simulador",
-     "at": 0.3,
-     "dur": 1.4
-    }
-   ]
-  },
-  {
-   "id": "b03",
-   "shot": "S1 Abertura",
-   "caption": "Esta é a aplicação em produção, sem login.",
-   "say": "Esta é a aplicação em produção, sem login.",
-   "actions": []
-  },
-  {
-   "id": "b04",
-   "shot": "S2 Simulador",
-   "lead": 1.1,
-   "caption": "A operação é sintética: uma indústria de móveis vende R$ 100.000,00 antes dos tributos.",
-   "say": "A operação é sintética: uma indústria de móveis vende cem mil reais antes dos tributos.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "#simulador",
-     "offset": 8,
-     "at": 0,
-     "dur": 1.3
+      "id": "b01",
+      "shot": "S1 Abertura",
+      "lead": 0.8,
+      "caption": "A reforma tributária muda o cálculo da mesma operação ano a ano, até 2033.",
+      "say": "A reforma tributária muda o cálculo da mesma operação ano a ano, até 2033.",
+      "actions": []
     },
     {
-     "do": "click",
-     "sel": "input[value=\"industria-moveis\"]",
-     "closest": "label",
-     "at": 1.4,
-     "dur": 0.9
-    }
-   ]
-  },
-  {
-   "id": "b05",
-   "shot": "S2 Simulador",
-   "lead": 1.0,
-   "caption": "Em 2025, o débito bruto, sem créditos, é de R$ 47.483,71.",
-   "say": "Em 2025, o débito bruto, sem créditos, é de quarenta e sete mil, quatrocentos e oitenta e três reais e setenta e um centavos.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "input[value=\"2025\"]",
-     "closest": "label",
-     "offset": 150,
-     "at": 0,
-     "dur": 1.0
+      "id": "b02",
+      "shot": "S1 Abertura",
+      "caption": "No Somi Fiscal, quem calcula é o motor. O modelo de linguagem só é comparado com ele.",
+      "say": "No Sômi Fiscal, quem calcula é o motor. O modelo de linguagem só é comparado com ele.",
+      "actions": [
+        {
+          "do": "move",
+          "sel": "a",
+          "text": "abrir simulador",
+          "at": 0.3,
+          "dur": 1.4
+        }
+      ]
     },
     {
-     "do": "click",
-     "sel": "input[value=\"2025\"]",
-     "closest": "label",
-     "at": 1.0,
-     "dur": 0.7
-    }
-   ]
-  },
-  {
-   "id": "b06",
-   "shot": "S2 Simulador",
-   "lead": 0.7,
-   "caption": "Em 2026, ano de teste, CBS e IBS aparecem na nota; o débito bruto não muda.",
-   "say": "Em 2026, ano de teste, C B S e I B S aparecem na nota; o débito bruto não muda.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "input[value=\"2026\"]",
-     "closest": "label",
-     "at": 0,
-     "dur": 0.7
-    }
-   ]
-  },
-  {
-   "id": "b07",
-   "shot": "S2 Simulador",
-   "lead": 0.7,
-   "caption": "Em 2027, acaba a cobrança de PIS e Cofins e a CBS passa a valer: R$ 30.751,22.",
-   "say": "Em 2027, acaba a cobrança de PIS e Cofins e a C B S passa a valer: trinta mil, setecentos e cinquenta e um reais e vinte e dois centavos.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "input[value=\"2027\"]",
-     "closest": "label",
-     "at": 0,
-     "dur": 0.7
-    }
-   ]
-  },
-  {
-   "id": "b08",
-   "shot": "S2 Simulador",
-   "lead": 0.8,
-   "caption": "Em 2033, restam CBS e IBS: R$ 26.500,00.",
-   "say": "Em 2033, restam C B S e I B S: vinte e seis mil e quinhentos reais.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "input[value=\"2033\"]",
-     "closest": "label",
-     "at": 0,
-     "dur": 0.8
-    }
-   ]
-  },
-  {
-   "id": "b09",
-   "shot": "S2 Simulador",
-   "lead": 0.8,
-   "caption": "Depois de 2026, as alíquotas são estimativas, não alíquotas fixadas em lei.",
-   "say": "Depois de 2026, as alíquotas são estimativas, não alíquotas fixadas em lei.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "strong",
-     "text": "Alíquotas de referência estimadas",
-     "offset": 430,
-     "at": 0,
-     "dur": 1.0
+      "id": "b03",
+      "shot": "S1 Abertura",
+      "caption": "Esta é a aplicação em produção, sem login.",
+      "say": "Esta é a aplicação em produção, sem login.",
+      "actions": []
     },
     {
-     "do": "move",
-     "sel": "strong",
-     "text": "Alíquotas de referência estimadas",
-     "at": 1.0,
-     "dur": 0.8,
-     "dx": -40,
-     "dy": 34
-    }
-   ]
-  },
-  {
-   "id": "b10",
-   "shot": "S3 Tabela e CSV",
-   "lead": 1.0,
-   "caption": "A tabela compara os nove anos e pode ser exportada em CSV.",
-   "say": "A tabela compara os nove anos e pode ser exportada em C S V.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "h3",
-     "text": "Comparação ano a ano",
-     "offset": 40,
-     "at": 0,
-     "dur": 1.4
+      "id": "b04",
+      "shot": "S2 Simulador",
+      "lead": 1.1,
+      "caption": "A operação é sintética: uma indústria de móveis vende R$ 100.000,00 antes dos tributos.",
+      "say": "A operação é sintética: uma indústria de móveis vende cem mil reais antes dos tributos.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#simulador",
+          "offset": 8,
+          "at": 0,
+          "dur": 1.3
+        },
+        {
+          "do": "click",
+          "sel": "input[value=\"industria-moveis\"]",
+          "closest": "label",
+          "at": 1.4,
+          "dur": 0.9
+        }
+      ]
     },
     {
-     "do": "click",
-     "sel": "button",
-     "text": "Exportar CSV",
-     "at": 2.0,
-     "dur": 1.0
-    }
-   ]
-  },
-  {
-   "id": "b11",
-   "shot": "S4 Prova",
-   "lead": 1.6,
-   "caption": "Cada linha traz a prova emitida pelo motor: regra, citação legal, fórmula, entradas e saída.",
-   "say": "Cada linha traz a prova emitida pelo motor: regra, citação legal, fórmula, entradas e saída.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "table button",
-     "text": "2025",
-     "at": 0,
-     "dur": 0.9
+      "id": "b05",
+      "shot": "S2 Simulador",
+      "lead": 1.0,
+      "caption": "Em 2025, o valor a recolher calculado pelo motor é de R$ 47.483,71.",
+      "say": "Em 2025, o valor a recolher calculado pelo motor é de quarenta e sete mil, quatrocentos e oitenta e três reais e setenta e um centavos.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "input[value=\"2025\"]",
+          "closest": "label",
+          "offset": 150,
+          "at": 0,
+          "dur": 1.0
+        },
+        {
+          "do": "click",
+          "sel": "input[value=\"2025\"]",
+          "closest": "label",
+          "at": 1.0,
+          "dur": 0.7
+        }
+      ]
     },
     {
-     "do": "scroll",
-     "sel": "h3",
-     "text": "Proof-DAG citável",
-     "offset": 150,
-     "at": 1.0,
-     "dur": 1.2
+      "id": "b06",
+      "shot": "S2 Simulador",
+      "lead": 0.7,
+      "caption": "Em 2026, ano de teste, CBS e IBS aparecem na nota; o valor a recolher não muda.",
+      "say": "Em 2026, ano de teste, C B S e I B S aparecem na nota; o valor a recolher não muda.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "input[value=\"2026\"]",
+          "closest": "label",
+          "at": 0,
+          "dur": 0.7
+        }
+      ]
     },
     {
-     "do": "click",
-     "sel": "button",
-     "text": "Próximo passo",
-     "at": 4.6,
-     "dur": 1.2
-    }
-   ]
-  },
-  {
-   "id": "b12",
-   "shot": "S4 Prova",
-   "lead": 0.6,
-   "caption": "Se existe lacuna, o aviso aparece na tela: em 2025, parte do total legado não tem passo próprio na prova.",
-   "say": "Se existe lacuna, o aviso aparece na tela: em 2025, parte do total legado não tem passo próprio na prova.",
-   "actions": [
-    {
-     "do": "move",
-     "sel": "strong,b,p",
-     "text": "Lacuna de prova legada",
-     "at": 0,
-     "dur": 0.9,
-     "dx": -200,
-     "dy": 0
-    }
-   ]
-  },
-  {
-   "id": "b14",
-   "shot": "S5 Duelo gravado",
-   "lead": 1.0,
-   "caption": "O duelo não chama modelo ao vivo. São execuções gravadas de um piloto.",
-   "say": "O duelo não chama modelo ao vivo. São execuções gravadas de um piloto.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "#duelo",
-     "offset": 8,
-     "at": 0,
-     "dur": 1.5
-    }
-   ]
-  },
-  {
-   "id": "b16",
-   "shot": "S5 Duelo gravado",
-   "lead": 1.7,
-   "caption": "Neste exemplo, sem a lei, o modelo erra por R$ 1.968,34. Com o texto legal, chega ao valor do motor.",
-   "say": "Neste exemplo, sem a lei, o modelo erra por mil, novecentos e sessenta e oito reais e trinta e quatro centavos. Com o texto legal, chega ao valor do motor.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "button",
-     "text": "dev_T6_0006",
-     "offset": 110,
-     "at": 0,
-     "dur": 1.0
+      "id": "b07",
+      "shot": "S2 Simulador",
+      "lead": 0.7,
+      "caption": "Em 2027, acaba a cobrança de PIS e Cofins e a CBS passa a valer: R$ 30.751,22.",
+      "say": "Em 2027, acaba a cobrança de PIS e Cofins e a C B S passa a valer: trinta mil, setecentos e cinquenta e um reais e vinte e dois centavos.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "input[value=\"2027\"]",
+          "closest": "label",
+          "at": 0,
+          "dur": 0.7
+        }
+      ]
     },
     {
-     "do": "click",
-     "sel": "button",
-     "text": "dev_T6_0006",
-     "at": 1.0,
-     "dur": 0.8
-    }
-   ]
-  },
-  {
-   "id": "b17",
-   "shot": "S5 Duelo gravado",
-   "lead": 1.0,
-   "caption": "Nem sempre: neste outro, mesmo com o texto legal, a diferença ainda é de R$ 939,30.",
-   "say": "Nem sempre: neste outro, mesmo com o texto legal, a diferença ainda é de novecentos e trinta e nove reais e trinta centavos.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "button",
-     "text": "dev_T6_0000",
-     "at": 0,
-     "dur": 0.9
-    }
-   ]
-  },
-  {
-   "id": "b18",
-   "shot": "S6 Evidência",
-   "lead": 1.0,
-   "caption": "A evidência externa é estreita. De 10.000 vetores, a calculadora aberta da Receita aceitou 9.897, sem discrepância nos campos comparados.",
-   "say": "A evidência externa é estreita. De dez mil vetores, a calculadora aberta da Receita aceitou nove mil, oitocentos e noventa e sete, sem discrepância nos campos comparados.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "#evidencia",
-     "offset": 8,
-     "at": 0,
-     "dur": 1.5
-    }
-   ]
-  },
-  {
-   "id": "b19",
-   "shot": "S6 Evidência",
-   "caption": "Um controle negativo, com arredondamento trocado, gerou 11 discrepâncias em 986 casos: a verificação consegue falhar.",
-   "say": "Um controle negativo, com arredondamento trocado, gerou onze discrepâncias em novecentos e oitenta e seis casos: a verificação consegue falhar.",
-   "actions": [
-    {
-     "do": "move",
-     "sel": "#evidencia *",
-     "exact": "11 de 986",
-     "at": 0,
-     "dur": 1.0,
-     "dy": 40
-    }
-   ]
-  },
-  {
-   "id": "b20",
-   "shot": "S6 Evidência",
-   "lead": 1.0,
-   "caption": "O recibo cobre apenas a aritmética de CBS, IBS e Imposto Seletivo. Não cobre tributos legados, créditos, Simples nem as alíquotas futuras.",
-   "say": "O recibo cobre apenas a aritmética de C B S, I B S e Imposto Seletivo. Não cobre tributos legados, créditos, Simples nem as alíquotas futuras.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "#evidencia *",
-     "exact": "VETORES DO RECIBO",
-     "offset": 40,
-     "at": 0,
-     "dur": 1.0
+      "id": "b08",
+      "shot": "S2 Simulador",
+      "lead": 0.8,
+      "caption": "Em 2033, restam CBS e IBS: R$ 26.500,00.",
+      "say": "Em 2033, restam C B S e I B S: vinte e seis mil e quinhentos reais.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "input[value=\"2033\"]",
+          "closest": "label",
+          "at": 0,
+          "dur": 0.8
+        }
+      ]
     },
     {
-     "do": "move",
-     "sel": "h3",
-     "text": "Limite de cobertura",
-     "at": 1.2,
-     "dur": 0.9,
-     "dy": 60
-    }
-   ]
-  },
-  {
-   "id": "b21",
-   "shot": "S6 Evidência",
-   "caption": "Os resultados são de piloto, não confirmatórios. Aqui, a coluna de acerto tolera até cinco centavos; ao centavo, o acerto é menor.",
-   "say": "Os resultados são de piloto, não confirmatórios. Aqui, a coluna de acerto tolera até cinco centavos; ao centavo, o acerto é menor.",
-   "actions": [
-    {
-     "do": "move",
-     "sel": "h3",
-     "text": "Scorecard real de pilotos",
-     "at": 0,
-     "dur": 1.0,
-     "dy": 90,
-     "dx": 60
-    }
-   ]
-  },
-  {
-   "id": "b22",
-   "shot": "S6 Evidência",
-   "caption": "Parte dos exemplos depende de uma hipótese de crédito discutível, e as execuções não têm data registrada.",
-   "say": "Parte dos exemplos depende de uma hipótese de crédito discutível, e as execuções não têm data registrada.",
-   "actions": []
-  },
-  {
-   "id": "b23",
-   "shot": "S7 Cenário hipotético",
-   "lead": 1.0,
-   "caption": "O laboratório de cenários é só hipótese e vem desligado. O split payment, artigos 31 a 35 da Lei Complementar 214, depende de ato conjunto do Comitê Gestor do IBS e da Receita.",
-   "say": "O laboratório de cenários é só hipótese e vem desligado. O split payment, artigos 31 a 35 da Lei Complementar duzentos e catorze, depende de ato conjunto do Comitê Gestor do I B S e da Receita.",
-   "actions": [
-    {
-     "do": "scroll",
-     "sel": "#cenarios",
-     "offset": 8,
-     "at": 0,
-     "dur": 1.5
-    }
-   ]
-  },
-  {
-   "id": "b24",
-   "shot": "S7 Cenário hipotético",
-   "lead": 1.0,
-   "caption": "Quando ligado, calcula apenas custo de prazo no caixa. Não calcula imposto devido.",
-   "say": "Quando ligado, calcula apenas custo de prazo no caixa. Não calcula imposto devido.",
-   "actions": [
-    {
-     "do": "click",
-     "sel": "[data-testid=scenario-lab-toggle]",
-     "at": 0,
-     "dur": 0.9
+      "id": "b09",
+      "shot": "S2 Simulador",
+      "lead": 0.8,
+      "caption": "Depois de 2026, as alíquotas são estimativas, não alíquotas fixadas em lei.",
+      "say": "Depois de 2026, as alíquotas são estimativas, não alíquotas fixadas em lei.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "strong",
+          "text": "Alíquotas de referência estimadas",
+          "offset": 430,
+          "at": 0,
+          "dur": 1.0
+        },
+        {
+          "do": "move",
+          "sel": "strong",
+          "text": "Alíquotas de referência estimadas",
+          "at": 1.0,
+          "dur": 0.8,
+          "dx": -40,
+          "dy": 34
+        }
+      ]
     },
     {
-     "do": "scroll",
-     "sel": "h2",
-     "text": "Laboratório de cenários",
-     "offset": 32,
-     "at": 1.1,
-     "dur": 1.2
-    }
-   ]
-  },
-  {
-   "id": "b25",
-   "shot": "S8 Fecho",
-   "lead": 1.0,
-   "caption": "Não é parecer fiscal, contábil ou jurídico, e o conteúdo legal não foi revisado por um profissional tributário.",
-   "say": "Não é parecer fiscal, contábil ou jurídico, e o conteúdo legal não foi revisado por um profissional tributário.",
-   "actions": [
+      "id": "b10",
+      "shot": "S3 Tabela e CSV",
+      "lead": 1.0,
+      "caption": "A tabela compara os nove anos e pode ser exportada em CSV.",
+      "say": "A tabela compara os nove anos e pode ser exportada em C S V.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "h3",
+          "text": "Comparação ano a ano",
+          "offset": 40,
+          "at": 0,
+          "dur": 1.4
+        },
+        {
+          "do": "click",
+          "sel": "button",
+          "text": "Exportar CSV",
+          "at": 2.0,
+          "dur": 1.0
+        }
+      ]
+    },
     {
-     "do": "scroll",
-     "sel": "#signoff",
-     "offset": 330,
-     "at": 0,
-     "dur": 1.5
+      "id": "b11",
+      "shot": "S4 Prova",
+      "lead": 1.6,
+      "caption": "Cada linha traz a prova emitida pelo motor: regra, citação legal, fórmula, entradas e saída.",
+      "say": "Cada linha traz a prova emitida pelo motor: regra, citação legal, fórmula, entradas e saída.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "table button",
+          "text": "2025",
+          "at": 0,
+          "dur": 0.9
+        },
+        {
+          "do": "scroll",
+          "sel": "h3",
+          "text": "Proof-DAG citável",
+          "offset": 150,
+          "at": 1.0,
+          "dur": 1.2
+        },
+        {
+          "do": "click",
+          "sel": "button",
+          "text": "Próximo passo",
+          "at": 4.6,
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "shot": "S4 Prova",
+      "lead": 0.6,
+      "caption": "Se existe lacuna, o aviso aparece na tela: em 2025, parte do total legado não tem passo próprio na prova.",
+      "say": "Se existe lacuna, o aviso aparece na tela: em 2025, parte do total legado não tem passo próprio na prova.",
+      "actions": [
+        {
+          "do": "move",
+          "sel": "strong,b,p",
+          "text": "Lacuna de prova legada",
+          "at": 0,
+          "dur": 0.9,
+          "dx": -200,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "shot": "S5 Duelo gravado",
+      "lead": 1.0,
+      "caption": "O duelo não chama modelo ao vivo. São execuções gravadas de um piloto.",
+      "say": "O duelo não chama modelo ao vivo. São execuções gravadas de um piloto.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#duelo",
+          "offset": 8,
+          "at": 0,
+          "dur": 1.5
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "shot": "S5 Duelo gravado",
+      "lead": 1.7,
+      "caption": "Neste exemplo, sem a lei, o modelo erra por R$ 1.968,34. Com o texto legal, chega ao valor do motor.",
+      "say": "Neste exemplo, sem a lei, o modelo erra por mil, novecentos e sessenta e oito reais e trinta e quatro centavos. Com o texto legal, chega ao valor do motor.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "button",
+          "text": "dev_T6_0006",
+          "offset": 110,
+          "at": 0,
+          "dur": 1.0
+        },
+        {
+          "do": "click",
+          "sel": "button",
+          "text": "dev_T6_0006",
+          "at": 1.0,
+          "dur": 0.8
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "shot": "S5 Duelo gravado",
+      "lead": 1.0,
+      "caption": "Nem sempre: neste outro, mesmo com o texto legal, a diferença ainda é de R$ 939,30.",
+      "say": "Nem sempre: neste outro, mesmo com o texto legal, a diferença ainda é de novecentos e trinta e nove reais e trinta centavos.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "button",
+          "text": "dev_T6_0000",
+          "at": 0,
+          "dur": 0.9
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "shot": "S6 Evidência",
+      "lead": 1.0,
+      "caption": "A evidência externa é estreita. De 10.000 vetores, a calculadora aberta da Receita aceitou 9.897, sem discrepância nos campos comparados.",
+      "say": "A evidência externa é estreita. De dez mil vetores, a calculadora aberta da Receita aceitou nove mil, oitocentos e noventa e sete, sem discrepância nos campos comparados.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#evidencia",
+          "offset": 8,
+          "at": 0,
+          "dur": 1.5
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "shot": "S6 Evidência",
+      "caption": "Um controle negativo, com arredondamento trocado, gerou 11 discrepâncias em 986 casos: a verificação consegue falhar.",
+      "say": "Um controle negativo, com arredondamento trocado, gerou onze discrepâncias em novecentos e oitenta e seis casos: a verificação consegue falhar.",
+      "actions": [
+        {
+          "do": "move",
+          "sel": "#evidencia *",
+          "exact": "11 de 986",
+          "at": 0,
+          "dur": 1.0,
+          "dy": 40
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "shot": "S6 Evidência",
+      "lead": 1.0,
+      "caption": "O recibo cobre apenas a aritmética de CBS, IBS e Imposto Seletivo. Não cobre tributos legados, créditos, Simples nem as alíquotas futuras.",
+      "say": "O recibo cobre apenas a aritmética de C B S, I B S e Imposto Seletivo. Não cobre tributos legados, créditos, Simples nem as alíquotas futuras.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#evidencia *",
+          "exact": "Vetores gerados",
+          "offset": 40,
+          "at": 0,
+          "dur": 1.0
+        },
+        {
+          "do": "move",
+          "sel": "h3",
+          "text": "Limite de cobertura",
+          "at": 1.2,
+          "dur": 0.9,
+          "dy": 60
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "shot": "S6 Evidência",
+      "caption": "Os resultados são de piloto, não confirmatórios. Aqui, a coluna de acerto tolera até cinco centavos; ao centavo, o acerto é menor.",
+      "say": "Os resultados são de piloto, não confirmatórios. Aqui, a coluna de acerto tolera até cinco centavos; ao centavo, o acerto é menor.",
+      "actions": [
+        {
+          "do": "move",
+          "sel": "h3",
+          "text": "Scorecard real de pilotos",
+          "at": 0,
+          "dur": 1.0,
+          "dy": 90,
+          "dx": 60
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "shot": "S6 Evidência",
+      "caption": "Parte dos exemplos depende de uma hipótese de crédito discutível, e as execuções não têm data registrada.",
+      "say": "Parte dos exemplos depende de uma hipótese de crédito discutível, e as execuções não têm data registrada.",
+      "actions": []
+    },
+    {
+      "id": "b23",
+      "shot": "S7 Cenário hipotético",
+      "lead": 1.0,
+      "caption": "O laboratório de cenários é só hipótese e vem desligado. O split payment, artigos 31 a 35 da Lei Complementar 214, depende de ato conjunto do Comitê Gestor do IBS e da Receita.",
+      "say": "O laboratório de cenários é só hipótese e vem desligado. O split payment, artigos 31 a 35 da Lei Complementar duzentos e catorze, depende de ato conjunto do Comitê Gestor do I B S e da Receita.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#cenarios",
+          "offset": 8,
+          "at": 0,
+          "dur": 1.5
+        }
+      ]
+    },
+    {
+      "id": "b24",
+      "shot": "S7 Cenário hipotético",
+      "lead": 1.0,
+      "caption": "Quando ligado, calcula apenas custo de prazo no caixa. Não calcula imposto devido.",
+      "say": "Quando ligado, calcula apenas custo de prazo no caixa. Não calcula imposto devido.",
+      "actions": [
+        {
+          "do": "click",
+          "sel": "[data-testid=scenario-lab-toggle]",
+          "at": 0,
+          "dur": 0.9
+        },
+        {
+          "do": "scroll",
+          "sel": "h2",
+          "text": "Laboratório de cenários",
+          "offset": 32,
+          "at": 1.1,
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "shot": "S8 Fecho",
+      "lead": 1.0,
+      "caption": "Não é parecer fiscal, contábil ou jurídico, e o conteúdo legal não foi revisado por um profissional tributário.",
+      "say": "Não é parecer fiscal, contábil ou jurídico, e o conteúdo legal não foi revisado por um profissional tributário.",
+      "actions": [
+        {
+          "do": "scroll",
+          "sel": "#signoff",
+          "offset": 330,
+          "at": 0,
+          "dur": 1.5
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "shot": "S8 Fecho",
+      "caption": "O que fica na tela é a diferença entre cálculo, evidência, estimativa e hipótese.",
+      "say": "O que fica na tela é a diferença entre cálculo, evidência, estimativa e hipótese.",
+      "actions": []
+    },
+    {
+      "id": "b27",
+      "shot": "S8 Fecho",
+      "tail": 0.9,
+      "caption": "Esta narração usa voz sintética.",
+      "say": "Esta narração usa voz sintética.",
+      "actions": []
     }
-   ]
-  },
-  {
-   "id": "b26",
-   "shot": "S8 Fecho",
-   "caption": "O que fica na tela é a diferença entre cálculo, evidência, estimativa e hipótese.",
-   "say": "O que fica na tela é a diferença entre cálculo, evidência, estimativa e hipótese.",
-   "actions": []
-  },
-  {
-   "id": "b27",
-   "shot": "S8 Fecho",
-   "tail": 0.9,
-   "caption": "Esta narração usa voz sintética.",
-   "say": "Esta narração usa voz sintética.",
-   "actions": []
-  }
- ]
+  ]
 }
