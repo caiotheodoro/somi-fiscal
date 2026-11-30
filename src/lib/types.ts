@@ -64,6 +64,9 @@ export type EvidenceData = {
     tolerance_brl: string;
     n_discrepancies: number;
     negative_control?: Record<string, unknown>;
+    rfb_rejected?: Record<string, number>;
+    n_rfb_rejected?: number;
+    excluded_not_implemented_by_rfb?: string[];
     not_covered: string[];
     sha256: string;
   };

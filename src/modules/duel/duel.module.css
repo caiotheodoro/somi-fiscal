@@ -129,6 +129,7 @@
   gap: 0.25rem;
 }
 .dot {
+  position: relative;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;

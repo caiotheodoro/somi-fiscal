@@ -36,10 +36,10 @@
           },
           "as_of": "2025-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -89,10 +89,10 @@
           },
           "as_of": "2026-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -156,10 +156,10 @@
           },
           "as_of": "2027-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -204,10 +204,10 @@
           },
           "as_of": "2028-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -252,10 +252,10 @@
           },
           "as_of": "2029-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -309,10 +309,10 @@
           },
           "as_of": "2030-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -366,10 +366,10 @@
           },
           "as_of": "2031-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -423,10 +423,10 @@
           },
           "as_of": "2032-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -480,10 +480,10 @@
           },
           "as_of": "2033-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -515,8 +515,8 @@
         "selective_tax_category": "sugary_beverage"
       },
       "id": "bebida-acucarada",
-      "label": "Bebida açucarada — Imposto Seletivo",
-      "operation": "Venda de mercadoria sujeita a IS estimado",
+      "label": "Bebida açucarada — IS hipotético",
+      "operation": "Venda de mercadoria com alíquota de IS hipotética",
       "rows": [
         {
           "answer": {
@@ -533,10 +533,10 @@
           },
           "as_of": "2025-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -586,10 +586,10 @@
           },
           "as_of": "2026-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -653,10 +653,10 @@
           },
           "as_of": "2027-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -711,10 +711,10 @@
           },
           "as_of": "2028-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -769,10 +769,10 @@
           },
           "as_of": "2029-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -836,10 +836,10 @@
           },
           "as_of": "2030-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -903,10 +903,10 @@
           },
           "as_of": "2031-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -970,10 +970,10 @@
           },
           "as_of": "2032-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1037,10 +1037,10 @@
           },
           "as_of": "2033-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1100,10 +1100,10 @@
           },
           "as_of": "2025-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1143,10 +1143,10 @@
           },
           "as_of": "2026-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1200,10 +1200,10 @@
           },
           "as_of": "2027-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1248,10 +1248,10 @@
           },
           "as_of": "2028-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1296,10 +1296,10 @@
           },
           "as_of": "2029-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1353,10 +1353,10 @@
           },
           "as_of": "2030-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1410,10 +1410,10 @@
           },
           "as_of": "2031-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1467,10 +1467,10 @@
           },
           "as_of": "2032-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1524,10 +1524,10 @@
           },
           "as_of": "2033-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1559,7 +1559,7 @@
         "selective_tax_category": "none"
       },
       "id": "cesta-reducao",
-      "label": "Cesta/essencial — redução de 60%",
+      "label": "Alimentos — redução de 60% (art. 128)",
       "operation": "Operação com redução presumida de alíquota",
       "rows": [
         {
@@ -1577,10 +1577,10 @@
           },
           "as_of": "2025-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1630,10 +1630,10 @@
           },
           "as_of": "2026-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1706,10 +1706,10 @@
           },
           "as_of": "2027-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1763,10 +1763,10 @@
           },
           "as_of": "2028-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1820,10 +1820,10 @@
           },
           "as_of": "2029-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1886,10 +1886,10 @@
           },
           "as_of": "2030-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -1952,10 +1952,10 @@
           },
           "as_of": "2031-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2018,10 +2018,10 @@
           },
           "as_of": "2032-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2084,10 +2084,10 @@
           },
           "as_of": "2033-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Método comparado com Receita",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2147,10 +2147,10 @@
           },
           "as_of": "2025-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2181,10 +2181,10 @@
           },
           "as_of": "2026-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estatutária",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2215,10 +2215,10 @@
           },
           "as_of": "2027-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2249,10 +2249,10 @@
           },
           "as_of": "2028-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2283,10 +2283,10 @@
           },
           "as_of": "2029-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2317,10 +2317,10 @@
           },
           "as_of": "2030-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2351,10 +2351,10 @@
           },
           "as_of": "2031-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2385,10 +2385,10 @@
           },
           "as_of": "2032-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {
@@ -2419,10 +2419,10 @@
           },
           "as_of": "2033-06-15",
           "coverage": {
-            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "cbs_ibs_is_arithmetic": "Fora da conferência RFB",
             "legacy_tax_arithmetic": "Modelo próprio",
             "post_2026_reference_rates": "Alíquota estimada",
-            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+            "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples."
           },
           "proof_dag": [
             {

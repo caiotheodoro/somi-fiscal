@@ -56,7 +56,7 @@ export type TimeMachineProps = {
 
 const STAT_FIELDS: ReadonlyArray<[field: AmountField, label: string]> = [
   ["highlighted_tax_brl", "Total destacado na nota"],
-  ["net_cash_payable_brl", "Caixa a pagar"],
+  ["net_cash_payable_brl", "Débito bruto (sem créditos)"],
   ["total_invoice_brl", "Total da nota"],
 ];
 
@@ -135,7 +135,7 @@ export function TimeMachine({
             </h2>
             <p className={styles.lede}>
               Escolha uma operação e percorra os anos da transição. Cada valor vem do motor de cálculo, com a base
-              legal e a prova do cálculo de cada linha.
+              legal e a prova disponível do cálculo, com lacunas de cobertura explícitas.
             </p>
           </div>
         </header>
@@ -189,14 +189,14 @@ export function TimeMachine({
 
           {cashDiffersFromHighlighted(row) && (
             <p className={styles.note}>
-              Neste ano o caixa a pagar ({formatBrl(row.answer.net_cash_payable_brl)}) é diferente do total destacado
+              Neste ano o débito bruto sem créditos ({formatBrl(row.answer.net_cash_payable_brl)}) é diferente do total destacado
               na nota ({formatBrl(row.answer.highlighted_tax_brl)}). A prova do cálculo abaixo mostra o motivo.
             </p>
           )}
 
           {usesEstimatedRates(row) && (
             <p className={`${styles.note} ${styles.noteEstimate}`}>
-              <strong>Alíquotas de referência estimadas.</strong> O cálculo de {year} usa uma estimativa oficial
+              <strong>Alíquotas de referência estimadas.</strong> O cálculo de {year} usa uma estimativa de referência do motor
               {referenceRates.length > 0 &&
                 ` (${referenceRates.map(([name, rate]) => `${name} ${rate}`).join(", ")})`}
               , não alíquotas definitivas. Os valores mudam se as alíquotas fixadas forem outras.

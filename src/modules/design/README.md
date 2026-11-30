@@ -49,7 +49,7 @@ Dark mode is opt-in so it cannot surprise a module that has hard-coded colours: 
 
 | Tone | Glyph | Use for | Status strings mapped in `status.ts` |
 |---|---|---|---|
-| `positive` | ✓ | Arithmetic compared with the Receita calculator | `Conferido com Receita`, `live_rfb` |
+| `positive` | ✓ | Arithmetic compared with the Receita calculator | `Método comparado com Receita`, `live_rfb` |
 | `info` | § | Statutory facts; recorded evidence shown as a replay | `Alíquota estatutária`, `real_recorded_replay_runs_not_live` |
 | `caution` | ≈ | Estimates, pilot results, human review needed | `Alíquota estimada`, `official_baseline_est`, `pilot_dev_val_only_not_test_frozen` |
 | `speculative` | ? | Hypothetical scenarios such as cash-timing simulation | UI only: `UI_STATUS.hypothetical` |
@@ -143,7 +143,7 @@ These follow the release contract's forbidden claims; the design system gives ea
 - Post-2026 rates from the reference schedule: `caution` badge with the artifact's own label. Never "alíquota definitiva".
 - Split-payment or cash-timing output: `speculative` badge and dashed card. No countdown, no date presented as certain.
 - Model results: `info` for recorded replays, `caution` for pilot scorecards. Show the artifact's `warning` text in a `.sf-callout`.
-- "Conferido com Receita" always sits next to the scope note saying what the comparison does not cover.
+- "Método comparado com Receita" always sits next to the scope note saying what the comparison does not cover.
 
 ## Bridge variables
 

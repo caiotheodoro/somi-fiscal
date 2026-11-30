@@ -36,8 +36,8 @@ export const AMOUNT_COLUMNS: ReadonlyArray<AmountColumn> = [
   },
   {
     field: "net_cash_payable_brl",
-    label: "Caixa a pagar",
-    hint: "Valor devido depois de dispensas, compensações e créditos",
+    label: "Débito bruto (sem créditos)",
+    hint: "Valor devido antes de créditos recuperáveis; créditos são zero em todas as linhas destes presets",
   },
   {
     field: "recoverable_credit_brl",

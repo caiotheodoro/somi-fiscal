@@ -56,16 +56,15 @@ def git_commit(repo: Path) -> str:
     return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
 
 
-def coverage_for_year(year: int) -> dict[str, str]:
-    if year <= 2026:
-        rate_coverage = "Alíquota estatutária"
-    else:
-        rate_coverage = "Alíquota estimada"
+def coverage_for_row(preset_id: str, year: int) -> dict[str, str]:
+    rate_coverage = "Alíquota estatutária" if year <= 2026 else "Alíquota estimada"
+    in_rfb_scope = year >= 2026 and preset_id not in {"servico-tecnologia", "exportacao"}
+    arithmetic = "Método comparado com Receita" if in_rfb_scope else "Fora da conferência RFB"
     return {
-        "cbs_ibs_is_arithmetic": "Conferido com Receita",
+        "cbs_ibs_is_arithmetic": arithmetic,
         "legacy_tax_arithmetic": "Modelo próprio",
         "post_2026_reference_rates": rate_coverage,
-        "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples.",
+        "scope_note": "A calculadora RTC da Receita conferiu a aritmética do motor em vetores de fuzzing para vBC, vIS, vCBS, vIBS e pRedAliq; esta linha individual não foi enviada. O recibo não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos, dispensa do art. 348 ou Simples.",
     }
 
 
@@ -86,8 +85,8 @@ PRESETS = [
     },
     {
         "id": "bebida-acucarada",
-        "label": "Bebida açucarada — Imposto Seletivo",
-        "operation": "Venda de mercadoria sujeita a IS estimado",
+        "label": "Bebida açucarada — IS hipotético",
+        "operation": "Venda de mercadoria com alíquota de IS hipotética",
         "facts": {
             "operation_kind": "goods",
             "net_price_ex_tax_brl": "50000.00",
@@ -114,7 +113,7 @@ PRESETS = [
     },
     {
         "id": "cesta-reducao",
-        "label": "Cesta/essencial — redução de 60%",
+        "label": "Alimentos — redução de 60% (art. 128)",
         "operation": "Operação com redução presumida de alíquota",
         "facts": {
             "operation_kind": "goods",
@@ -160,7 +159,7 @@ def export_presets() -> dict[str, Any]:
                     "as_of": f"{year}-06-15",
                     "answer": answer,
                     "proof_dag": proof,
-                    "coverage": coverage_for_year(year),
+                    "coverage": coverage_for_row(preset["id"], year),
                 }
             )
         presets.append({**preset, "rows": rows})
@@ -208,13 +207,10 @@ def export_evidence() -> dict[str, Any]:
             "tolerance_brl": receipt.get("tolerance_brl"),
             "n_discrepancies": receipt.get("discrepancies") if isinstance(receipt.get("discrepancies"), int) else len(receipt.get("discrepancies", [])),
             "negative_control": receipt.get("negative_control"),
-            "not_covered": [
-                "legacy ICMS/ISS/PIS/COFINS/IPI",
-                "ISS situs and withholding",
-                "credit appropriation",
-                "Simples Nacional DAS",
-                "post-2026 reference-rate correctness",
-            ],
+            "rfb_rejected": receipt.get("rfb_rejected"),
+            "n_rfb_rejected": sum((receipt.get("rfb_rejected") or {}).values()),
+            "excluded_not_implemented_by_rfb": receipt.get("excluded_not_implemented_by_rfb"),
+            "not_covered": receipt.get("not_covered") + ["post-2026 reference-rate correctness"],
         },
         "baseline_measurement_card": {
             "source_path": "contabench/MEASUREMENT_CARD.json",

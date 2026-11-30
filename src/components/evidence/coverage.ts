@@ -33,7 +33,8 @@ export function normalizeLabel(label: string): string {
 
 /** Labels emitted by scripts/export_static_data.py (lines 61-66). */
 const TONE_BY_LABEL: Record<string, CoverageTone> = {
-  "conferido com receita": "rfb_checked",
+  "metodo comparado com receita": "rfb_checked",
+  "fora da conferencia rfb": "own_model",
   "aliquota estatutaria": "statutory",
   "aliquota estimada": "estimated",
   "modelo proprio": "own_model",
@@ -55,7 +56,7 @@ export const TONE_GLYPH: Record<CoverageTone, string> = {
 /** Plain-language meaning of each tone. Deliberately scoped; no certification claims. */
 export const TONE_EXPLANATION: Record<CoverageTone, string> = {
   rfb_checked:
-    "Aritmética comparada por fuzzing diferencial com a calculadora open-source da Receita Federal (regime regular). Vale apenas para os campos e o escopo do recibo; não é certificação da Receita.",
+    "A aritmética do motor foi comparada por fuzzing diferencial com a calculadora open-source da Receita Federal (regime regular). Vale apenas para os campos e o escopo do recibo; a linha individual não foi enviada e isto não é certificação da Receita.",
   statutory: "Alíquota fixada em lei para este ano.",
   estimated:
     "Alíquota de referência estimada, passada como parâmetro versionado. Não é lei definitiva e pode mudar.",

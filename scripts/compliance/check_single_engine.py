@@ -41,7 +41,7 @@ TAX_CTX = re.compile("|".join(
     rf"(?<![A-Za-z]){w}(?![a-z])|(?<![A-Z]){w.capitalize()}(?![a-z])|(?<![A-Za-z]){w.upper()}(?![A-Za-z])" for w in _TAX_WORDS))
 # "CBS/IBS/IS", "PIS/Cofins" in JSX text are labels, not division.
 _ACR = r"(?:CBS|IBS|IS|ICMS|ISS|PIS|PASEP|COFINS|IPI|IVA)"
-TAX_LABEL = re.compile(rf"(?i)(?<![\w$.]){_ACR}(?:/{_ACR})+(?![\w$.(])")
+TAX_LABEL = re.compile(rf"(?i)(?<![\w$.]){_ACR}(?:/{_ACR})+(?![\w$(]|\.\w)")
 NUM_LIT = re.compile(r"(?<![\w.])(?:\d+\.\d+|\.\d+)(?![\w.])")
 
 

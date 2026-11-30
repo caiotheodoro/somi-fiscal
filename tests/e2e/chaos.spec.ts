@@ -132,11 +132,11 @@ async function hammerControls(page: Page): Promise<number> {
   for (let i = 0; i < Math.min(await toggles.count(), 16); i++) {
     const toggle = toggles.nth(i);
     if (!(await toggle.isEnabled().catch(() => false))) continue;
-    await toggle.click({ timeout: 2_000 }).catch(() => undefined);
+    await toggle.click({ timeout: 750, force: true }).catch(() => undefined);
     touched++;
   }
   // Land back on the first toggle so a tab sweep does not leave the simulator hidden.
-  if ((await toggles.count()) > 0) await toggles.first().click({ timeout: 2_000 }).catch(() => undefined);
+  if ((await toggles.count()) > 0) await toggles.first().click({ timeout: 750, force: true }).catch(() => undefined);
 
   return touched;
 }

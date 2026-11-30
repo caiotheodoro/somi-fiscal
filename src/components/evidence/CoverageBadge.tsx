@@ -63,7 +63,7 @@ export function CoverageSummary({ coverage, showScopeNote = true, size = "md", c
 /** Legend explaining every tone; useful once per page next to a table of badges. */
 export function CoverageLegend({ className }: { className?: string }) {
   const rows: Array<{ tone: CoverageTone; label: string }> = [
-    { tone: "rfb_checked", label: "Conferido com Receita" },
+    { tone: "rfb_checked", label: "Método comparado com Receita" },
     { tone: "statutory", label: "Alíquota estatutária" },
     { tone: "estimated", label: "Alíquota estimada" },
     { tone: "own_model", label: "Modelo próprio" },

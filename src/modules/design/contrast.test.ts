@@ -154,7 +154,7 @@ describe("statusDisplay", () => {
       .filter(([, v]) => v.tone === "positive")
       .map(([k]) => k)
       .sort();
-    expect(positive).toEqual(["Conferido com Receita", "live_rfb"]);
+    expect(positive).toEqual(["Método comparado com Receita", "live_rfb"]);
     expect(Object.values(UI_STATUS).some((v) => v.tone === "positive")).toBe(false);
   });
 

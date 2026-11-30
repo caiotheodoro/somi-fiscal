@@ -98,13 +98,20 @@ function KeyValueTable({ entries, money }: { entries: Array<[string, unknown]>; 
   );
 }
 
+function proofTitle(step: ProofStep): string {
+  if (step.rule_id === "LC214_ART47_SPLIT_PAYMENT_CREDIT") {
+    return "Crédito condicionado à extinção do débito anterior — premissa do cenário, não split payment em operação";
+  }
+  return step.citation;
+}
+
 function ProofSteps({ steps }: { steps: ProofStep[] }) {
   return (
     <ol className={styles.proof}>
       {steps.map((step, i) => (
         <li key={`${step.rule_id}-${i}`}>
+          <div className={styles.citation}>{proofTitle(step)}</div>
           <code className={styles.ruleId}>{step.rule_id}</code>
-          <div className={styles.citation}>{step.citation}</div>
           <div className={styles.formula}>{step.formula}</div>
           <div className={styles.stepOut}>
             <span className={styles.dim}>{L.output}</span> <code>{displayValue(step.output)}</code>

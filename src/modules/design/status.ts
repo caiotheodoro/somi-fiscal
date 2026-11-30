@@ -43,11 +43,12 @@ function display(tone: Tone, label: string): StatusDisplay {
  * duel-replay.json and eval-scorecard.json.
  */
 export const KNOWN_STATUS: Record<string, StatusDisplay> = {
-  "Conferido com Receita": display("positive", "Conferido com Receita"),
+  "Método comparado com Receita": display("positive", "Método comparado com Receita"),
+  "Fora da conferência RFB": display("neutral", "Fora da conferência RFB"),
   "Alíquota estatutária": display("info", "Alíquota estatutária"),
   "Alíquota estimada": display("caution", "Alíquota estimada"),
   "Modelo próprio": display("neutral", "Modelo próprio"),
-  official_baseline_est: display("caution", "Estimativa oficial de referência"),
+  official_baseline_est: display("caution", "Estimativa de referência do motor"),
   live_rfb: display("positive", "Comparado com a calculadora da Receita"),
   real_recorded_replay_runs_not_live: display("info", "Replay gravado, não ao vivo"),
   pilot_dev_val_only_not_test_frozen: display("caution", "Piloto, não confirmatório"),

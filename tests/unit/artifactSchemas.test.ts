@@ -392,7 +392,8 @@ describe("presets.json", () => {
         const what = `${p.id}@${r.year}`;
         const c = obj(r.coverage, `${what}.coverage`);
         expect(Object.keys(c).sort()).toEqual(COVERAGE_KEYS);
-        expect(c.cbs_ibs_is_arithmetic, what).toBe("Conferido com Receita");
+        const inRfbScope = (r.year as number) >= 2026 && !["servico-tecnologia", "exportacao"].includes(p.id as string);
+        expect(c.cbs_ibs_is_arithmetic, what).toBe(inRfbScope ? "Método comparado com Receita" : "Fora da conferência RFB");
         // Legacy taxes are outside the RFB receipt and must never borrow its label.
         expect(c.legacy_tax_arithmetic, what).toBe("Modelo próprio");
         // Post-2026 reference rates are estimates, never presented as statute.

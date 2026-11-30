@@ -18,8 +18,8 @@ export const DUEL_UNEXPECTED_STATUS =
 export const TALLY_NOTE = "A contagem cobre apenas os exemplos reproduzidos aqui.";
 export const EMPTY_REPLAY_NOTE = "O artefato de replay não contém exemplos.";
 
-export const ENGINE_LABEL = "Verdade do motor";
-export const ENGINE_SUB = "Saída determinística do contabench para esta tarefa";
+export const ENGINE_LABEL = "Referência do motor";
+export const ENGINE_SUB = "Saída determinística de referência do contabench para esta tarefa";
 export const ENGINE_AMOUNT_NOTE = "Valor contra o qual as duas respostas são comparadas";
 
 export const ARM_LABEL: Record<ArmKey, string> = {
@@ -40,7 +40,7 @@ export const VERDICT_LABEL: Record<Verdict, string> = {
   no_prediction: "Sem valor",
 };
 
-export const ERROR_EXACT = "Igual ao motor, centavo a centavo";
+export const ERROR_EXACT = "Igual ao motor neste exemplo, centavo a centavo";
 export const ERROR_ABOVE = "Acima do valor do motor";
 export const ERROR_BELOW = "Abaixo do valor do motor";
 
@@ -49,7 +49,7 @@ export const UNPARSEABLE_NOTE =
 export const ABSTAINED_NOTE = "O modelo se absteve de responder a esta tarefa.";
 export const NO_PREDICTION_NOTE = "A saída gravada foi interpretada, mas não trouxe um valor utilizável.";
 export const INCONSISTENT_NOTE =
-  "O erro gravado não é igual à previsão menos a verdade do motor. Exibido como gravado; trate esta linha como não verificada.";
+  "O erro gravado não é igual à previsão menos a referência do motor. Exibido como gravado; trate esta linha como não verificada.";
 export const EMPTY_RAW_NOTE = "A saída bruta gravada está vazia.";
 export const RAW_REINDENT_NOTE = "Reindentada para leitura. O conteúdo não foi alterado.";
 export const PROMPT_NOTE =

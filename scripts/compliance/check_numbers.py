@@ -262,7 +262,7 @@ def code_segments(text: str) -> list[tuple[int, str]]:
     stripped = "".join(out)
     for m in re.finditer(r">([^<>{}]*)(?=[<{])", stripped):
         body = m.group(1)
-        if re.search(r"[A-Za-zÀ-ÿ]{3,}", body) and not re.search(r"&&|\|\||=>|[=;()\[\]]|\?\s", body):
+        if re.search(r"[A-Za-zÀ-ÿ]{3,}", body) and not re.search(r"&&|\|\||=>|[=;\[\]]|\?\s|\w\(|\)\s*[.,:]\s*\w+\(", body):
             segs.append((m.start(1), body))
     return segs
 

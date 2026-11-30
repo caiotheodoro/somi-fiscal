@@ -27,7 +27,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")
 
 describe("coverageTone", () => {
   it("maps the engine-exported labels", () => {
-    expect(coverageTone("Conferido com Receita")).toBe("rfb_checked");
+    expect(coverageTone("Método comparado com Receita")).toBe("rfb_checked");
     expect(coverageTone("Alíquota estatutária")).toBe("statutory");
     expect(coverageTone("Alíquota estimada")).toBe("estimated");
     expect(coverageTone("Modelo próprio")).toBe("own_model");
@@ -35,7 +35,7 @@ describe("coverageTone", () => {
   });
 
   it("never promotes an unrecognised label", () => {
-    for (const l of ["", "Verificado", "Conferido", "Conferido com Receita (parcial)", "não conferido com receita"]) {
+    for (const l of ["", "Verificado", "Conferido", "Método comparado com Receita (parcial)", "não conferido com receita"]) {
       expect(coverageTone(l)).toBe("unknown");
     }
     expect(coverageTone(undefined)).toBe("unknown");
