@@ -267,8 +267,10 @@ def code_segments(text: str) -> list[tuple[int, str]]:
     return segs
 
 
+SVG_TRANSFORM = re.compile(r"^(?:matrix|translate|scale|rotate|skew[XY])\([^)]*\)(?:\s+(?:matrix|translate|scale|rotate|skew[XY])\([^)]*\))*$")
+
 def looks_like_copy(s: str) -> bool:
-    if len(s) < 4 or CSS_VALUE.match(s.strip()):
+    if len(s) < 4 or CSS_VALUE.match(s.strip()) or SVG_TRANSFORM.match(s.strip()):
         return False
     words = re.findall(r"[A-Za-zÀ-ÿ]{3,}", s)
     if not words:

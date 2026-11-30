@@ -135,7 +135,7 @@ main:focus-visible { outline: none; }
 .topbar { display: flex; align-items: center; gap: 12px 28px; min-height: 56px; padding: 8px 0; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); flex: none; }
 .brand-lockup { display: block; height: 22px; width: auto; }
-.brand-dots { fill: var(--red); }
+.brand-dots, .brand-lockup [data-mark-tone="brand"], .footer-lockup [data-mark-tone="brand"] { fill: var(--red); }
 .brand-product { font-size: 15px; font-weight: 500; color: var(--fg-2); padding-left: 10px; border-left: 1px solid var(--hair); line-height: 22px; }
 .topnav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; font-weight: 500; color: var(--fg-2); margin-right: auto; }
 .topnav a { text-decoration: none; padding: 8px 0; }
@@ -143,7 +143,7 @@ main:focus-visible { outline: none; }
 .status-note { margin: 0; font-size: 13px; color: var(--fg-3); text-align: right; }
 
 /* Opening */
-.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; padding: 56px 0 48px; }
+.hero { display: grid; grid-template-columns: minmax(0, 760px); gap: 48px; align-items: start; padding: 58px 0 42px; }
 .hero-kicker { margin: 0 0 16px; font-size: 14px; color: var(--fg-3); }
 h1 { margin: 0 0 20px -0.04em; font-size: clamp(40px, 5.4vw, 72px); line-height: 0.96; letter-spacing: -0.045em; max-width: 13ch; }
 .hero-copy > p:not(.hero-kicker) { margin: 0; max-width: 58ch; color: var(--fg-2); font-size: 17px; line-height: 1.5; }
@@ -248,6 +248,19 @@ td.strong { font-weight: 600; }
 .footer { color: var(--fg-3); padding: 20px 0 48px; font-size: 13px; line-height: 1.55; border-top: 1px solid var(--hair); }
 .footer p { margin: 0 0 4px; overflow-wrap: anywhere; }
 .footer strong { color: var(--fg-2); }
+
+.parent-signature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 14px;
+  color: var(--fg-2);
+}
+.footer-lockup { display: block; height: 22px; width: auto; }
+.signature-rule { width: 1px; height: 14px; background: var(--line-strong); }
+.signature-por { color: var(--fg-3); font-size: 11px; font-weight: 500; line-height: 1; }
+.avenza-letters { display: block; height: 8px; width: auto; color: var(--fg-2); }
 
 @media (max-width: 980px) {
   .hero, .grid-2, .grid-3, .grid-4, .section-header, .signoff { grid-template-columns: minmax(0, 1fr); }

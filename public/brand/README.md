@@ -1,8 +1,8 @@
 # Somi brand assets
 
-Subset of the Somi brand pack used by this site. Source in this repository:
-`swarm/brand/assets/somi/` (copied there from the owner's brand pack; guidance
-in `swarm/brand/guide/somi/README.md`).
+Subset of the Somi brand pack used by this site. Canonical source: the owner's
+`avenza-brand` repository at commit `3f95714f95e39aa75db6c9c158767727cf2591dc`;
+React source is copied into `src/brand/somi/`.
 
 ## Files
 

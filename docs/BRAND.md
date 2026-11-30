@@ -1,6 +1,6 @@
 # Somi Fiscal brand rules
 
-How the Avenza and Somi brand applies to this app. Written 2026-11-30 from the brand pack copied to `swarm/brand/` (not committed, see §9). This file gives rules; it changes no product code.
+How the Avenza and Somi brand applies to this app. Written 2026-11-30 and reconciled with the canonical owner repository `avenza-brand` at commit `3f95714f95e39aa75db6c9c158767727cf2591dc`; earlier `swarm/brand/` references are historical paths, not committed. This file gives rules; it changes no product code.
 
 Each rule is marked:
 
@@ -28,7 +28,7 @@ Paths starting `guide/`, `assets/` and `somi-lp/` are under `swarm/brand/`.
 
 **Descriptor.** [derived] "Agentes para contabilidade" does not describe this app: it replays recorded model outputs and runs a deterministic engine, with no live agent. Do not use it here. Use a factual line such as "Simulador da transição CBS/IBS, 2025–2033".
 
-**Agent states.** [derived] The app has no agent that thinks or works, so do not mount the `thinking`, `working` or `voice` states (`assets/somi/react/engine.ts`). They would imply live model activity. Static `SomiMark` and `Logo` from `assets/somi/react/logo.tsx` are enough. If a system loading state is needed, the guide separates loading (the system waiting) from thinking (an agent reasoning) at `guide/avenza/README.md:55`.
+**Agent states.** [derived] The app has no live model activity, so `thinking` and `working` are not used. `voice` may be used only for the deterministic guided tour: the words are a fixed artifact-derived script, the state is ink, and it must not imply live inference. Static `SomiMark` and `Logo` from canonical `somi/react/logo.tsx` are copied into `src/brand/somi/`. If a system loading state is needed, the guide separates loading (the system waiting) from thinking (an agent reasoning) at `guide/avenza/README.md:55`.
 
 ### Asset files to use
 

@@ -6,25 +6,24 @@ import { TimeMachine } from "@/modules/time-machine";
 import { ProofDagExplorer } from "@/modules/proof-dag";
 import { DuelReplayPanel } from "@/modules/duel";
 import { ScenarioLab } from "@/modules/scenario-lab";
+import { Logo } from "@/brand/somi/logo";
+import { TimelineCockpit } from "@/modules/timeline-cockpit/TimelineCockpit";
 
-/* Somi lockup: five dots forming a + on the leaning grid, and the outlined "somi" letters.
-   Geometry copied from swarm/brand/assets/somi/logo/somi-lockup.svg (same as react/logo.tsx). */
-const SOMI_DOTS: ReadonlyArray<readonly [number, number]> = [[44.64, 0], [0, 36], [36, 36], [72, 36], [27.36, 72]];
-const SOMI_LETTERS: readonly string[] = [
-  "M2.82,-14.23L11.76,-14.23Q11.85,-10.51 14.50,-8.34Q17.16,-6.17 21.78,-6.17Q26.78,-6.17 29.49,-8.12Q32.20,-10.08 32.20,-13.38Q32.20,-15.82 30.76,-17.43Q29.32,-19.03 25.46,-19.97L16.87,-22.02Q10.42,-23.58 7.24,-26.90Q4.07,-30.22 4.07,-35.59Q4.07,-40.12 6.43,-43.41Q8.78,-46.69 12.95,-48.47Q17.12,-50.26 22.50,-50.26Q27.86,-50.26 31.83,-48.38Q35.80,-46.50 38.05,-43.10Q40.30,-39.69 40.36,-34.98L31.41,-34.98Q31.30,-38.76 28.88,-40.87Q26.45,-42.98 22.20,-42.98Q17.80,-42.98 15.41,-41.11Q13.02,-39.24 13.02,-35.90Q13.02,-30.96 20.22,-29.20L28.79,-27.15Q35.04,-25.68 38.10,-22.56Q41.15,-19.44 41.15,-14.00Q41.15,-9.37 38.69,-5.92Q36.22,-2.46 31.84,-0.61Q27.46,1.24 21.63,1.24Q13.02,1.24 7.92,-3.00Q2.82,-7.25 2.82,-14.23Z",
-  "M44.36,-24.48Q44.36,-32.05 47.65,-37.83Q50.95,-43.61 56.73,-46.91Q62.50,-50.21 69.83,-50.21Q77.21,-50.21 82.94,-46.91Q88.66,-43.61 91.96,-37.83Q95.26,-32.05 95.26,-24.48Q95.26,-16.98 91.96,-11.19Q88.66,-5.40 82.94,-2.10Q77.21,1.20 69.83,1.20Q62.50,1.20 56.73,-2.10Q50.95,-5.40 47.65,-11.19Q44.36,-16.98 44.36,-24.48ZM53.81,-24.53Q53.81,-19.44 55.86,-15.53Q57.92,-11.61 61.51,-9.42Q65.11,-7.22 69.83,-7.22Q74.55,-7.22 78.14,-9.42Q81.74,-11.61 83.77,-15.53Q85.80,-19.44 85.80,-24.53Q85.80,-29.67 83.77,-33.54Q81.74,-37.40 78.14,-39.59Q74.55,-41.79 69.83,-41.79Q65.11,-41.79 61.51,-39.59Q57.92,-37.40 55.86,-33.54Q53.81,-29.67 53.81,-24.53Z",
-  "M111.02,-0.00L101.67,-0.00L101.67,-48.88L110.08,-48.88L111.33,-39.89L110.12,-40.68Q111.62,-44.80 115.69,-47.53Q119.76,-50.26 125.56,-50.26Q132.11,-50.26 136.36,-46.76Q140.61,-43.26 141.95,-37.46L140.22,-37.46Q141.26,-43.26 145.77,-46.76Q150.29,-50.26 156.86,-50.26Q165.27,-50.26 170.07,-45.36Q174.87,-40.46 174.87,-31.97L174.87,-0.00L165.63,-0.00L165.63,-29.74Q165.63,-35.51 162.68,-38.65Q159.73,-41.79 154.74,-41.79Q151.25,-41.79 148.61,-40.22Q145.96,-38.66 144.47,-35.77Q142.97,-32.89 142.97,-28.98L142.97,-0.00L133.68,-0.00L133.68,-29.80Q133.68,-35.56 130.75,-38.65Q127.82,-41.74 122.83,-41.74Q119.34,-41.74 116.68,-40.18Q114.01,-38.61 112.52,-35.76Q111.02,-32.90 111.02,-29.04Z",
-  "M183.88,-0.00L183.88,-48.88L193.24,-48.88L193.24,-0.00ZM188.52,-60.54Q185.94,-60.54 184.11,-62.37Q182.29,-64.19 182.29,-66.71Q182.29,-69.29 184.11,-71.12Q185.94,-72.95 188.52,-72.95Q191.05,-72.95 192.87,-71.12Q194.70,-69.29 194.70,-66.71Q194.70,-64.19 192.87,-62.37Q191.05,-60.54 188.52,-60.54Z",
+const AVENZA_LETTERS: readonly string[] = [
+  "M14.9,24.55h3.45v20.96h-3.45v-2.65c-.88,2.1-3.22,2.92-6.33,2.92C2.48,45.78,0,43.19,0,37.77v-5.49C0,26.87,2.27,24.28,8.58,24.28c3.11,0,5.45.82,6.33,2.92v-2.65ZM14.9,32.68c0-4.15-1.68-5.43-5.72-5.43s-5.72,1.28-5.72,5.43v4.69c0,4.16,1.66,5.41,5.72,5.41s5.72-1.26,5.72-5.41v-4.69Z",
+  "M32.72,41.35l-6.38-16.81h-3.6l8.17,20.96h3.62l8.19-20.96h-3.6l-6.4,16.81Z",
+  "M64.1,32.28v3.76h-14.88v1.51c0,3.98,1.66,5.24,5.72,5.24s5.72-1.26,5.72-5.09h3.45c0,5.41-2.25,8.08-9.17,8.08s-9.18-2.59-9.18-8v-5.49c0-5.41,2.4-8,9.18-8s9.17,2.59,9.17,8ZM60.65,32.51c0-3.98-1.68-5.26-5.72-5.26s-5.72,1.28-5.72,5.26v1.18h11.43v-1.18Z",
+  "M79.14,24.28c-3.09,0-5.43.82-6.31,2.92v-2.65h-3.47v20.96h3.47v-12.83c0-4.15,1.66-5.43,5.72-5.43s5.72,1.28,5.72,5.43v12.83h3.45v-13.23c0-5.41-2.27-8-8.58-8Z",
+  "M93.3,27.84h12.96l-12.96,14.37v3.3h17.72v-3.3h-12.96l12.96-14.37v-3.3h-17.72v3.3Z",
+  "M130.53,24.55h3.45v20.96h-3.45v-2.65c-.88,2.1-3.22,2.92-6.33,2.92-6.1,0-8.58-2.59-8.58-8v-5.49c0-5.41,2.27-8,8.58-8,3.11,0,5.45.82,6.33,2.92v-2.65ZM130.53,32.68c0-4.15-1.68-5.43-5.72-5.43s-5.72,1.28-5.72,5.43v4.69c0,4.16,1.66,5.41,5.72,5.41s5.72-1.26,5.72-5.41v-4.69Z",
 ];
 
-function SomiLockup() {
+/* Avenza letters only, copied from avenza-brand/avenza/react/logo.tsx. The parent mark is intentionally absent. */
+function AvenzaLetters() {
   return (
-    <svg className="brand-lockup" viewBox="0 0 378 101.88" role="img" aria-label="Somi" focusable="false">
-      <g className="brand-dots">
-        {SOMI_DOTS.map(([x, y]) => <rect key={`${x},${y}`} x={x} y={y} width={29.88} height={29.88} rx={14.94} />)}
-      </g>
-      <g fill="currentColor" transform="translate(128.27 93.80) scale(1.28)">
-        {SOMI_LETTERS.map((d, i) => <path key={i} d={d} />)}
+    <svg className="avenza-letters" viewBox="0 20 135 28" role="img" aria-label="Avenza" focusable="false">
+      <g fill="currentColor">
+        {AVENZA_LETTERS.map((d, index) => <path key={index} d={d} />)}
       </g>
     </svg>
   );
@@ -82,28 +81,7 @@ function SectionHead({ index, title, children }: { index: string; title: string;
 }
 
 function SimulatorSection() {
-  return (
-    <section className="section" id="simulador">
-      <SectionHead index="01" title="A mesma operação, de 2025 a 2033.">
-        Os valores são artefatos estáticos gerados pelo motor determinístico <code>contabench</code>. A interface não refaz cálculo tributário.
-      </SectionHead>
-      <div className="card">
-        <TimeMachine
-          initialYear={2027}
-          hideHeader
-          renderProof={({ preset, row }) => (
-            <ProofDagExplorer
-              steps={row.proof_dag}
-              coverage={row.coverage}
-              title="Proof-DAG citável"
-              contextLabel={`${preset.label} · ${row.year}`}
-              headingLevel={3}
-            />
-          )}
-        />
-      </div>
-    </section>
-  );
+  return <TimelineCockpit />;
 }
 
 function DuelSection() {
@@ -249,16 +227,12 @@ function Signoff() {
 }
 
 export default function ProductApp() {
-  const featured = presetsData.presets[0];
-  const row2027 = featured.rows.find((r) => r.year === 2027) ?? featured.rows[0];
-  const a = row2027.answer;
-  const cov = row2027.coverage;
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <div className="topbar-wrap">
         <header className="topbar app-shell">
-          <div className="brand"><SomiLockup /><span className="brand-product">Fiscal</span></div>
+          <div className="brand"><Logo label="Somi" className="brand-lockup" /><span className="brand-product">Fiscal</span></div>
           <nav className="topnav" aria-label="Navegação principal">
             <a href="#simulador">Simulador</a>
             <a href="#duelo">Duelo</a>
@@ -274,37 +248,11 @@ export default function ProductApp() {
           <div className="hero-copy">
             <p className="hero-kicker">Reforma tributária brasileira · 2025–2033</p>
             <h1>O imposto muda. A prova continua.</h1>
-            <p><strong>Em 1º de janeiro de 2027, a CBS substitui PIS/Cofins.</strong> Somi mostra, ano a ano, o imposto calculado em cinco operações sintéticas de exemplo. A aritmética de CBS, IBS e IS do motor foi comparada com a calculadora da Receita no escopo medido. As lacunas de cobertura ficam à vista.</p>
+            <p><strong>Em 1º de janeiro de 2027, a CBS substitui PIS/Cofins.</strong> Somi mostra uma operação sintética por vez, ano a ano, com o cálculo do motor e o limite da evidência na mesma tela.</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#simulador">Abrir simulador</a>
+              <a className="button-primary" href="#simulador">Iniciar linha do tempo</a>
               <a className="button-link" href="#duelo">Ver duelo modelo × motor</a>
             </div>
-          </div>
-
-          <div className="hero-ficha">
-            <table className="ficha">
-              <caption>
-                <span className="ficha-title">Exemplo {row2027.year} · {featured.label}</span>
-                <span className="ficha-sub">Operação sintética · total da nota {money(a.total_invoice_brl)}</span>
-              </caption>
-              <tbody>
-                <tr className="ficha-group"><th scope="rowgroup" colSpan={2}>Débitos</th></tr>
-                <tr><th scope="row">CBS destacada</th><td>{money(a.cbs_highlighted_brl)}</td></tr>
-                <tr><th scope="row">IBS destacado</th><td>{money(a.ibs_highlighted_brl)}</td></tr>
-                <tr><th scope="row">Imposto Seletivo</th><td>{money(a.is_highlighted_brl)}</td></tr>
-                <tr><th scope="row">Tributos legados ainda presentes</th><td>{money(a.legacy_tax_brl)}</td></tr>
-                <tr className="ficha-total"><th scope="row">Total de débitos</th><td>{money(a.highlighted_tax_brl)}</td></tr>
-                <tr className="ficha-group"><th scope="rowgroup" colSpan={2}>Créditos</th></tr>
-                <tr><th scope="row">Crédito recuperável informado</th><td>{money(a.recoverable_credit_brl)}</td></tr>
-                <tr className="ficha-total"><th scope="row">Valor a recolher calculado pelo motor</th><td>{money(a.net_cash_payable_brl)}</td></tr>
-              </tbody>
-            </table>
-            <ul className="tag-row" aria-label="Cobertura da conferência neste exemplo">
-              <li className="tag tag-ok">CBS, IBS e IS: {lower(cov.cbs_ibs_is_arithmetic)}</li>
-              <li className="tag tag-warn">Alíquotas pós-2026: {lower(cov.post_2026_reference_rates)}</li>
-              <li className="tag">Tributos legados: {lower(cov.legacy_tax_arithmetic)}</li>
-            </ul>
-            <p className="note">{row2027.proof_dag.length} passos de prova nesta linha, abertos no simulador.</p>
           </div>
         </section>
 
@@ -316,6 +264,12 @@ export default function ProductApp() {
       </main>
 
       <footer className="footer app-shell">
+        <div className="parent-signature" aria-label="Somi, por Avenza">
+          <Logo label="Somi" className="footer-lockup" />
+          <span className="signature-rule" aria-hidden="true" />
+          <span className="signature-por">por</span>
+          <AvenzaLetters />
+        </div>
         <p><strong>Somi Fiscal</strong> · motor tributário: contabench, commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span> · artefatos estáticos com hash em <code>public/data/artifact-manifest.json</code>.</p>
         <p>Split payment é tratado só como cenário hipotético. Nenhum conteúdo desta página é parecer fiscal, contábil ou jurídico.</p>
       </footer>
