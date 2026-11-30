@@ -1,0 +1,2471 @@
+{
+  "engine": {
+    "commit": "9a708df74f5916ffdaad70efc75fec8c1f17c503",
+    "note": "contabench is the only tax engine; static rows are generated from this source",
+    "repo": "caiotheodoro/contabench",
+    "source_path": "src/contabench/rules/transition.py"
+  },
+  "generated_by": "scripts/export_static_data.py",
+  "presets": [
+    {
+      "facts": {
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.0975",
+        "net_price_ex_tax_brl": "100000.00",
+        "operation_kind": "goods",
+        "regime": "lucro_real",
+        "selective_tax_category": "none"
+      },
+      "id": "industria-moveis",
+      "label": "Indústria de móveis — venda B2B",
+      "operation": "Venda de mercadoria com IPI informado",
+      "rows": [
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "47483.71",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "47483.71",
+            "net_cash_payable_brl": "47483.71",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "pre_reform_2025",
+            "total_invoice_brl": "147483.71"
+          },
+          "as_of": "2025-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0925"
+              },
+              "output": "0.255850",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.180000"
+              },
+              "output": "24188.67",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "10192.84",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            }
+          ],
+          "year": 2025
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "900.00",
+            "highlighted_tax_brl": "48483.71",
+            "ibs_highlighted_brl": "100.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "47483.71",
+            "net_cash_payable_brl": "47483.71",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "test_year_2026",
+            "total_invoice_brl": "148483.71"
+          },
+          "as_of": "2026-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0925"
+              },
+              "output": "0.255850",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.180000"
+              },
+              "output": "24188.67",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "10192.84",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            },
+            {
+              "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+              "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+              "inputs": {
+                "accessory_obligations_met": true,
+                "reduction_pct": "0.00"
+              },
+              "output": {
+                "cash_waived": true,
+                "cbs_hl": "900.00",
+                "ibs_hl": "100.00"
+              },
+              "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8700.00",
+            "highlighted_tax_brl": "30751.22",
+            "ibs_highlighted_brl": "100.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "21951.22",
+            "net_cash_payable_brl": "30751.22",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2027",
+            "total_invoice_brl": "130751.22"
+          },
+          "as_of": "2027-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.180000"
+              },
+              "output": "21951.22",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "8700.00",
+                "ibs_cash": "100.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2027
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8700.00",
+            "highlighted_tax_brl": "30751.22",
+            "ibs_highlighted_brl": "100.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "21951.22",
+            "net_cash_payable_brl": "30751.22",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2028",
+            "total_invoice_brl": "130751.22"
+          },
+          "as_of": "2028-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.180000"
+              },
+              "output": "21951.22",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "8700.00",
+                "ibs_cash": "100.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2028
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8800.00",
+            "highlighted_tax_brl": "29901.74",
+            "ibs_highlighted_brl": "1770.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "19331.74",
+            "net_cash_payable_brl": "29901.74",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2029",
+            "total_invoice_brl": "129901.74"
+          },
+          "as_of": "2029-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.90",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2029
+              },
+              "output": "0.162000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.162000"
+              },
+              "output": "19331.74",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.10",
+                "vat_base": "100000.00"
+              },
+              "output": {
+                "cbs_brl": "8800.00",
+                "ibs_brl": "1770.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2029
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8800.00",
+            "highlighted_tax_brl": "29162.43",
+            "ibs_highlighted_brl": "3540.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "16822.43",
+            "net_cash_payable_brl": "29162.43",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2030",
+            "total_invoice_brl": "129162.43"
+          },
+          "as_of": "2030-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.80",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2030
+              },
+              "output": "0.144000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.144000"
+              },
+              "output": "16822.43",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.20",
+                "vat_base": "100000.00"
+              },
+              "output": {
+                "cbs_brl": "8800.00",
+                "ibs_brl": "3540.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2030
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8800.00",
+            "highlighted_tax_brl": "28526.48",
+            "ibs_highlighted_brl": "5310.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "14416.48",
+            "net_cash_payable_brl": "28526.48",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2031",
+            "total_invoice_brl": "128526.48"
+          },
+          "as_of": "2031-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.70",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2031
+              },
+              "output": "0.126000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.126000"
+              },
+              "output": "14416.48",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.30",
+                "vat_base": "100000.00"
+              },
+              "output": {
+                "cbs_brl": "8800.00",
+                "ibs_brl": "5310.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2031
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8800.00",
+            "highlighted_tax_brl": "27987.62",
+            "ibs_highlighted_brl": "7080.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "12107.62",
+            "net_cash_payable_brl": "27987.62",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2032",
+            "total_invoice_brl": "127987.62"
+          },
+          "as_of": "2032-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.60",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2032
+              },
+              "output": "0.108000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "100000.00",
+                "rate": "0.108000"
+              },
+              "output": "12107.62",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.40",
+                "vat_base": "100000.00"
+              },
+              "output": {
+                "cbs_brl": "8800.00",
+                "ibs_brl": "7080.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2032
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "8800.00",
+            "highlighted_tax_brl": "26500.00",
+            "ibs_highlighted_brl": "17700.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "26500.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "full_dual_vat_2033",
+            "total_invoice_brl": "126500.00"
+          },
+          "as_of": "2033-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 129; LC 214/2025",
+              "formula": "2033+: ICMS/ISS=0, full por fora CBS + IBS on (V_net + IS)",
+              "inputs": {
+                "reduction_pct": "0.00",
+                "vat_base": "100000.00"
+              },
+              "output": {
+                "cbs_brl": "8800.00",
+                "ibs_brl": "17700.00"
+              },
+              "rule_id": "EC132_2033_FULL_DUAL_VAT"
+            }
+          ],
+          "year": 2033
+        }
+      ]
+    },
+    {
+      "facts": {
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "50000.00",
+        "operation_kind": "goods",
+        "regime": "lucro_real",
+        "selective_tax_category": "sugary_beverage"
+      },
+      "id": "bebida-acucarada",
+      "label": "Bebida açucarada — Imposto Seletivo",
+      "operation": "Venda de mercadoria sujeita a IS estimado",
+      "rows": [
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "17190.76",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "17190.76",
+            "net_cash_payable_brl": "17190.76",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "pre_reform_2025",
+            "total_invoice_brl": "67190.75"
+          },
+          "as_of": "2025-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0925"
+              },
+              "output": "0.255850",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.180000"
+              },
+              "output": "12094.34",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "5096.42",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            }
+          ],
+          "year": 2025
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "450.00",
+            "highlighted_tax_brl": "17690.76",
+            "ibs_highlighted_brl": "50.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "17190.76",
+            "net_cash_payable_brl": "17190.76",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "test_year_2026",
+            "total_invoice_brl": "67690.75"
+          },
+          "as_of": "2026-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0925"
+              },
+              "output": "0.255850",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.180000"
+              },
+              "output": "12094.34",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "5096.42",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            },
+            {
+              "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+              "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+              "inputs": {
+                "accessory_obligations_met": true,
+                "reduction_pct": "0.00"
+              },
+              "output": {
+                "cash_waived": true,
+                "cbs_hl": "450.00",
+                "ibs_hl": "50.00"
+              },
+              "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4567.50",
+            "highlighted_tax_brl": "18095.61",
+            "ibs_highlighted_brl": "52.50",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "10975.61",
+            "net_cash_payable_brl": "18095.61",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2027",
+            "total_invoice_brl": "68095.61"
+          },
+          "as_of": "2027-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.180000"
+              },
+              "output": "10975.61",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "2500.00"
+              },
+              "output": {
+                "cbs_cash": "4567.50",
+                "ibs_cash": "52.50"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2027
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4567.50",
+            "highlighted_tax_brl": "18095.61",
+            "ibs_highlighted_brl": "52.50",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "10975.61",
+            "net_cash_payable_brl": "18095.61",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2028",
+            "total_invoice_brl": "68095.61"
+          },
+          "as_of": "2028-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.180000"
+              },
+              "output": "10975.61",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "2500.00"
+              },
+              "output": {
+                "cbs_cash": "4567.50",
+                "ibs_cash": "52.50"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2028
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4620.00",
+            "highlighted_tax_brl": "17715.12",
+            "ibs_highlighted_brl": "929.25",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "9665.87",
+            "net_cash_payable_brl": "17715.12",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2029",
+            "total_invoice_brl": "67715.12"
+          },
+          "as_of": "2029-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.90",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2029
+              },
+              "output": "0.162000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.162000"
+              },
+              "output": "9665.87",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.10",
+                "vat_base": "52500.00"
+              },
+              "output": {
+                "cbs_brl": "4620.00",
+                "ibs_brl": "929.25"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2029
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4620.00",
+            "highlighted_tax_brl": "17389.71",
+            "ibs_highlighted_brl": "1858.50",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "8411.21",
+            "net_cash_payable_brl": "17389.71",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2030",
+            "total_invoice_brl": "67389.71"
+          },
+          "as_of": "2030-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.80",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2030
+              },
+              "output": "0.144000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.144000"
+              },
+              "output": "8411.21",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.20",
+                "vat_base": "52500.00"
+              },
+              "output": {
+                "cbs_brl": "4620.00",
+                "ibs_brl": "1858.50"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2030
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4620.00",
+            "highlighted_tax_brl": "17115.99",
+            "ibs_highlighted_brl": "2787.75",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "7208.24",
+            "net_cash_payable_brl": "17115.99",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2031",
+            "total_invoice_brl": "67115.99"
+          },
+          "as_of": "2031-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.70",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2031
+              },
+              "output": "0.126000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.126000"
+              },
+              "output": "7208.24",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.30",
+                "vat_base": "52500.00"
+              },
+              "output": {
+                "cbs_brl": "4620.00",
+                "ibs_brl": "2787.75"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2031
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4620.00",
+            "highlighted_tax_brl": "16890.81",
+            "ibs_highlighted_brl": "3717.00",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "6053.81",
+            "net_cash_payable_brl": "16890.81",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2032",
+            "total_invoice_brl": "66890.81"
+          },
+          "as_of": "2032-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.60",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2032
+              },
+              "output": "0.108000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "50000.00",
+                "rate": "0.108000"
+              },
+              "output": "6053.81",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.40",
+                "vat_base": "52500.00"
+              },
+              "output": {
+                "cbs_brl": "4620.00",
+                "ibs_brl": "3717.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2032
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "4620.00",
+            "highlighted_tax_brl": "16412.50",
+            "ibs_highlighted_brl": "9292.50",
+            "is_highlighted_brl": "2500.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "16412.50",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "full_dual_vat_2033",
+            "total_invoice_brl": "66412.50"
+          },
+          "as_of": "2033-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+              "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+              "inputs": {
+                "category": "sugary_beverage",
+                "rate": "0.05"
+              },
+              "output": "2500.00",
+              "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT art. 129; LC 214/2025",
+              "formula": "2033+: ICMS/ISS=0, full por fora CBS + IBS on (V_net + IS)",
+              "inputs": {
+                "reduction_pct": "0.00",
+                "vat_base": "52500.00"
+              },
+              "output": {
+                "cbs_brl": "4620.00",
+                "ibs_brl": "9292.50"
+              },
+              "rule_id": "EC132_2033_FULL_DUAL_VAT"
+            }
+          ],
+          "year": 2033
+        }
+      ]
+    },
+    {
+      "facts": {
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.05",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "80000.00",
+        "operation_kind": "service",
+        "regime": "lucro_real",
+        "selective_tax_category": "none"
+      },
+      "id": "servico-tecnologia",
+      "label": "Serviço de tecnologia — ISS",
+      "operation": "Serviço tributado pelo município",
+      "rows": [
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "13294.46",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "13294.46",
+            "net_cash_payable_brl": "13294.46",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "pre_reform_2025",
+            "total_invoice_brl": "93294.46"
+          },
+          "as_of": "2025-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.050000"
+              },
+              "output": "4664.72",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "8629.74",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            }
+          ],
+          "year": 2025
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "720.00",
+            "highlighted_tax_brl": "14094.46",
+            "ibs_highlighted_brl": "80.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "13294.46",
+            "net_cash_payable_brl": "13294.46",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "test_year_2026",
+            "total_invoice_brl": "94094.46"
+          },
+          "as_of": "2026-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.050000"
+              },
+              "output": "4664.72",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0925"
+              },
+              "output": "8629.74",
+              "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+            },
+            {
+              "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+              "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+              "inputs": {
+                "accessory_obligations_met": true,
+                "reduction_pct": "0.00"
+              },
+              "output": {
+                "cash_waived": true,
+                "cbs_hl": "720.00",
+                "ibs_hl": "80.00"
+              },
+              "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "6960.00",
+            "highlighted_tax_brl": "11250.53",
+            "ibs_highlighted_brl": "80.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "4210.53",
+            "net_cash_payable_brl": "11250.53",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2027",
+            "total_invoice_brl": "91250.53"
+          },
+          "as_of": "2027-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.050000"
+              },
+              "output": "4210.53",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "6960.00",
+                "ibs_cash": "80.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2027
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "6960.00",
+            "highlighted_tax_brl": "11250.53",
+            "ibs_highlighted_brl": "80.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "4210.53",
+            "net_cash_payable_brl": "11250.53",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2028",
+            "total_invoice_brl": "91250.53"
+          },
+          "as_of": "2028-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.050000"
+              },
+              "output": "4210.53",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.087000",
+                "ibs_eff": "0.001000",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "6960.00",
+                "ibs_cash": "80.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            }
+          ],
+          "year": 2028
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "7040.00",
+            "highlighted_tax_brl": "12225.63",
+            "ibs_highlighted_brl": "1416.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "3769.63",
+            "net_cash_payable_brl": "12225.63",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2029",
+            "total_invoice_brl": "92225.63"
+          },
+          "as_of": "2029-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.90",
+              "inputs": {
+                "base_rate": "0.05",
+                "year": 2029
+              },
+              "output": "0.045000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.045000"
+              },
+              "output": "3769.63",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.10",
+                "vat_base": "80000.00"
+              },
+              "output": {
+                "cbs_brl": "7040.00",
+                "ibs_brl": "1416.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2029
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "7040.00",
+            "highlighted_tax_brl": "13205.33",
+            "ibs_highlighted_brl": "2832.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "3333.33",
+            "net_cash_payable_brl": "13205.33",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2030",
+            "total_invoice_brl": "93205.33"
+          },
+          "as_of": "2030-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.80",
+              "inputs": {
+                "base_rate": "0.05",
+                "year": 2030
+              },
+              "output": "0.040000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.040000"
+              },
+              "output": "3333.33",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.20",
+                "vat_base": "80000.00"
+              },
+              "output": {
+                "cbs_brl": "7040.00",
+                "ibs_brl": "2832.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2030
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "7040.00",
+            "highlighted_tax_brl": "14189.55",
+            "ibs_highlighted_brl": "4248.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "2901.55",
+            "net_cash_payable_brl": "14189.55",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2031",
+            "total_invoice_brl": "94189.55"
+          },
+          "as_of": "2031-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.70",
+              "inputs": {
+                "base_rate": "0.05",
+                "year": 2031
+              },
+              "output": "0.035000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.035000"
+              },
+              "output": "2901.55",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.30",
+                "vat_base": "80000.00"
+              },
+              "output": {
+                "cbs_brl": "7040.00",
+                "ibs_brl": "4248.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2031
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "7040.00",
+            "highlighted_tax_brl": "15178.23",
+            "ibs_highlighted_brl": "5664.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "2474.23",
+            "net_cash_payable_brl": "15178.23",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2032",
+            "total_invoice_brl": "95178.23"
+          },
+          "as_of": "2032-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.60",
+              "inputs": {
+                "base_rate": "0.05",
+                "year": 2032
+              },
+              "output": "0.030000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 116/2003 art. 7º",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "80000.00",
+                "rate": "0.030000"
+              },
+              "output": "2474.23",
+              "rule_id": "LC116_ART7_ISS_BASE"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.40",
+                "vat_base": "80000.00"
+              },
+              "output": {
+                "cbs_brl": "7040.00",
+                "ibs_brl": "5664.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            }
+          ],
+          "year": 2032
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "7040.00",
+            "highlighted_tax_brl": "21200.00",
+            "ibs_highlighted_brl": "14160.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "21200.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "full_dual_vat_2033",
+            "total_invoice_brl": "101200.00"
+          },
+          "as_of": "2033-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 129; LC 214/2025",
+              "formula": "2033+: ICMS/ISS=0, full por fora CBS + IBS on (V_net + IS)",
+              "inputs": {
+                "reduction_pct": "0.00",
+                "vat_base": "80000.00"
+              },
+              "output": {
+                "cbs_brl": "7040.00",
+                "ibs_brl": "14160.00"
+              },
+              "rule_id": "EC132_2033_FULL_DUAL_VAT"
+            }
+          ],
+          "year": 2033
+        }
+      ]
+    },
+    {
+      "facts": {
+        "lc214_reduction_pct": "0.60",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "25000.00",
+        "operation_kind": "goods",
+        "regime": "lucro_presumido",
+        "selective_tax_category": "none"
+      },
+      "id": "cesta-reducao",
+      "label": "Cesta/essencial — redução de 60%",
+      "operation": "Operação com redução presumida de alíquota",
+      "rows": [
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "6642.77",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "6642.77",
+            "net_cash_payable_brl": "6642.77",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "pre_reform_2025",
+            "total_invoice_brl": "31642.77"
+          },
+          "as_of": "2025-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0365"
+              },
+              "output": "0.209930",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.180000"
+              },
+              "output": "5695.70",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 9.715/1998 art. 8º, I; Lei 9.718/1998 art. 8º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0365"
+              },
+              "output": "947.07",
+              "rule_id": "LEI9718_9715_PIS_COFINS_CUM"
+            }
+          ],
+          "year": 2025
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "90.00",
+            "highlighted_tax_brl": "6742.77",
+            "ibs_highlighted_brl": "10.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "6642.77",
+            "net_cash_payable_brl": "6642.77",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "test_year_2026",
+            "total_invoice_brl": "31742.77"
+          },
+          "as_of": "2026-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+              "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+              "inputs": {
+                "icms": "0.180000",
+                "pis_cofins": "0.0365"
+              },
+              "output": "0.209930",
+              "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.180000"
+              },
+              "output": "5695.70",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "Lei 9.715/1998 art. 8º, I; Lei 9.718/1998 art. 8º",
+              "formula": "PIS/COFINS on gross revenue (through 2026)",
+              "inputs": {
+                "rate": "0.0365"
+              },
+              "output": "947.07",
+              "rule_id": "LEI9718_9715_PIS_COFINS_CUM"
+            },
+            {
+              "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+              "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+              "inputs": {
+                "accessory_obligations_met": true,
+                "reduction_pct": "0.60"
+              },
+              "output": {
+                "cash_waived": true,
+                "cbs_hl": "90.00",
+                "ibs_hl": "10.00"
+              },
+              "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "870.00",
+            "highlighted_tax_brl": "6367.80",
+            "ibs_highlighted_brl": "10.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "5487.80",
+            "net_cash_payable_brl": "6367.80",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2027",
+            "total_invoice_brl": "31367.80"
+          },
+          "as_of": "2027-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.180000"
+              },
+              "output": "5487.80",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.034800",
+                "ibs_eff": "0.000400",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "870.00",
+                "ibs_cash": "10.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2027
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "870.00",
+            "highlighted_tax_brl": "6367.80",
+            "ibs_highlighted_brl": "10.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "5487.80",
+            "net_cash_payable_brl": "6367.80",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "cbs_full_ibs_test_2028",
+            "total_invoice_brl": "31367.80"
+          },
+          "as_of": "2028-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.180000"
+              },
+              "output": "5487.80",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+              "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+              "inputs": {
+                "cbs_eff": "0.034800",
+                "ibs_eff": "0.000400",
+                "is_brl": "0.00"
+              },
+              "output": {
+                "cbs_cash": "870.00",
+                "ibs_cash": "10.00"
+              },
+              "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2028
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "880.00",
+            "highlighted_tax_brl": "5889.94",
+            "ibs_highlighted_brl": "177.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "4832.94",
+            "net_cash_payable_brl": "5889.94",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2029",
+            "total_invoice_brl": "30889.94"
+          },
+          "as_of": "2029-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.90",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2029
+              },
+              "output": "0.162000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.162000"
+              },
+              "output": "4832.94",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.10",
+                "vat_base": "25000.00"
+              },
+              "output": {
+                "cbs_brl": "880.00",
+                "ibs_brl": "177.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2029
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "880.00",
+            "highlighted_tax_brl": "5439.61",
+            "ibs_highlighted_brl": "354.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "4205.61",
+            "net_cash_payable_brl": "5439.61",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2030",
+            "total_invoice_brl": "30439.61"
+          },
+          "as_of": "2030-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.80",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2030
+              },
+              "output": "0.144000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.144000"
+              },
+              "output": "4205.61",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.20",
+                "vat_base": "25000.00"
+              },
+              "output": {
+                "cbs_brl": "880.00",
+                "ibs_brl": "354.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2030
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "880.00",
+            "highlighted_tax_brl": "5015.12",
+            "ibs_highlighted_brl": "531.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "3604.12",
+            "net_cash_payable_brl": "5015.12",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2031",
+            "total_invoice_brl": "30015.12"
+          },
+          "as_of": "2031-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.70",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2031
+              },
+              "output": "0.126000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.126000"
+              },
+              "output": "3604.12",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.30",
+                "vat_base": "25000.00"
+              },
+              "output": {
+                "cbs_brl": "880.00",
+                "ibs_brl": "531.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2031
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "880.00",
+            "highlighted_tax_brl": "4614.91",
+            "ibs_highlighted_brl": "708.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "3026.91",
+            "net_cash_payable_brl": "4614.91",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "dual_transition_2032",
+            "total_invoice_brl": "29614.91"
+          },
+          "as_of": "2032-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 128",
+              "formula": "legacy_sub_rate * 0.60",
+              "inputs": {
+                "base_rate": "0.18",
+                "year": 2032
+              },
+              "output": "0.108000",
+              "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+            },
+            {
+              "citation": "LC 87/1996 art. 13 § 1º, I",
+              "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+              "inputs": {
+                "net_price": "25000.00",
+                "rate": "0.108000"
+              },
+              "output": "3026.91",
+              "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+            },
+            {
+              "citation": "LC 214/2025 art. 12 § 2º",
+              "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+              "inputs": {
+                "ibs_ramp": "0.40",
+                "vat_base": "25000.00"
+              },
+              "output": {
+                "cbs_brl": "880.00",
+                "ibs_brl": "708.00"
+              },
+              "rule_id": "LC214_ART12_POR_FORA"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2032
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "880.00",
+            "highlighted_tax_brl": "2650.00",
+            "ibs_highlighted_brl": "1770.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "2650.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "full_dual_vat_2033",
+            "total_invoice_brl": "27650.00"
+          },
+          "as_of": "2033-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "EC 132/2023 ADCT art. 129; LC 214/2025",
+              "formula": "2033+: ICMS/ISS=0, full por fora CBS + IBS on (V_net + IS)",
+              "inputs": {
+                "reduction_pct": "0.60",
+                "vat_base": "25000.00"
+              },
+              "output": {
+                "cbs_brl": "880.00",
+                "ibs_brl": "1770.00"
+              },
+              "rule_id": "EC132_2033_FULL_DUAL_VAT"
+            },
+            {
+              "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+              "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+              "inputs": {
+                "reduction_pct": "0.60"
+              },
+              "output": "0.40",
+              "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+            }
+          ],
+          "year": 2033
+        }
+      ]
+    },
+    {
+      "facts": {
+        "is_export": true,
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.0975",
+        "net_price_ex_tax_brl": "120000.00",
+        "operation_kind": "goods",
+        "regime": "lucro_real",
+        "selective_tax_category": "none"
+      },
+      "id": "exportacao",
+      "label": "Exportação direta — imunidade",
+      "operation": "Controle negativo: exportação direta",
+      "rows": [
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2025",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2025-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2025-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2025
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2026",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2026-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estatutária",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2026-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2026
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2027",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2027-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2027-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2027
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2028",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2028-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2028-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2028
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2029",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2029-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2029-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2029
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2030",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2030-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2030-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2030
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2031",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2031-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2031-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2031
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2032",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2032-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2032-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2032
+        },
+        {
+          "answer": {
+            "cbs_highlighted_brl": "0.00",
+            "highlighted_tax_brl": "0.00",
+            "ibs_highlighted_brl": "0.00",
+            "is_highlighted_brl": "0.00",
+            "legacy_tax_brl": "0.00",
+            "net_cash_payable_brl": "0.00",
+            "pis_cofins_compensation_2026_brl": "0.00",
+            "recoverable_credit_brl": "0.00",
+            "regime_era": "export_2033",
+            "total_invoice_brl": "120000.00"
+          },
+          "as_of": "2033-06-15",
+          "coverage": {
+            "cbs_ibs_is_arithmetic": "Conferido com Receita",
+            "legacy_tax_arithmetic": "Modelo próprio",
+            "post_2026_reference_rates": "Alíquota estimada",
+            "scope_note": "A conferência da Receita cobre vBC, vIS, vCBS, vIBS e pRedAliq da calculadora RTC; não cobre ICMS/ISS/PIS/COFINS/IPI legados, situs ISS, créditos ou Simples."
+          },
+          "proof_dag": [
+            {
+              "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+              "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+              "inputs": {
+                "as_of": "2033-06-15",
+                "is_export": true
+              },
+              "output": "0.00",
+              "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+            }
+          ],
+          "year": 2033
+        }
+      ]
+    }
+  ],
+  "rate_schedule": {
+    "cbs_reference_rate": "0.088",
+    "ibs_mun_reference_rate": "0.059",
+    "ibs_uf_reference_rate": "0.118",
+    "label": "official_baseline_est",
+    "schedule_id": "mf_nota_tecnica_est_26_5",
+    "selective_tax_rates": {
+      "alcoholic_beverage": "0.15",
+      "mineral_extraction": "0.0025",
+      "none": "0.00",
+      "polluting_vehicle": "0.08",
+      "sugary_beverage": "0.05",
+      "tobacco": "0.35"
+    }
+  },
+  "schema_version": "1.0.0",
+  "years": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "duel-replay.json": {
+      "sha256": "ac18257dc5fdc98dbbb5a19bbb0fd7ad271ded6770708f2dd7d1f3fd922a6e3e"
+    },
+    "eval-scorecard.json": {
+      "sha256": "ac719566263bd12015f6cd75be674462c59bee22833a5b52b8214e56b83a54ab"
+    },
+    "evidence.json": {
+      "sha256": "870872834a241eb9966548ef4688920a158609f7c8b7e3f4d44b24318a1b0c64"
+    },
+    "presets.json": {
+      "sha256": "3fafe4eb28c22536257db71fa4180d5c1c0f55cc0a45cd027ddb9f1da521756a"
+    },
+    "scenario-vectors.json": {
+      "sha256": "b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97"
+    }
+  },
+  "generated_at_utc": "2026-11-30T06:54:49Z",
+  "schema_version": "1.0.0",
+  "vendored_engine": {
+    "copied_files": [
+      {
+        "dest": "engine/contabench_vendored/schema.py",
+        "sha256": "5ab394d0354a6927c5d3401ebbe6fbf029acb00d9212ccea64c2de4f5af305e7",
+        "source": "src/contabench/schema.py"
+      },
+      {
+        "dest": "engine/contabench_vendored/rules/registry.py",
+        "sha256": "1f5bc00597b33592cdf9444106443474e76d61acd33cb05136cf2d40e247d1ec",
+        "source": "src/contabench/rules/registry.py"
+      },
+      {
+        "dest": "engine/contabench_vendored/rules/transition.py",
+        "sha256": "bd5fdb93aeaa8925d2014884ed7e424ac5eb988ee950a07684b73cfa9579aba0",
+        "source": "src/contabench/rules/transition.py"
+      }
+    ],
+    "engine": {
+      "commit": "9a708df74f5916ffdaad70efc75fec8c1f17c503",
+      "note": "contabench is the only tax engine; static rows are generated from this source",
+      "repo": "caiotheodoro/contabench",
+      "source_path": "src/contabench/rules/transition.py"
+    }
+  }
+}

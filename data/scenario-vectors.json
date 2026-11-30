@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "vectors": [
+    {
+      "expected": {
+        "credit_recovery_cost_brl": "3.00",
+        "settlement_float_cost_brl": "0.50",
+        "total_timing_cost_brl": "3.50",
+        "withheld_brl": "200.00"
+      },
+      "id": "scenario-vector-0",
+      "input": {
+        "credit_recovery_lag_days": 30,
+        "daily_carrying_cost_rate": "0.0005",
+        "settlement_lag_days": 5,
+        "tax_due_brl": "1000.00",
+        "withholding_pct": "0.20"
+      }
+    },
+    {
+      "expected": {
+        "credit_recovery_cost_brl": "129.63",
+        "settlement_float_cost_brl": "32.41",
+        "total_timing_cost_brl": "162.04",
+        "withheld_brl": "4320.98"
+      },
+      "id": "scenario-vector-1",
+      "input": {
+        "credit_recovery_lag_days": 60,
+        "daily_carrying_cost_rate": "0.0005",
+        "settlement_lag_days": 15,
+        "tax_due_brl": "12345.67",
+        "withholding_pct": "0.35"
+      }
+    },
+    {
+      "expected": {
+        "credit_recovery_cost_brl": "0.00",
+        "settlement_float_cost_brl": "0.00",
+        "total_timing_cost_brl": "0.00",
+        "withheld_brl": "0.00"
+      },
+      "id": "scenario-vector-2",
+      "input": {
+        "credit_recovery_lag_days": 0,
+        "daily_carrying_cost_rate": "0.0005",
+        "settlement_lag_days": 0,
+        "tax_due_brl": "500.00",
+        "withholding_pct": "0.00"
+      }
+    },
+    {
+      "expected": {
+        "credit_recovery_cost_brl": "4500.00",
+        "settlement_float_cost_brl": "2250.00",
+        "total_timing_cost_brl": "6750.00",
+        "withheld_brl": "99999.99"
+      },
+      "id": "scenario-vector-3",
+      "input": {
+        "credit_recovery_lag_days": 90,
+        "daily_carrying_cost_rate": "0.0005",
+        "settlement_lag_days": 45,
+        "tax_due_brl": "99999.99",
+        "withholding_pct": "1.00"
+      }
+    },
+    {
+      "expected": {
+        "credit_recovery_cost_brl": "0.04",
+        "settlement_float_cost_brl": "0.02",
+        "total_timing_cost_brl": "0.06",
+        "withheld_brl": "38.88"
+      },
+      "id": "scenario-vector-4",
+      "input": {
+        "credit_recovery_lag_days": 2,
+        "daily_carrying_cost_rate": "0.0005",
+        "settlement_lag_days": 1,
+        "tax_due_brl": "77.77",
+        "withholding_pct": "0.50"
+      }
+    }
+  ],
+  "warning": "Hypothetical cash-timing arithmetic only; not a statement that split payment is in force."
+}
