@@ -103,3 +103,19 @@ The model-evidence artifacts were regenerated at `2026-11-30T13:36:24Z` with the
 Verification: TypeScript pass; 617 unit tests across 16 files passed; 42 end-to-end tests passed and 3 NF-e tests intentionally skipped; accessibility regression suite 10/10 passed; static fallback 14 pass/2 warnings/0 failures; release compliance 0 errors/178 warnings/243 info; `npm audit` and `npm audit --omit=dev` both zero vulnerabilities; `python3 submission/verify_hashes.py` printed PASS for all seven artifacts. Build: `/` 70.5 kB, first-load JS 173 kB.
 
 Production artifact hashes match the table in `submission/submission-draft.md`. The new narrated post-rebrand production video was recorded from the immediately preceding deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6`; that deployment differs only by documentation/video metadata; its hashes and limits are recorded in the same file. A later commit that only updates this documentation and video pipeline metadata does not change product code or generated artifacts.
+
+
+## Timeline-interface freeze — 2026-11-30 16:45 UTC
+
+| Item | Value |
+|---|---|
+| Product commit | `1a45c58af64f8ec8bc0722419bf3ecf5abdecae8` |
+| Production deployment | `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t` |
+| Public production URL | https://somi-fiscal.vercel.app |
+| Production HTML sha256 | `a3015ad4a2ee6ca8df99834979908eab0d43cd0ad2571d36e39a15ba016e91c4` |
+
+Verification for this interface: TypeScript pass; 617 unit tests across 16 files passed; production end-to-end suite 41 passed and 4 intentionally skipped; static production build `/` 68.3 kB and first-load JS 171 kB; release compliance 0 errors; production artifact verification printed PASS for all seven artifacts. Scripted production checks found zero page errors and no horizontal page overflow at 390, 1280 and 1440 px. A visible-Chrome product recording re-verified the corrected desktop layout and the guided-tour/proof/footer journey.
+
+The deterministic voice guide is implemented as browser speech synthesis of a fixed artifact-derived script. In the Linux test Chrome used for evidence, `speechSynthesis.getVoices()` exposed zero voices, so audible speech is not validated there; the deterministic visual script, start/stop state and timeline progression are validated.
+
+Primary current video evidence: `/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes, 33.3 seconds. This supersedes the earlier narrated dashboard video, which shows the superseded interface.

@@ -3,8 +3,18 @@
   "measured_at_utc": "2026-11-30T15:00:00Z",
   "production_root_probe": {
     "n": 25,
-    "ttfb_ms": { "min": 69.0, "p50": 74.4, "p90": 90.3, "max": 246.5 },
-    "total_ms": { "min": 75.7, "p50": 86.8, "p90": 102.8, "max": 262.1 },
+    "ttfb_ms": {
+      "min": 69.0,
+      "p50": 74.4,
+      "p90": 90.3,
+      "max": 246.5
+    },
+    "total_ms": {
+      "min": 75.7,
+      "p50": 86.8,
+      "p90": 102.8,
+      "max": 262.1
+    },
     "limitation": "same-VM curl probe while video encoding; no Lighthouse, cache-miss, Brazil or real-device claim"
   },
   "video_recording_2026-11-30": {
@@ -15,5 +25,27 @@
     "duration_seconds": 180.0,
     "deployment": "dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6",
     "stale_after_timeline_rebrand": true
+  },
+  "timeline_rebrand_2026-11-30": {
+    "product_commit": "1a45c58",
+    "production_deployment": "dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t",
+    "production_html_sha256": "a3015ad4a2ee6ca8df99834979908eab0d43cd0ad2571d36e39a15ba016e91c4",
+    "page_first_load_js_kb": 171,
+    "route_kb": 68.3,
+    "desktop_overflow_check": {
+      "widths": [
+        390,
+        1280,
+        1440
+      ],
+      "scroll_width_equals_client_width": true
+    },
+    "video_recording": {
+      "duration_seconds": 33.3,
+      "bytes": 26537466,
+      "sha256": "46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765",
+      "path": "/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4"
+    },
+    "speech_validation_limit": "Chrome exposed zero speechSynthesis voices; deterministic UI/script validated, audible speech not validated"
   }
 }

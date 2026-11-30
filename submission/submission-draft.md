@@ -19,8 +19,8 @@ Final integrated state: 2026-11-30. Operator-only fields remain marked rather th
 | Production URL | https://somi-fiscal.vercel.app |
 | Repository | https://github.com/caiotheodoro/somi-fiscal |
 | License | Apache-2.0 (`LICENSE`) |
-| Product commit | `839758507e017f54b711705896685b342f5bb171` |
-| Production deployment | `dpl_9K6PbtMQdKCgWtjDyAc7ieSPjkHn` |
+| Product commit | `1a45c58af64f8ec8bc0722419bf3ecf5abdecae8` |
+| Production deployment | `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t` |
 | Engine reference | `caiotheodoro/contabench` @ `9a708df74f5916ffdaad70efc75fec8c1f17c503` (private/licenseless upstream; redistribution documented in `PROVENANCE.md`) |
 | Receita reference | `ReceitaFederal/calculadora-rtc-regime-regular` @ `f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073` |
 
@@ -33,7 +33,7 @@ A zero-login simulator of Brazil's 2025→2033 indirect-tax transition in which 
 ## What is shipped
 
 1. Five synthetic preset operations across nine statutory eras, 2025–2033.
-2. Engine-generated proof steps, legal citations, formulas, inputs and outputs per selected row.
+2. A timeline-first guided demo cockpit: one synthetic operation and one year at a time, with a deterministic voice-guide script and proof drawer. Engine-generated proof steps, legal citations, formulas, inputs and outputs per selected row.
 3. Explicit coverage labels separating arithmetic compared with Receita Federal's calculator, legacy-tax model output, estimated rates, hypothetical assumptions and out-of-scope material.
 4. A recorded model-vs-engine replay with 16 annotated examples, strict centavo accuracy as primary metric, tolerance accuracy labelled separately, prompt-hash reproduction materials, curation tiers and upstream provenance caveats.
 5. A hypothetical split-payment Scenario Lab that computes cash timing only and is off by default.
@@ -58,7 +58,7 @@ Pilot-only, development/calibration rows, no confirmatory test-split score and n
 | GitHub CI | success, run 46443232866 |
 | TypeScript | pass |
 | Unit tests | 617 passed across 16 files |
-| End-to-end | 42 passed, 3 intentionally skipped NF-e tests |
+| End-to-end | 41 passed, 4 intentionally skipped tests |
 | Accessibility regression suite | 10/10 passed |
 | Static fallback | 14 pass, 2 warnings, 0 failures |
 | Release compliance | 0 errors, 178 warnings, 243 info |
@@ -69,13 +69,15 @@ Production was re-checked unauthenticated at HTTP 200 with zero login. Served ar
 
 ### Performance/accessibility measurement limits
 
-The pre-rebrand performance report is historical only. For the integrated deployment, the production build is `/` 70.5 kB and first-load JS 173 kB. A limited same-VM curl probe measured root TTFB p50 74.4 ms, p90 90.3 ms, max 246.5 ms; the run overlapped video encoding, so maxima are noise-affected. No Lighthouse, Brazil vantage-point, real-device or cache-miss claim is made. Accessibility evidence is a programmatic regression/smoke suite, not WCAG certification or human screen-reader review.
+The pre-rebrand performance report is historical only. For the integrated deployment, the production build is `/` 68.3 kB and first-load JS 171 kB. A limited same-VM curl probe measured root TTFB p50 74.4 ms, p90 90.3 ms, max 246.5 ms; the run overlapped video encoding, so maxima are noise-affected. No Lighthouse, Brazil vantage-point, real-device or cache-miss claim is made. Accessibility evidence is a programmatic regression/smoke suite, not WCAG certification or human screen-reader review.
 
 ## Video
 
-A new narrated pt-BR product video was recorded against production deployment `dpl_JA38CEXwH8M7erh3DKfsjiKBpTY6` after the rebrand; the current production deployment `dpl_9K6PbtMQdKCgWtjDyAc7ieSPjkHn` differs only by documentation/video metadata and serves the same application artifacts. It is 3:00, 1920×1080, product-led, no music, no login, with real scripted browser actions and synthetic Piper narration. Recorder log: 1,429 captured frames, 0 page errors, 0 bad responses, HTML sha256 `b85b0daa83193a0e49bcb2d19a7a17e523c898427b40ab740540379b07e6fa2b`.
+Current timeline-interface evidence is a concise product-led visible-Chrome recording of production deployment `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t`: hero → guided tour start/stop → timeline progression → 2033 selection → proof drawer → footer signature. It is 33.3 seconds, zero-login and shows no horizontal page overflow after the layout fix.
 
-Primary local file: `/home/ubuntu/somi-video2/out/somi-fiscal-demo-pt-BR.narrated.mp4`, sha256 `2d989c297289573c675a58201462145f8b464edf86d98748991ac9aa4a2075eb`, 18,969,112 bytes. Captioned/burned, silent and narration-only variants are in the same directory. Captions, timeline, contact sheet and record log are committed under `docs/video/final-assets/`; media files are intentionally gitignored. Public upload remains operator-required.
+Primary local file: `/home/ubuntu/screencasts/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919/rec-8aa5a74f-f1ec-46fa-b438-6f3631e99919-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes. The earlier 3:00 narrated dashboard video remains local historical evidence but shows the superseded interface. Public upload remains operator-required.
+
+The deterministic voice guide uses browser speech synthesis of a fixed artifact-derived script. In the Linux evidence browser, `speechSynthesis.getVoices()` exposed zero voices, so audible speech was not validated there; deterministic script state, start/stop behavior and timeline progression were validated.
 
 ## Artifact hashes
 
