@@ -29,7 +29,7 @@ const AMOUNT_FIELDS: ReadonlyArray<[header: string, field: Exclude<keyof Transit
   ["ibs_destacado_brl", "ibs_highlighted_brl"],
   ["imposto_seletivo_destacado_brl", "is_highlighted_brl"],
   ["total_destacado_brl", "highlighted_tax_brl"],
-  ["caixa_a_pagar_brl", "net_cash_payable_brl"],
+  ["debito_bruto_sem_creditos_brl", "net_cash_payable_brl"],
   ["credito_recuperavel_brl", "recoverable_credit_brl"],
   ["compensacao_pis_cofins_2026_brl", "pis_cofins_compensation_2026_brl"],
   ["total_da_nota_brl", "total_invoice_brl"],

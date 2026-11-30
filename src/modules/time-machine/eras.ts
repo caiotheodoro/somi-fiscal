@@ -47,7 +47,7 @@ const ERAS: Record<EraKey, EraInfo> = {
     short: "Ano-teste",
     span: "2026",
     title: "Ano-teste: CBS e IBS aparecem na nota",
-    body: "Os tributos legados seguem integrais. A nota passa a destacar CBS de 0,9% e IBS de 0,1%. Com as obrigações acessórias cumpridas, esses valores não são recolhidos; caso contrário, são compensados com PIS/COFINS. Por isso o total destacado e o caixa a pagar divergem neste ano.",
+    body: "Os tributos legados seguem integrais. A nota passa a destacar CBS de 0,9% e IBS de 0,1%. Com as obrigações acessórias cumpridas, esses valores não são recolhidos; caso contrário, são compensados com PIS/COFINS. Por isso o total destacado e o débito bruto sem créditos divergem neste ano.",
   },
   cbs_full_ibs_test: {
     key: "cbs_full_ibs_test",
