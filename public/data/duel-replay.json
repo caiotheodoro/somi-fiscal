@@ -1,0 +1,1627 @@
+{
+  "examples": [
+    {
+      "as_of": "2026-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "CF88_ART_155_II",
+          "LC87_1996_ART_2",
+          "LEI9_718_1998_ART_8",
+          "LEI10_637_2002_ART_8",
+          "LEI10_833_2003_ART_8",
+          "EC132_2023_ADCT_ART_125",
+          "LC214_2025_ART_1",
+          "LC214_2025_ART_4",
+          "LC214_2025_ART_9"
+        ],
+        "confidence": 0.85,
+        "error_brl": "1824.30",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "assumptions": "2026 test rates CBS 0.9% and IBS 0.1%; cumulative PIS/COFINS 3.65%; no LC214 reduction; no IS/IPI; prior-stage credit zero.",
+          "base_legacy_gross_up_brl": "112954.69",
+          "cbs_brl": "796.50",
+          "credit_brl": "0.00",
+          "ibs_brl": "88.50",
+          "icms_brl": "20331.84",
+          "imposto_seletivo_brl": "0.00",
+          "ipi_brl": "0.00",
+          "pis_cofins_brl": "4122.85"
+        },
+        "predicted_tax_brl": "25339.69",
+        "prompt_sha256": "529f429e76f216fdde032b4a5f34b3d873d43120984ef6b2762437327b07e3f4",
+        "raw_text": "{\"primary_tax_brl\":\"25339.69\",\"cited_rule_ids\":[\"CF88_ART_155_II\",\"LC87_1996_ART_2\",\"LEI9_718_1998_ART_8\",\"LEI10_637_2002_ART_8\",\"LEI10_833_2003_ART_8\",\"EC132_2023_ADCT_ART_125\",\"LC214_2025_ART_1\",\"LC214_2025_ART_4\",\"LC214_2025_ART_9\"],\"confidence\":0.85,\"abstain\":false,\"fields\":{\"icms_brl\":\"20331.84\",\"pis_cofins_brl\":\"4122.85\",\"cbs_brl\":\"796.50\",\"ibs_brl\":\"88.50\",\"imposto_seletivo_brl\":\"0.00\",\"ipi_brl\":\"0.00\",\"credit_brl\":\"0.00\",\"base_legacy_gross_up_brl\":\"112954.69\",\"assumptions\":\"2026 test rates CBS 0.9% and IBS 0.1%; cumulative PIS/COFINS 3.65%; no LC214 reduction; no IS/IPI; prior-stage credit zero.\"}}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.200/0001-75",
+        "entity": "Alfa 0000 Comercio Ltda",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "88500.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_presumido",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "796.50",
+        "highlighted_tax_brl": "24400.39",
+        "ibs_highlighted_brl": "88.50",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "23515.39",
+        "net_cash_payable_brl": "23515.39",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "23515.39",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "test_year_2026",
+        "total_invoice_brl": "112900.39"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "LEI9718_9715_PIS_COFINS_CUM",
+          "LC214_ART348_2026_TEST_WAIVER"
+        ],
+        "confidence": 0.95,
+        "error_brl": "939.30",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "as_of": "2026-06-15",
+          "cbs_2026_brl": "0.00",
+          "cofins_brl": "3388.64",
+          "gross_up_base_legacy_brl": "112954.69",
+          "ibs_2026_brl": "0.00",
+          "icms_brl": "20331.84",
+          "imposto_seletivo_brl": "0.00",
+          "ipi_brl": "0.00",
+          "notes": "ICMS de 18% e PIS/COFINS cumulativos de 0,65% e 3% calculados por dentro sobre o preço líquido. CBS e IBS de 2026 dispensados porque accessory_obligations_met=true, nos termos do art. 348, § 1º, da LC 214/2025. IPI e Imposto Seletivo zero.",
+          "pis_brl": "734.21",
+          "prior_credit_brl": "0.00",
+          "regime": "lucro_presumido"
+        },
+        "predicted_tax_brl": "24454.69",
+        "prompt_sha256": "b2c558dfc1b512fd7bece7eba7d913aa3b1f0c07fbaaa6b866fb16fea547f292",
+        "raw_text": "{\n  \"primary_tax_brl\": \"24454.69\",\n  \"cited_rule_ids\": [\n    \"LC87_ART13_ICMS_POR_DENTRO\",\n    \"LEI9718_9715_PIS_COFINS_CUM\",\n    \"LC214_ART348_2026_TEST_WAIVER\"\n  ],\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"fields\": {\n    \"as_of\": \"2026-06-15\",\n    \"regime\": \"lucro_presumido\",\n    \"gross_up_base_legacy_brl\": \"112954.69\",\n    \"icms_brl\": \"20331.84\",\n    \"pis_brl\": \"734.21\",\n    \"cofins_brl\": \"3388.64\",\n    \"ipi_brl\": \"0.00\",\n    \"cbs_2026_brl\": \"0.00\",\n    \"ibs_2026_brl\": \"0.00\",\n    \"imposto_seletivo_brl\": \"0.00\",\n    \"prior_credit_brl\": \"0.00\",\n    \"notes\": \"ICMS de 18% e PIS/COFINS cumulativos de 0,65% e 3% calculados por dentro sobre o preço líquido. CBS e IBS de 2026 dispensados porque accessory_obligations_met=true, nos termos do art. 348, § 1º, da LC 214/2025. IPI e Imposto Seletivo zero.\"\n  }\n}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0000) | data de referência (as_of): 2026-06-15\nAlfa 0000 Comercio Ltda (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.200/0001-75\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.00\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"88500.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_presumido\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+          "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+          "inputs": {
+            "icms": "0.180000",
+            "pis_cofins": "0.0365"
+          },
+          "output": "0.209930",
+          "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+        },
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "88500.00",
+            "rate": "0.180000"
+          },
+          "output": "20162.77",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "Lei 9.715/1998 art. 8º, I; Lei 9.718/1998 art. 8º",
+          "formula": "PIS/COFINS on gross revenue (through 2026)",
+          "inputs": {
+            "rate": "0.0365"
+          },
+          "output": "3352.62",
+          "rule_id": "LEI9718_9715_PIS_COFINS_CUM"
+        },
+        {
+          "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+          "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+          "inputs": {
+            "accessory_obligations_met": true,
+            "reduction_pct": "0.00"
+          },
+          "output": {
+            "cash_waived": true,
+            "cbs_hl": "796.50",
+            "ibs_hl": "88.50"
+          },
+          "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+        }
+      ],
+      "task_id": "dev_T6_0000",
+      "transaction_value_brl": "88500.00"
+    },
+    {
+      "as_of": "2027-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC_132_2023",
+          "LC_214_2025",
+          "ADCT_art_128",
+          "ADCT_art_129",
+          "LC_214_2025_art_13",
+          "LC_214_2025_art_47",
+          "cf_senate_28_0"
+        ],
+        "confidence": 0.72,
+        "error_brl": "11.67",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "base_legacy_brl": "902.4390",
+          "cbs_brl": "83.9268",
+          "credit_brl": "59.20",
+          "ibs_brl": "0.00",
+          "icms_brl": "162.4390",
+          "imposto_seletivo_brl": "37.00",
+          "ipi_brl": "0.00",
+          "notes": "2027: CBS integral; PIS/COFINS extintos; IBS inicia transição em 2029; ICMS por dentro; CBS por fora sobre valor com ICMS; redução LC 214 = 0%; crédito integral permitido.",
+          "pis_cofins_brl": "0.00"
+        },
+        "predicted_tax_brl": "224.17",
+        "prompt_sha256": "170ec7c9aabce074c282bf7b6fedb3d3d7215e5a68990dc28951c8191b6d12ca",
+        "raw_text": "{\n  \"primary_tax_brl\": \"224.17\",\n  \"cited_rule_ids\": [\n    \"EC_132_2023\",\n    \"LC_214_2025\",\n    \"ADCT_art_128\",\n    \"ADCT_art_129\",\n    \"LC_214_2025_art_13\",\n    \"LC_214_2025_art_47\",\n    \"cf_senate_28_0\"\n  ],\n  \"confidence\": 0.72,\n  \"abstain\": false,\n  \"fields\": {\n    \"icms_brl\": \"162.4390\",\n    \"pis_cofins_brl\": \"0.00\",\n    \"ipi_brl\": \"0.00\",\n    \"cbs_brl\": \"83.9268\",\n    \"ibs_brl\": \"0.00\",\n    \"imposto_seletivo_brl\": \"37.00\",\n    \"credit_brl\": \"59.20\",\n    \"base_legacy_brl\": \"902.4390\",\n    \"notes\": \"2027: CBS integral; PIS/COFINS extintos; IBS inicia transição em 2029; ICMS por dentro; CBS por fora sobre valor com ICMS; redução LC 214 = 0%; crédito integral permitido.\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.201/0001-10",
+        "entity": "Gama 0001 Industria EPP",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "740.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "59.20",
+        "regime": "lucro_real",
+        "selective_tax_category": "sugary_beverage",
+        "simples_puro_embedded_credit_brl": "17.76",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "71.48",
+        "highlighted_tax_brl": "271.70",
+        "ibs_highlighted_brl": "0.78",
+        "is_highlighted_brl": "37.00",
+        "legacy_tax_brl": "162.44",
+        "net_cash_payable_brl": "212.50",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "212.50",
+        "recoverable_credit_brl": "59.20",
+        "regime_era": "cbs_full_ibs_test_2027",
+        "total_invoice_brl": "1011.70"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "LC214_ART12_POR_FORA",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_ART409_IMPOSTO_SELETIVO",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        ],
+        "confidence": 0.88,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs": "71.48",
+          "credito_etapa_anterior": "59.20",
+          "ibs": "0.78",
+          "icms": "162.44",
+          "imposto_seletivo": "37.00",
+          "ipi": "0.00",
+          "pis_cofins": "0.00"
+        },
+        "predicted_tax_brl": "212.50",
+        "prompt_sha256": "fa870a2e69870f32f93ca5b4242cfe7e886e00393061e2bcf78db8fc4ac06744",
+        "raw_text": "{\n  \"primary_tax_brl\": \"212.50\",\n  \"cited_rule_ids\": [\n    \"LC87_ART13_ICMS_POR_DENTRO\",\n    \"LC214_ART12_POR_FORA\",\n    \"LC214_2027_CBS_FULL_PIS_EXTINCT\",\n    \"LC214_ART409_IMPOSTO_SELETIVO\",\n    \"LC214_ART47_SPLIT_PAYMENT_CREDIT\"\n  ],\n  \"confidence\": 0.88,\n  \"abstain\": false,\n  \"fields\": {\n    \"icms\": \"162.44\",\n    \"cbs\": \"71.48\",\n    \"ibs\": \"0.78\",\n    \"imposto_seletivo\": \"37.00\",\n    \"credito_etapa_anterior\": \"59.20\",\n    \"pis_cofins\": \"0.00\",\n    \"ipi\": \"0.00\"\n  }\n}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0001) | data de referência (as_of): 2027-06-15\nGama 0001 Industria EPP (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.201/0001-10\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.00\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"740.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"59.20\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"sugary_beverage\", \"simples_puro_embedded_credit_brl\": \"17.76\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "740.00",
+            "rate": "0.180000"
+          },
+          "output": "162.44",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "LC 214/2025 arts. 409, 414, 415, 417; art. 12 § 1º, V",
+          "formula": "IS ad valorem on the sale value, outside its own base; enters the IBS/CBS base",
+          "inputs": {
+            "category": "sugary_beverage",
+            "rate": "0.05"
+          },
+          "output": "37.00",
+          "rule_id": "LC214_ART409_IMPOSTO_SELETIVO"
+        },
+        {
+          "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+          "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+          "inputs": {
+            "cbs_eff": "0.092000",
+            "ibs_eff": "0.001000",
+            "is_brl": "37.00"
+          },
+          "output": {
+            "cbs_cash": "71.48",
+            "ibs_cash": "0.78"
+          },
+          "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": true,
+            "prior_tax": "59.20",
+            "supplier_simples_puro": false
+          },
+          "output": "59.20",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0001",
+      "transaction_value_brl": "740.00"
+    },
+    {
+      "as_of": "2029-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC_132_2023_ADCT_art_130",
+          "LC_214_2025_art_1",
+          "LC_214_2025_art_26",
+          "LC_214_2025_art_47",
+          "LC_116_2003_art_7"
+        ],
+        "confidence": 0.88,
+        "error_brl": "3981.68",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_rate_after_lc214_reduction": "0.00",
+          "cbs_tax_brl": "0.00",
+          "effective_iss_rate": "0.045",
+          "ibs_rate_after_transition_and_reduction": "0.00",
+          "ibs_tax_brl": "0.00",
+          "ibs_transition_factor_2029": "0.10",
+          "iss_base_gross_up_formula": "net_price / (1 - effective_iss_rate)",
+          "iss_tax_brl": "3981.68",
+          "legacy_iss_nominal_rate": "0.05",
+          "operation_kind": "service",
+          "prior_credit_allowed": false,
+          "prior_credit_brl": "0.00",
+          "prior_credit_reason": "accessory_obligations_met=false",
+          "selective_tax_brl": "0.00"
+        },
+        "predicted_tax_brl": "3981.68",
+        "prompt_sha256": "67119247230f29b743c0802599db0f3a4829c5302322460a596c146af5e3d6d9",
+        "raw_text": "{\n  \"primary_tax_brl\": \"3981.68\",\n  \"cited_rule_ids\": [\n    \"EC_132_2023_ADCT_art_130\",\n    \"LC_214_2025_art_1\",\n    \"LC_214_2025_art_26\",\n    \"LC_214_2025_art_47\",\n    \"LC_116_2003_art_7\"\n  ],\n  \"confidence\": 0.88,\n  \"abstain\": false,\n  \"fields\": {\n    \"operation_kind\": \"service\",\n    \"legacy_iss_nominal_rate\": \"0.05\",\n    \"ibs_transition_factor_2029\": \"0.10\",\n    \"effective_iss_rate\": \"0.045\",\n    \"iss_base_gross_up_formula\": \"net_price / (1 - effective_iss_rate)\",\n    \"iss_tax_brl\": \"3981.68\",\n    \"cbs_rate_after_lc214_reduction\": \"0.00\",\n    \"cbs_tax_brl\": \"0.00\",\n    \"ibs_rate_after_transition_and_reduction\": \"0.00\",\n    \"ibs_tax_brl\": \"0.00\",\n    \"selective_tax_brl\": \"0.00\",\n    \"prior_credit_allowed\": false,\n    \"prior_credit_reason\": \"accessory_obligations_met=false\",\n    \"prior_credit_brl\": \"0.00\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": false,
+        "cnpj": "99.064.202/0001-64",
+        "entity": "Gama 0002 Comercio Ltda",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "1.00",
+        "legacy_icms_or_iss_rate": "0.05",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "84500.00",
+        "operation_kind": "service",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "6760.00",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "2028.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "0.00",
+        "highlighted_tax_brl": "3981.68",
+        "ibs_highlighted_brl": "0.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "3981.68",
+        "net_cash_payable_brl": "0.00",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "0.00",
+        "recoverable_credit_brl": "6760.00",
+        "regime_era": "dual_transition_2029",
+        "total_invoice_brl": "88481.68"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC132_ADCT128_STEPDOWN_2029_2032",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT",
+          "LC214_REDUCED_RATES_ANNEXES",
+          "LC214_ART409_IMPOSTO_SELETIVO"
+        ],
+        "confidence": 0.95,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_rate": "0.00",
+          "credit_brl": "6760.00",
+          "ibs_rate": "0.00",
+          "iss_due_brl": "3981.68",
+          "legacy_iss_rate": "0.045",
+          "pis_cofins_rate": "0.00",
+          "rationale": "PIS/COFINS extintas a partir de 2027; ISS reduzido a 9/10 em 2029; CBS/IBS zerados pela redução de 100%; Imposto Seletivo não aplicável; crédito apropriável da etapa anterior superior ao tributo devido, aplicando-se o piso zero.",
+          "selective_tax_rate": "0.00",
+          "tax_due_before_credit_brl": "3981.68"
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "af1d260d93b134f790db7b59e3cb192e57e2b46a4c8242981334b558fb4bded0",
+        "raw_text": "{\"primary_tax_brl\":\"0.00\",\"cited_rule_ids\":[\"EC132_ADCT128_STEPDOWN_2029_2032\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_ART47_SPLIT_PAYMENT_CREDIT\",\"LC214_REDUCED_RATES_ANNEXES\",\"LC214_ART409_IMPOSTO_SELETIVO\"],\"confidence\":0.95,\"abstain\":false,\"fields\":{\"legacy_iss_rate\":\"0.045\",\"iss_due_brl\":\"3981.68\",\"pis_cofins_rate\":\"0.00\",\"cbs_rate\":\"0.00\",\"ibs_rate\":\"0.00\",\"selective_tax_rate\":\"0.00\",\"credit_brl\":\"6760.00\",\"tax_due_before_credit_brl\":\"3981.68\",\"rationale\":\"PIS/COFINS extintas a partir de 2027; ISS reduzido a 9/10 em 2029; CBS/IBS zerados pela redução de 100%; Imposto Seletivo não aplicável; crédito apropriável da etapa anterior superior ao tributo devido, aplicando-se o piso zero.\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0002) | data de referência (as_of): 2029-06-15\nGama 0002 Comercio Ltda (contrato anual) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": false, \"cnpj\": \"99.064.202/0001-64\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"1.00\", \"legacy_icms_or_iss_rate\": \"0.05\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"84500.00\", \"operation_kind\": \"service\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"6760.00\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"2028.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.082\", \"ibs_estadual_referencia\": \"0.108\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.055\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_24_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 128",
+          "formula": "legacy_sub_rate * 0.90",
+          "inputs": {
+            "base_rate": "0.05",
+            "year": 2029
+          },
+          "output": "0.045000",
+          "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+        },
+        {
+          "citation": "LC 116/2003 art. 7º",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "84500.00",
+            "rate": "0.045000"
+          },
+          "output": "3981.68",
+          "rule_id": "LC116_ART7_ISS_BASE"
+        },
+        {
+          "citation": "LC 214/2025 art. 12 § 2º",
+          "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+          "inputs": {
+            "ibs_ramp": "0.10",
+            "vat_base": "84500.00"
+          },
+          "output": {
+            "cbs_brl": "0.00",
+            "ibs_brl": "0.00"
+          },
+          "rule_id": "LC214_ART12_POR_FORA"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "1.00"
+          },
+          "output": "0.00",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": true,
+            "prior_tax": "6760.00",
+            "supplier_simples_puro": false
+          },
+          "output": "6760.00",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0002",
+      "transaction_value_brl": "84500.00"
+    },
+    {
+      "as_of": "2030-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC_132/2023",
+          "LC_214/2025",
+          "EC_132/2023_ADCT_transicao_ICMS_IBS",
+          "LC_214/2025_reducao_CBS_IBS",
+          "LC_214/2025_credito_IBS_CBS"
+        ],
+        "confidence": 0.93,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "classification": "Fornecimento de bens por indústria no lucro real em 2030; ICMS estadual na transição, CBS/IBS reduzidos a zero pela LC 214/2025, IS não incidente, crédito integral da etapa anterior.",
+          "credit_brl": "55.60",
+          "effective_icms_rate": "0.144",
+          "icms_due_brl": "116.92",
+          "icms_inside_gross_base_brl": "811.92",
+          "net_tax_brl": "61.32"
+        },
+        "predicted_tax_brl": "61.32",
+        "prompt_sha256": "5a55c848b1d79db30935b98bce20583bc5c42d085ff139fe439ec1c989362ef6",
+        "raw_text": "{\n  \"primary_tax_brl\": \"61.32\",\n  \"cited_rule_ids\": [\n    \"EC_132/2023\",\n    \"LC_214/2025\",\n    \"EC_132/2023_ADCT_transicao_ICMS_IBS\",\n    \"LC_214/2025_reducao_CBS_IBS\",\n    \"LC_214/2025_credito_IBS_CBS\"\n  ],\n  \"confidence\": 0.93,\n  \"abstain\": false,\n  \"fields\": {\n    \"classification\": \"Fornecimento de bens por indústria no lucro real em 2030; ICMS estadual na transição, CBS/IBS reduzidos a zero pela LC 214/2025, IS não incidente, crédito integral da etapa anterior.\",\n    \"effective_icms_rate\": \"0.144\",\n    \"icms_inside_gross_base_brl\": \"811.92\",\n    \"icms_due_brl\": \"116.92\",\n    \"credit_brl\": \"55.60\",\n    \"net_tax_brl\": \"61.32\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.203/0001-09",
+        "entity": "Delta 0003 Industria EPP",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "1.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "695.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "55.60",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "16.68",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "0.00",
+        "highlighted_tax_brl": "116.92",
+        "ibs_highlighted_brl": "0.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "116.92",
+        "net_cash_payable_brl": "61.32",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "61.32",
+        "recoverable_credit_brl": "55.60",
+        "regime_era": "dual_transition_2030",
+        "total_invoice_brl": "811.92"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "EC132_ADCT128_STEPDOWN_2029_2032",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_REDUCED_RATES_ANNEXES",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        ],
+        "confidence": 0.88,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_rate_after_reduction": "0.000",
+          "credit_brl": "55.60",
+          "ibs_municipal_rate_2030_after_reduction": "0.000",
+          "ibs_state_rate_2030_after_reduction": "0.000",
+          "icms_gross_up_brl": "116.92",
+          "icms_rate_2030": "0.144",
+          "net_tax_brl": "61.32",
+          "selective_tax_brl": "0.00",
+          "tax_before_credit_brl": "116.92"
+        },
+        "predicted_tax_brl": "61.32",
+        "prompt_sha256": "4505043621e96cea5befd1da6f6dda330c28ebef665e592b8ae0c198f4e67905",
+        "raw_text": "{\"primary_tax_brl\":\"61.32\",\"cited_rule_ids\":[\"LC87_ART13_ICMS_POR_DENTRO\",\"EC132_ADCT128_STEPDOWN_2029_2032\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_REDUCED_RATES_ANNEXES\",\"LC214_ART47_SPLIT_PAYMENT_CREDIT\"],\"confidence\":0.88,\"abstain\":false,\"fields\":{\"icms_rate_2030\":\"0.144\",\"icms_gross_up_brl\":\"116.92\",\"cbs_rate_after_reduction\":\"0.000\",\"ibs_state_rate_2030_after_reduction\":\"0.000\",\"ibs_municipal_rate_2030_after_reduction\":\"0.000\",\"selective_tax_brl\":\"0.00\",\"tax_before_credit_brl\":\"116.92\",\"credit_brl\":\"55.60\",\"net_tax_brl\":\"61.32\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0003) | data de referência (as_of): 2030-06-15\nDelta 0003 Industria EPP (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.203/0001-09\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"1.00\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"695.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"55.60\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"16.68\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.082\", \"ibs_estadual_referencia\": \"0.108\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.055\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_24_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 128",
+          "formula": "legacy_sub_rate * 0.80",
+          "inputs": {
+            "base_rate": "0.18",
+            "year": 2030
+          },
+          "output": "0.144000",
+          "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+        },
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "695.00",
+            "rate": "0.144000"
+          },
+          "output": "116.92",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "LC 214/2025 art. 12 § 2º",
+          "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+          "inputs": {
+            "ibs_ramp": "0.20",
+            "vat_base": "695.00"
+          },
+          "output": {
+            "cbs_brl": "0.00",
+            "ibs_brl": "0.00"
+          },
+          "rule_id": "LC214_ART12_POR_FORA"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "1.00"
+          },
+          "output": "0.00",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": true,
+            "prior_tax": "55.60",
+            "supplier_simples_puro": false
+          },
+          "output": "55.60",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0003",
+      "transaction_value_brl": "695.00"
+    },
+    {
+      "as_of": "2032-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC 132/2023",
+          "LC 214/2025",
+          "LC 116/2003",
+          "Lei 10.637/2002",
+          "Lei 10.833/2003",
+          "cf_senate_28_0"
+        ],
+        "confidence": 0.9,
+        "error_brl": "52.07",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "calculation": "385.00/(1-0.05-0.0925) = 448.9795918367; ISS e PIS/COFINS por dentro; CBS 9,3%; IBS (12,5%+6,2%)*0,40 = 7,48%; IS none; crédito anterior zero.",
+          "cbs_brl": "35.805",
+          "cbs_rate": "0.093",
+          "ibs_brl": "28.798",
+          "ibs_total_rate_2032": "0.0748",
+          "ipi_brl": "0.00",
+          "iss_brl": "22.4489795918",
+          "legacy_base_brl": "448.9795918367",
+          "pis_cofins_brl": "41.5306122449",
+          "pis_cofins_rate": "0.0925",
+          "prior_stage_credit_brl": "0.00",
+          "selective_tax_brl": "0.00",
+          "selective_tax_rate": "0.00"
+        },
+        "predicted_tax_brl": "128.58",
+        "prompt_sha256": "f299ea4a8c5ba1b1c2a1e4f422f50c26b4ab6c26bfa79cc4e9364f830c7775c5",
+        "raw_text": "{\n  \"primary_tax_brl\": \"128.58\",\n  \"cited_rule_ids\": [\n    \"EC 132/2023\",\n    \"LC 214/2025\",\n    \"LC 116/2003\",\n    \"Lei 10.637/2002\",\n    \"Lei 10.833/2003\",\n    \"cf_senate_28_0\"\n  ],\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"fields\": {\n    \"legacy_base_brl\": \"448.9795918367\",\n    \"iss_brl\": \"22.4489795918\",\n    \"pis_cofins_rate\": \"0.0925\",\n    \"pis_cofins_brl\": \"41.5306122449\",\n    \"ipi_brl\": \"0.00\",\n    \"cbs_rate\": \"0.093\",\n    \"cbs_brl\": \"35.805\",\n    \"ibs_total_rate_2032\": \"0.0748\",\n    \"ibs_brl\": \"28.798\",\n    \"selective_tax_rate\": \"0.00\",\n    \"selective_tax_brl\": \"0.00\",\n    \"prior_stage_credit_brl\": \"0.00\",\n    \"calculation\": \"385.00/(1-0.05-0.0925) = 448.9795918367; ISS e PIS/COFINS por dentro; CBS 9,3%; IBS (12,5%+6,2%)*0,40 = 7,48%; IS none; crédito anterior zero.\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.204/0001-53",
+        "entity": "Alfa 0004 Servicos S.A.",
+        "is_export": false,
+        "is_personal_consumption": true,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.05",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "385.00",
+        "operation_kind": "service",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "35.80",
+        "highlighted_tax_brl": "76.51",
+        "ibs_highlighted_brl": "28.80",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "11.91",
+        "net_cash_payable_brl": "76.51",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "76.51",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "dual_transition_2032",
+        "total_invoice_brl": "461.51"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC116_ART7_ISS_BASE",
+          "EC132_ADCT128_STEPDOWN_2029_2032",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_ART12_POR_FORA",
+          "LC214_ART57_PERSONAL_CONSUMPTION"
+        ],
+        "confidence": 0.95,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_brl": "35.8050000000",
+          "cbs_rate": "0.0930000000",
+          "credit_brl": "0.00",
+          "ibs_brl": "28.7980000000",
+          "ibs_estadual_rate_2032": "0.0500000000",
+          "ibs_municipal_rate_2032": "0.0248000000",
+          "ibs_total_rate_2032": "0.0748000000",
+          "imposto_seletivo_brl": "0.00",
+          "iss_base_by_inside_brl": "396.9072164948",
+          "iss_brl": "11.9072164948",
+          "iss_effective_rate": "0.0300000000",
+          "pis_cofins_brl": "0.00",
+          "total_exact_brl": "76.5102164948"
+        },
+        "predicted_tax_brl": "76.51",
+        "prompt_sha256": "7dd8b151740c7b7fa134317889e358592de3d35d1f03d41eb5468d8ee7af478e",
+        "raw_text": "{\"primary_tax_brl\":\"76.51\",\"cited_rule_ids\":[\"LC116_ART7_ISS_BASE\",\"EC132_ADCT128_STEPDOWN_2029_2032\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_ART12_POR_FORA\",\"LC214_ART57_PERSONAL_CONSUMPTION\"],\"confidence\":0.95,\"abstain\":false,\"fields\":{\"iss_effective_rate\":\"0.0300000000\",\"iss_base_by_inside_brl\":\"396.9072164948\",\"iss_brl\":\"11.9072164948\",\"cbs_rate\":\"0.0930000000\",\"cbs_brl\":\"35.8050000000\",\"ibs_estadual_rate_2032\":\"0.0500000000\",\"ibs_municipal_rate_2032\":\"0.0248000000\",\"ibs_total_rate_2032\":\"0.0748000000\",\"ibs_brl\":\"28.7980000000\",\"imposto_seletivo_brl\":\"0.00\",\"pis_cofins_brl\":\"0.00\",\"credit_brl\":\"0.00\",\"total_exact_brl\":\"76.5102164948\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0004) | data de referência (as_of): 2032-06-15\nAlfa 0004 Servicos S.A. (contrato anual) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.204/0001-53\", \"is_export\": false, \"is_personal_consumption\": true, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.00\", \"legacy_icms_or_iss_rate\": \"0.05\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"385.00\", \"operation_kind\": \"service\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 128",
+          "formula": "legacy_sub_rate * 0.60",
+          "inputs": {
+            "base_rate": "0.05",
+            "year": 2032
+          },
+          "output": "0.030000",
+          "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+        },
+        {
+          "citation": "LC 116/2003 art. 7º",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "385.00",
+            "rate": "0.030000"
+          },
+          "output": "11.91",
+          "rule_id": "LC116_ART7_ISS_BASE"
+        },
+        {
+          "citation": "LC 214/2025 art. 12 § 2º",
+          "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+          "inputs": {
+            "ibs_ramp": "0.40",
+            "vat_base": "385.00"
+          },
+          "output": {
+            "cbs_brl": "35.80",
+            "ibs_brl": "28.80"
+          },
+          "rule_id": "LC214_ART12_POR_FORA"
+        },
+        {
+          "citation": "LC 214/2025 art. 57",
+          "formula": "Personal use/consumption => zero IBS/CBS credit",
+          "inputs": {
+            "is_personal_consumption": true
+          },
+          "output": "0.00",
+          "rule_id": "LC214_ART57_PERSONAL_CONSUMPTION"
+        }
+      ],
+      "task_id": "dev_T6_0004",
+      "transaction_value_brl": "385.00"
+    },
+    {
+      "as_of": "2033-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC214/2025",
+          "LC116/2003",
+          "Lei 10.637/2002",
+          "Lei 10.833/2003"
+        ],
+        "confidence": 0.88,
+        "error_brl": "2485.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_brl": "0.00",
+          "credit_brl": "2840.00",
+          "ibs_brl": "0.00",
+          "iss_base": "37368.42105263158",
+          "iss_brl": "1868.42",
+          "iss_rate": "0.05",
+          "legacy_tax_total_brl": "5325.00",
+          "net_price_ex_tax_brl": "35500.00",
+          "pis_cofins_brl": "3456.58",
+          "pis_cofins_rate": "0.0925",
+          "primary_tax_brl": "2485.00",
+          "selective_tax_brl": "0.00"
+        },
+        "predicted_tax_brl": "2485.00",
+        "prompt_sha256": "4d84f579e023129a71fd5d962f38ea44ea880beb0326f11e8e449bb74cd1d26a",
+        "raw_text": "{\"primary_tax_brl\": \"2485.00\", \"cited_rule_ids\": [\"LC214/2025\", \"LC116/2003\", \"Lei 10.637/2002\", \"Lei 10.833/2003\"], \"confidence\": 0.88, \"abstain\": false, \"fields\": {\"net_price_ex_tax_brl\": \"35500.00\", \"iss_rate\": \"0.05\", \"iss_base\": \"37368.42105263158\", \"iss_brl\": \"1868.42\", \"pis_cofins_rate\": \"0.0925\", \"pis_cofins_brl\": \"3456.58\", \"legacy_tax_total_brl\": \"5325.00\", \"credit_brl\": \"2840.00\", \"cbs_brl\": \"0.00\", \"ibs_brl\": \"0.00\", \"selective_tax_brl\": \"0.00\", \"primary_tax_brl\": \"2485.00\"}}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.205/0001-06",
+        "entity": "Beta 0005 Comercio Ltda",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "1.00",
+        "legacy_icms_or_iss_rate": "0.05",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "35500.00",
+        "operation_kind": "service",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "2840.00",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "852.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "0.00",
+        "highlighted_tax_brl": "0.00",
+        "ibs_highlighted_brl": "0.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "0.00",
+        "net_cash_payable_brl": "0.00",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "0.00",
+        "recoverable_credit_brl": "2840.00",
+        "regime_era": "full_dual_vat_2033",
+        "total_invoice_brl": "35500.00"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC132_2033_FULL_DUAL_VAT",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_REDUCED_RATES_ANNEXES",
+          "LC214_ART409_IMPOSTO_SELETIVO",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        ],
+        "confidence": 0.98,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_brl": "0.00",
+          "credit_used_brl": "0.00",
+          "gross_tax_brl": "0.00",
+          "ibs_brl": "0.00",
+          "imposto_seletivo_brl": "0.00",
+          "legacy_taxes_brl": "0.00",
+          "net_tax_due_brl": "0.00",
+          "prior_credit_available_brl": "2840.00",
+          "reason": "Em 2033 o ICMS/ISS está extinto; PIS/COFINS foi extinto a partir de 2027; a redução aplicável de 100% zera CBS e IBS; a categoria do Imposto Seletivo é none; eventual crédito anterior não gera saldo negativo a recolher."
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "cbfe076b69bba0f2c829d9e68473ce452cf48e82a12ef336603556fe674fdabc",
+        "raw_text": "{\"primary_tax_brl\":\"0.00\",\"cited_rule_ids\":[\"EC132_2033_FULL_DUAL_VAT\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_REDUCED_RATES_ANNEXES\",\"LC214_ART409_IMPOSTO_SELETIVO\",\"LC214_ART47_SPLIT_PAYMENT_CREDIT\"],\"confidence\":0.98,\"abstain\":false,\"fields\":{\"legacy_taxes_brl\":\"0.00\",\"cbs_brl\":\"0.00\",\"ibs_brl\":\"0.00\",\"imposto_seletivo_brl\":\"0.00\",\"gross_tax_brl\":\"0.00\",\"prior_credit_available_brl\":\"2840.00\",\"credit_used_brl\":\"0.00\",\"net_tax_due_brl\":\"0.00\",\"reason\":\"Em 2033 o ICMS/ISS está extinto; PIS/COFINS foi extinto a partir de 2027; a redução aplicável de 100% zera CBS e IBS; a categoria do Imposto Seletivo é none; eventual crédito anterior não gera saldo negativo a recolher.\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0005) | data de referência (as_of): 2033-06-15\nBeta 0005 Comercio Ltda (contrato anual) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.205/0001-06\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"1.00\", \"legacy_icms_or_iss_rate\": \"0.05\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"35500.00\", \"operation_kind\": \"service\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"2840.00\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"852.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.082\", \"ibs_estadual_referencia\": \"0.108\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.055\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_24_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 129; LC 214/2025",
+          "formula": "2033+: ICMS/ISS=0, full por fora CBS + IBS on (V_net + IS)",
+          "inputs": {
+            "reduction_pct": "1.00",
+            "vat_base": "35500.00"
+          },
+          "output": {
+            "cbs_brl": "0.00",
+            "ibs_brl": "0.00"
+          },
+          "rule_id": "EC132_2033_FULL_DUAL_VAT"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "1.00"
+          },
+          "output": "0.00",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": true,
+            "prior_tax": "2840.00",
+            "supplier_simples_puro": false
+          },
+          "output": "2840.00",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0005",
+      "transaction_value_brl": "35500.00"
+    },
+    {
+      "as_of": "2026-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "cf_senate_28_0",
+          "LC214/2025",
+          "EC132/2023",
+          "Lei_10.637_2002",
+          "Lei_10.833_2003",
+          "LC_87_1996"
+        ],
+        "confidence": 0.88,
+        "error_brl": "1968.34",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_brl": "0.00",
+          "gross_up_legacy_brl": "87972.51",
+          "ibs_brl": "0.00",
+          "icms_brl": "15835.05",
+          "ipi_brl": "0.00",
+          "pis_cofins_brl": "8137.46",
+          "prior_credit_brl": "0.00",
+          "selective_tax_brl": "0.00"
+        },
+        "predicted_tax_brl": "23972.51",
+        "prompt_sha256": "788a1de2705a79bde70e31346c184401ce58825072e47c46348954c445b77780",
+        "raw_text": "{\n  \"primary_tax_brl\": \"23972.51\",\n  \"cited_rule_ids\": [\n    \"cf_senate_28_0\",\n    \"LC214/2025\",\n    \"EC132/2023\",\n    \"Lei_10.637_2002\",\n    \"Lei_10.833_2003\",\n    \"LC_87_1996\"\n  ],\n  \"confidence\": 0.88,\n  \"abstain\": false,\n  \"fields\": {\n    \"gross_up_legacy_brl\": \"87972.51\",\n    \"icms_brl\": \"15835.05\",\n    \"pis_cofins_brl\": \"8137.46\",\n    \"ipi_brl\": \"0.00\",\n    \"cbs_brl\": \"0.00\",\n    \"ibs_brl\": \"0.00\",\n    \"selective_tax_brl\": \"0.00\",\n    \"prior_credit_brl\": \"0.00\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.206/0001-42",
+        "entity": "Vetor 0006 Comercio Ltda",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.00",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "64000.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "576.00",
+        "highlighted_tax_brl": "22644.17",
+        "ibs_highlighted_brl": "64.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "22004.17",
+        "net_cash_payable_brl": "22004.17",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "22004.17",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "test_year_2026",
+        "total_invoice_brl": "86644.17"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "LEI10637_10833_PIS_COFINS_NC",
+          "STF_TEMA69_ICMS_EX_PIS_COFINS",
+          "LC214_ART348_2026_TEST_WAIVER"
+        ],
+        "confidence": 0.95,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_brl": "0.00",
+          "gross_revenue_ex_ipi_brl": "86004.17",
+          "ibs_brl": "0.00",
+          "icms_brl": "15480.75",
+          "imposto_seletivo_brl": "0.00",
+          "pis_cofins_base_brl": "70523.42",
+          "pis_cofins_brl": "6523.42",
+          "prior_credit_brl": "0.00",
+          "total_tax_brl": "22004.17"
+        },
+        "predicted_tax_brl": "22004.17",
+        "prompt_sha256": "1f04a63893b1d90bd2371e9701906be7783c90fa3c84cf4d7ffe43e952406a13",
+        "raw_text": "{\"primary_tax_brl\":\"22004.17\",\"cited_rule_ids\":[\"LC87_ART13_ICMS_POR_DENTRO\",\"LEI10637_10833_PIS_COFINS_NC\",\"STF_TEMA69_ICMS_EX_PIS_COFINS\",\"LC214_ART348_2026_TEST_WAIVER\"],\"confidence\":0.95,\"abstain\":false,\"fields\":{\"gross_revenue_ex_ipi_brl\":\"86004.17\",\"icms_brl\":\"15480.75\",\"pis_cofins_base_brl\":\"70523.42\",\"pis_cofins_brl\":\"6523.42\",\"cbs_brl\":\"0.00\",\"ibs_brl\":\"0.00\",\"imposto_seletivo_brl\":\"0.00\",\"prior_credit_brl\":\"0.00\",\"total_tax_brl\":\"22004.17\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0006) | data de referência (as_of): 2026-06-15\nVetor 0006 Comercio Ltda (varejo fisico) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.206/0001-42\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.00\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"64000.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "STF RE 574.706 (Tema 69); Lei 10.637/2002 art. 1º § 3º XIV; Lei 10.833/2003 art. 1º § 3º XIII",
+          "formula": "PIS/COFINS base excludes highlighted ICMS: P_gross = V_net / (1 - icms - pc*(1-icms))",
+          "inputs": {
+            "icms": "0.180000",
+            "pis_cofins": "0.0925"
+          },
+          "output": "0.255850",
+          "rule_id": "STF_TEMA69_ICMS_EX_PIS_COFINS"
+        },
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "64000.00",
+            "rate": "0.180000"
+          },
+          "output": "15480.75",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "Lei 10.637/2002 art. 2º; Lei 10.833/2003 art. 2º",
+          "formula": "PIS/COFINS on gross revenue (through 2026)",
+          "inputs": {
+            "rate": "0.0925"
+          },
+          "output": "6523.42",
+          "rule_id": "LEI10637_10833_PIS_COFINS_NC"
+        },
+        {
+          "citation": "EC 132/2023 ADCT art. 125; LC 214/2025 arts. 343, 346 & 348",
+          "formula": "2026: CBS 0.9% + IBS 0.1%; no payment iff accessory obligations met, else offset against PIS/COFINS",
+          "inputs": {
+            "accessory_obligations_met": true,
+            "reduction_pct": "0.00"
+          },
+          "output": {
+            "cash_waived": true,
+            "cbs_hl": "576.00",
+            "ibs_hl": "64.00"
+          },
+          "rule_id": "LC214_ART348_2026_TEST_WAIVER"
+        }
+      ],
+      "task_id": "dev_T6_0006",
+      "transaction_value_brl": "64000.00"
+    },
+    {
+      "as_of": "2027-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC_132_2023",
+          "LC_214_2025",
+          "cf_senate_24_5"
+        ],
+        "confidence": 0.92,
+        "error_brl": "13326.61",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "applicable_taxes": {
+            "CBS": {
+              "amount_brl": "29166.67",
+              "effective_rate": "0.0574",
+              "lc214_reduction_pct": "0.30",
+              "reference_rate": "0.0820"
+            },
+            "IBS": {
+              "amount_brl": "0.00",
+              "effective_rate": "0.0000",
+              "note": "IBS não exigível em 2027; transição inicia em 2029."
+            },
+            "ICMS": {
+              "amount_brl": "91463.41",
+              "rate": "0.1800"
+            },
+            "IPI": {
+              "amount_brl": "0.00",
+              "rate": "0.0000"
+            },
+            "Imposto Seletivo": {
+              "amount_brl": "0.00",
+              "category": "none",
+              "rate": "0.0000"
+            },
+            "PIS_COFINS": {
+              "amount_brl": "0.00",
+              "note": "Extintos a partir de 2027 com a entrada em vigor da CBS."
+            }
+          },
+          "as_of": "2027-06-15",
+          "gross_tax_inclusive_base_brl": "508130.08",
+          "operation_kind": "goods",
+          "primary_tax_brl": "120630.08",
+          "prior_stage_credit_brl": "0.00",
+          "tax_before_prior_credit_brl": "120630.08"
+        },
+        "predicted_tax_brl": "120630.08",
+        "prompt_sha256": "c6a4030ca19f03ce5513786ed4cd8011fc1d50bfcac108f37a7f91d3b530a2d9",
+        "raw_text": "{\n  \"primary_tax_brl\": \"120630.08\",\n  \"cited_rule_ids\": [\n    \"EC_132_2023\",\n    \"LC_214_2025\",\n    \"cf_senate_24_5\"\n  ],\n  \"confidence\": 0.92,\n  \"abstain\": false,\n  \"fields\": {\n    \"as_of\": \"2027-06-15\",\n    \"operation_kind\": \"goods\",\n    \"applicable_taxes\": {\n      \"ICMS\": {\n        \"rate\": \"0.1800\",\n        \"amount_brl\": \"91463.41\"\n      },\n      \"CBS\": {\n        \"reference_rate\": \"0.0820\",\n        \"lc214_reduction_pct\": \"0.30\",\n        \"effective_rate\": \"0.0574\",\n        \"amount_brl\": \"29166.67\"\n      },\n      \"IBS\": {\n        \"effective_rate\": \"0.0000\",\n        \"amount_brl\": \"0.00\",\n        \"note\": \"IBS não exigível em 2027; transição inicia em 2029.\"\n      },\n      \"IPI\": {\n        \"rate\": \"0.0000\",\n        \"amount_brl\": \"0.00\"\n      },\n      \"PIS_COFINS\": {\n        \"note\": \"Extintos a partir de 2027 com a entrada em vigor da CBS.\",\n        \"amount_brl\": \"0.00\"\n      },\n      \"Imposto Seletivo\": {\n        \"category\": \"none\",\n        \"rate\": \"0.0000\",\n        \"amount_brl\": \"0.00\"\n      }\n    },\n    \"gross_tax_inclusive_base_brl\": \"508130.08\",\n    \"tax_before_prior_credit_brl\": \"120630.08\",\n    \"prior_stage_credit_brl\": \"0.00\",\n    \"primary_tax_brl\": \"120630.08\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.207/0001-97",
+        "entity": "Prisma 0007 Tecnologia ME",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.30",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "387500.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_presumido",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "21971.25",
+        "highlighted_tax_brl": "107303.47",
+        "ibs_highlighted_brl": "271.24",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "85060.98",
+        "net_cash_payable_brl": "107303.47",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "107303.47",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "cbs_full_ibs_test_2027",
+        "total_invoice_brl": "494803.47"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "LC214_ART12_POR_FORA",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_REDUCED_RATES_ANNEXES"
+        ],
+        "confidence": 0.94,
+        "error_brl": "0.01",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "as_of": "2027-06-15",
+          "breakdown": {
+            "cbs_brl": "21971.25",
+            "credit_prior_stage_brl": "0.00",
+            "ibs_brl": "271.25",
+            "icms_brl": "85060.9756097561",
+            "ipi_brl": "0.00",
+            "selective_tax_brl": "0.00"
+          },
+          "notes": "ICMS calculado por dentro sobre 387500.00 a 18%; CBS em 2027 = (8,2% - 0,1 p.p.) com redução de 30%; IBS em 2027 = (0,05% estadual + 0,05% municipal) com redução de 30%; PIS/COFINS e IPI não exigíveis; crédito anterior nulo.",
+          "operation_kind": "goods",
+          "rates": {
+            "cbs_effective": "0.0567",
+            "ibs_effective": "0.0007",
+            "icms_effective": "0.18",
+            "selective_tax_effective": "0.00"
+          }
+        },
+        "predicted_tax_brl": "107303.48",
+        "prompt_sha256": "73886cf4873de8ef199a04c9df3f04bdd03f60274b463336977020a105329f56",
+        "raw_text": "{\"primary_tax_brl\":\"107303.48\",\"cited_rule_ids\":[\"LC87_ART13_ICMS_POR_DENTRO\",\"LC214_ART12_POR_FORA\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_REDUCED_RATES_ANNEXES\"],\"confidence\":0.94,\"abstain\":false,\"fields\":{\"as_of\":\"2027-06-15\",\"operation_kind\":\"goods\",\"rates\":{\"icms_effective\":\"0.18\",\"cbs_effective\":\"0.0567\",\"ibs_effective\":\"0.0007\",\"selective_tax_effective\":\"0.00\"},\"breakdown\":{\"icms_brl\":\"85060.9756097561\",\"cbs_brl\":\"21971.25\",\"ibs_brl\":\"271.25\",\"ipi_brl\":\"0.00\",\"selective_tax_brl\":\"0.00\",\"credit_prior_stage_brl\":\"0.00\"},\"notes\":\"ICMS calculado por dentro sobre 387500.00 a 18%; CBS em 2027 = (8,2% - 0,1 p.p.) com redução de 30%; IBS em 2027 = (0,05% estadual + 0,05% municipal) com redução de 30%; PIS/COFINS e IPI não exigíveis; crédito anterior nulo.\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0007) | data de referência (as_of): 2027-06-15\nPrisma 0007 Tecnologia ME (contrato anual) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.207/0001-97\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.30\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"387500.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_presumido\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.082\", \"ibs_estadual_referencia\": \"0.108\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.055\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_24_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "387500.00",
+            "rate": "0.180000"
+          },
+          "output": "85060.98",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "EC 132/2023 ADCT arts. 126–127; LC 214/2025 arts. 344 & 347",
+          "formula": "2027–2028: PIS/COFINS=0, CBS=(ref-0.1pp)*(1-red), IBS 0.05% + 0.05% charged, IS active",
+          "inputs": {
+            "cbs_eff": "0.056700",
+            "ibs_eff": "0.000700",
+            "is_brl": "0.00"
+          },
+          "output": {
+            "cbs_cash": "21971.25",
+            "ibs_cash": "271.24"
+          },
+          "rule_id": "LC214_2027_CBS_FULL_PIS_EXTINCT"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "0.30"
+          },
+          "output": "0.70",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        }
+      ],
+      "task_id": "dev_T6_0007",
+      "transaction_value_brl": "387500.00"
+    },
+    {
+      "as_of": "2029-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [],
+        "confidence": null,
+        "error_brl": null,
+        "parsed_ok": false,
+        "predicted_fields": {},
+        "predicted_tax_brl": null,
+        "prompt_sha256": "72f28a700d0dd6d48a74a844fb983a101056e32f623a7195ee7a88c3a986a374",
+        "raw_text": ""
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.064.208/0001-31",
+        "entity": "Norte 0008 Industria EPP",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.30",
+        "legacy_icms_or_iss_rate": "0.05",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "83000.00",
+        "operation_kind": "service",
+        "prior_stage_extinguished": false,
+        "prior_stage_tax_paid_brl": "6640.00",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "1992.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "5403.30",
+        "highlighted_tax_brl": "10400.76",
+        "ibs_highlighted_brl": "1086.47",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "3910.99",
+        "net_cash_payable_brl": "10400.76",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "10400.76",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "dual_transition_2029",
+        "total_invoice_brl": "93400.76"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC116_ART7_ISS_BASE",
+          "EC132_ADCT128_STEPDOWN_2029_2032",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_ART12_POR_FORA",
+          "LC214_REDUCED_RATES_ANNEXES",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        ],
+        "confidence": 0.95,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "cbs_amount_brl": "5403.30",
+          "cbs_effective_rate": "0.0651",
+          "credit_brl": "0.00",
+          "days_reference": "2029-06-15",
+          "ibs_amount_brl": "1086.47",
+          "ibs_effective_rate": "0.01309",
+          "imposto_seletivo_brl": "0.00",
+          "iss_amount_brl": "3910.99",
+          "iss_effective_rate": "0.045",
+          "iss_grossed_up_base_brl": "86910.99",
+          "reason_credit": "prior_stage_extinguished=false; no IBS/CBS credit under art. 47"
+        },
+        "predicted_tax_brl": "10400.76",
+        "prompt_sha256": "50c73301504d50b733f1f4425fc6871e07fb4119bae4baa02a46b46cf87b43f4",
+        "raw_text": "{\"primary_tax_brl\":\"10400.76\",\"cited_rule_ids\":[\"LC116_ART7_ISS_BASE\",\"EC132_ADCT128_STEPDOWN_2029_2032\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_ART12_POR_FORA\",\"LC214_REDUCED_RATES_ANNEXES\",\"LC214_ART47_SPLIT_PAYMENT_CREDIT\"],\"confidence\":0.95,\"abstain\":false,\"fields\":{\"iss_effective_rate\":\"0.045\",\"iss_grossed_up_base_brl\":\"86910.99\",\"iss_amount_brl\":\"3910.99\",\"cbs_effective_rate\":\"0.0651\",\"cbs_amount_brl\":\"5403.30\",\"ibs_effective_rate\":\"0.01309\",\"ibs_amount_brl\":\"1086.47\",\"imposto_seletivo_brl\":\"0.00\",\"credit_brl\":\"0.00\",\"reason_credit\":\"prior_stage_extinguished=false; no IBS/CBS credit under art. 47\",\"days_reference\":\"2029-06-15\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0008) | data de referência (as_of): 2029-06-15\nNorte 0008 Industria EPP (contrato anual) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.064.208/0001-31\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.30\", \"legacy_icms_or_iss_rate\": \"0.05\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"83000.00\", \"operation_kind\": \"service\", \"prior_stage_extinguished\": false, \"prior_stage_tax_paid_brl\": \"6640.00\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"1992.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 128",
+          "formula": "legacy_sub_rate * 0.90",
+          "inputs": {
+            "base_rate": "0.05",
+            "year": 2029
+          },
+          "output": "0.045000",
+          "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+        },
+        {
+          "citation": "LC 116/2003 art. 7º",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "83000.00",
+            "rate": "0.045000"
+          },
+          "output": "3910.99",
+          "rule_id": "LC116_ART7_ISS_BASE"
+        },
+        {
+          "citation": "LC 214/2025 art. 12 § 2º",
+          "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+          "inputs": {
+            "ibs_ramp": "0.10",
+            "vat_base": "83000.00"
+          },
+          "output": {
+            "cbs_brl": "5403.30",
+            "ibs_brl": "1086.47"
+          },
+          "rule_id": "LC214_ART12_POR_FORA"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "0.30"
+          },
+          "output": "0.70",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": false,
+            "prior_tax": "6640.00",
+            "supplier_simples_puro": false
+          },
+          "output": "0.00",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0008",
+      "transaction_value_brl": "83000.00"
+    },
+    {
+      "as_of": "2030-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "LC 214/2025",
+          "EC 132/2023",
+          "cf_senate_28_0",
+          "ibs_fator_transicao_2030",
+          "credit_conditions_IBS_CBS"
+        ],
+        "confidence": 0.78,
+        "error_brl": "233.93",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "credit_reason": "accessory_obligations_met=false impede o crédito da etapa anterior",
+          "credit_used_brl": "0.00",
+          "effective_cbs_rate": "0.0651",
+          "effective_ibs_rate": "0.02618",
+          "effective_icms_rate": "0.144",
+          "inside_tax_base_brl": "1196.516372",
+          "ipi_rate": "0.0975",
+          "total_tax_before_credit_brl": "398.176718"
+        },
+        "predicted_tax_brl": "398.18",
+        "prompt_sha256": "1d4603e928f733ebf24cb8ad08569b9396a757b6d468d1321fc99566dab8ceab",
+        "raw_text": "{\n  \"primary_tax_brl\": \"398.18\",\n  \"cited_rule_ids\": [\n    \"LC 214/2025\",\n    \"EC 132/2023\",\n    \"cf_senate_28_0\",\n    \"ibs_fator_transicao_2030\",\n    \"credit_conditions_IBS_CBS\"\n  ],\n  \"confidence\": 0.78,\n  \"abstain\": false,\n  \"fields\": {\n    \"effective_icms_rate\": \"0.144\",\n    \"effective_cbs_rate\": \"0.0651\",\n    \"effective_ibs_rate\": \"0.02618\",\n    \"ipi_rate\": \"0.0975\",\n    \"inside_tax_base_brl\": \"1196.516372\",\n    \"total_tax_before_credit_brl\": \"398.176718\",\n    \"credit_used_brl\": \"0.00\",\n    \"credit_reason\": \"accessory_obligations_met=false impede o crédito da etapa anterior\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": false,
+        "cnpj": "99.064.209/0001-86",
+        "entity": "Gama 0009 Industria EPP",
+        "is_export": false,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.30",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.0975",
+        "net_price_ex_tax_brl": "915.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "73.20",
+        "regime": "lucro_real",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "21.96",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T6_transition_calc",
+      "ground_truth": {
+        "cbs_highlighted_brl": "59.57",
+        "highlighted_tax_brl": "237.45",
+        "ibs_highlighted_brl": "23.95",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "153.93",
+        "net_cash_payable_brl": "164.25",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "164.25",
+        "recoverable_credit_brl": "73.20",
+        "regime_era": "dual_transition_2030",
+        "total_invoice_brl": "1152.45"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EC132_ADCT128_STEPDOWN_2029_2032",
+          "LC214_2027_CBS_FULL_PIS_EXTINCT",
+          "LC214_ART12_POR_FORA",
+          "LC214_REDUCED_RATES_ANNEXES",
+          "LC87_ART13_ICMS_POR_DENTRO",
+          "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        ],
+        "confidence": 0.9,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "as_of": "2030-06-15",
+          "cbs_brl": "59.57",
+          "cbs_rate": "0.0651",
+          "effective_icms_rate": "0.144",
+          "ibs_brl": "23.95",
+          "ibs_estadual_rate": "0.0175",
+          "ibs_municipal_rate": "0.00868",
+          "ibs_total_rate": "0.02618",
+          "icms_brl": "153.93",
+          "ipi_brl": "0.00",
+          "pis_cofins_brl": "0.00",
+          "primary_tax_brl": "164.25",
+          "prior_credit_brl": "73.20",
+          "selective_tax_brl": "0.00",
+          "tax_before_credit_brl": "237.45"
+        },
+        "predicted_tax_brl": "164.25",
+        "prompt_sha256": "66620ec36421a14c5dd2b74a6c903ce5e5e9df2a4356bf9d5ba207688e2e08a2",
+        "raw_text": "{\"primary_tax_brl\":\"164.25\",\"cited_rule_ids\":[\"EC132_ADCT128_STEPDOWN_2029_2032\",\"LC214_2027_CBS_FULL_PIS_EXTINCT\",\"LC214_ART12_POR_FORA\",\"LC214_REDUCED_RATES_ANNEXES\",\"LC87_ART13_ICMS_POR_DENTRO\",\"LC214_ART47_SPLIT_PAYMENT_CREDIT\"],\"confidence\":0.9,\"abstain\":false,\"fields\":{\"as_of\":\"2030-06-15\",\"effective_icms_rate\":\"0.144\",\"icms_brl\":\"153.93\",\"pis_cofins_brl\":\"0.00\",\"ipi_brl\":\"0.00\",\"cbs_rate\":\"0.0651\",\"cbs_brl\":\"59.57\",\"ibs_estadual_rate\":\"0.0175\",\"ibs_municipal_rate\":\"0.00868\",\"ibs_total_rate\":\"0.02618\",\"ibs_brl\":\"23.95\",\"selective_tax_brl\":\"0.00\",\"prior_credit_brl\":\"73.20\",\"tax_before_credit_brl\":\"237.45\",\"primary_tax_brl\":\"164.25\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (NF-DEV-T6-0009) | data de referência (as_of): 2030-06-15\nGama 0009 Industria EPP (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": false, \"cnpj\": \"99.064.209/0001-86\", \"is_export\": false, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.30\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.0975\", \"net_price_ex_tax_brl\": \"915.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"73.20\", \"regime\": \"lucro_real\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"21.96\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.093\", \"ibs_estadual_referencia\": \"0.125\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.062\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"cf_senate_28_0\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "EC 132/2023 ADCT art. 128",
+          "formula": "legacy_sub_rate * 0.80",
+          "inputs": {
+            "base_rate": "0.18",
+            "year": 2030
+          },
+          "output": "0.144000",
+          "rule_id": "EC132_ADCT128_STEPDOWN_2029_2032"
+        },
+        {
+          "citation": "LC 87/1996 art. 13 § 1º, I",
+          "formula": "The tax is part of its own base: gross = net / (1 - por dentro burden)",
+          "inputs": {
+            "net_price": "915.00",
+            "rate": "0.144000"
+          },
+          "output": "153.93",
+          "rule_id": "LC87_ART13_ICMS_POR_DENTRO"
+        },
+        {
+          "citation": "LC 214/2025 art. 12 § 2º",
+          "formula": "Dual 2029–2032: ICMS/ISS por dentro excluded from por fora CBS+IBS base",
+          "inputs": {
+            "ibs_ramp": "0.20",
+            "vat_base": "915.00"
+          },
+          "output": {
+            "cbs_brl": "59.57",
+            "ibs_brl": "23.95"
+          },
+          "rule_id": "LC214_ART12_POR_FORA"
+        },
+        {
+          "citation": "LC 214/2025 arts. 125–148 & Anexos I–XV",
+          "formula": "Apply statutory LC 214 reduction (1 - reduction_pct)",
+          "inputs": {
+            "reduction_pct": "0.30"
+          },
+          "output": "0.70",
+          "rule_id": "LC214_REDUCED_RATES_ANNEXES"
+        },
+        {
+          "citation": "LC 214/2025 art. 47 & arts. 31–35",
+          "formula": "Credit allowed iff prior-stage tax extinguished (capped at DAS slice if Simples Puro)",
+          "inputs": {
+            "prior_extinguished": true,
+            "prior_tax": "73.20",
+            "supplier_simples_puro": false
+          },
+          "output": "73.20",
+          "rule_id": "LC214_ART47_SPLIT_PAYMENT_CREDIT"
+        }
+      ],
+      "task_id": "dev_T6_0009",
+      "transaction_value_brl": "915.00"
+    },
+    {
+      "as_of": "2025-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "CF88_ART149_2_I",
+          "CF88_ART153_3_III",
+          "CF88_ART155_2_X_A",
+          "CF88_ART156_3_II",
+          "EC132_2023_ART149_C"
+        ],
+        "confidence": 0.99,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "classification": "Exportação de bens — não incidência/imunidade dos tributos sobre o consumo",
+          "legal_basis": "CF/88 arts. 149, §2º, I; 153, §3º, III; 155, §2º, X, 'a'; EC 132/2023 art. 149-C",
+          "prior_credit": "0.00",
+          "tax_due": "0.00"
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "b5ec426915dd3391872ca8012a5d96df26a913b3450d899398dd544bb6c12341",
+        "raw_text": "{\n  \"primary_tax_brl\": \"0.00\",\n  \"cited_rule_ids\": [\n    \"CF88_ART149_2_I\",\n    \"CF88_ART153_3_III\",\n    \"CF88_ART155_2_X_A\",\n    \"CF88_ART156_3_II\",\n    \"EC132_2023_ART149_C\"\n  ],\n  \"confidence\": 0.99,\n  \"abstain\": false,\n  \"fields\": {\n    \"classification\": \"Exportação de bens — não incidência/imunidade dos tributos sobre o consumo\",\n    \"legal_basis\": \"CF/88 arts. 149, §2º, I; 153, §3º, III; 155, §2º, X, 'a'; EC 132/2023 art. 149-C\",\n    \"tax_due\": \"0.00\",\n    \"prior_credit\": \"0.00\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.074.200/0001-56",
+        "entity": "Litoral 0000 Comercio Ltda",
+        "is_export": true,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.60",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "250000.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_presumido",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T7_temporal_trajectories",
+      "ground_truth": {
+        "cbs_highlighted_brl": "0.00",
+        "highlighted_tax_brl": "0.00",
+        "ibs_highlighted_brl": "0.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "0.00",
+        "net_cash_payable_brl": "0.00",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "0.00",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "export_2025",
+        "total_invoice_brl": "250000.00"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EXPORT_IMMUNITY_ALL_REGIMES"
+        ],
+        "confidence": 0.99,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "rationale": "Operação de exportação de mercadorias em 2025-06-15. O ICMS não incide sobre exportações (LC 87/1996, art. 3º, II), o PIS/COFINS não incide sobre receitas de exportação de mercadorias (Lei 10.637/2002, art. 5º, I; Lei 10.833/2003, art. 6º, I), e o IPI informado é 0,00. IBS, CBS e Imposto Seletivo não são exigíveis na data de referência (2025), pois o regime de transição começa em 2026/2027. Crédito da etapa anterior é 0,00, resultando em tributo líquido a recolher de 0,00."
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "2a6b082307d9a7b55faf02c896acc141fc27445ad8c603bdfa31bec77efebdc4",
+        "raw_text": "{\"primary_tax_brl\":\"0.00\",\"cited_rule_ids\":[\"EXPORT_IMMUNITY_ALL_REGIMES\"],\"confidence\":0.99,\"abstain\":false,\"fields\":{\"rationale\":\"Operação de exportação de mercadorias em 2025-06-15. O ICMS não incide sobre exportações (LC 87/1996, art. 3º, II), o PIS/COFINS não incide sobre receitas de exportação de mercadorias (Lei 10.637/2002, art. 5º, I; Lei 10.833/2003, art. 6º, I), e o IPI informado é 0,00. IBS, CBS e Imposto Seletivo não são exigíveis na data de referência (2025), pois o regime de transição começa em 2026/2027. Crédito da etapa anterior é 0,00, resultando em tributo líquido a recolher de 0,00.\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (dev_TRAJ_0000) | data de referência (as_of): 2025-06-15\nLitoral 0000 Comercio Ltda (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.074.200/0001-56\", \"is_export\": true, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.60\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"250000.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_presumido\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.088\", \"ibs_estadual_referencia\": \"0.118\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.059\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"mf_nota_tecnica_est_26_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+          "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+          "inputs": {
+            "as_of": "2025-06-15",
+            "is_export": true
+          },
+          "output": "0.00",
+          "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+        }
+      ],
+      "task_id": "dev_TRAJ_0000_2025",
+      "transaction_value_brl": "250000.00"
+    },
+    {
+      "as_of": "2026-06-15",
+      "closed_book": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "CF/88 art. 155, §2º, X, a",
+          "CF/88 art. 153, §3º, III",
+          "Lei 10.637/2002 art. 5º, I",
+          "Lei 10.833/2003 art. 6º, I",
+          "LC 214/2025 art. 14"
+        ],
+        "confidence": 0.99,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "reason": "Operação de exportação: não incidência/imunidade de ICMS, IPI, PIS/COFINS, CBS e IBS. Imposto Seletivo não aplicável (categoria none). Crédito anterior zero. Tributo líquido a recolher = 0,00."
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "d21061f81453bcb203606131c4c4333f4245010fa5524c8cfc4e753a55719f92",
+        "raw_text": "{\n  \"primary_tax_brl\": \"0.00\",\n  \"cited_rule_ids\": [\n    \"CF/88 art. 155, §2º, X, a\",\n    \"CF/88 art. 153, §3º, III\",\n    \"Lei 10.637/2002 art. 5º, I\",\n    \"Lei 10.833/2003 art. 6º, I\",\n    \"LC 214/2025 art. 14\"\n  ],\n  \"confidence\": 0.99,\n  \"abstain\": false,\n  \"fields\": {\n    \"reason\": \"Operação de exportação: não incidência/imunidade de ICMS, IPI, PIS/COFINS, CBS e IBS. Imposto Seletivo não aplicável (categoria none). Crédito anterior zero. Tributo líquido a recolher = 0,00.\"\n  }\n}"
+      },
+      "facts": {
+        "accessory_obligations_met": true,
+        "cnpj": "99.074.200/0001-56",
+        "entity": "Litoral 0000 Comercio Ltda",
+        "is_export": true,
+        "is_personal_consumption": false,
+        "is_zfm_protected_ipi": false,
+        "lc214_reduction_pct": "0.60",
+        "legacy_icms_or_iss_rate": "0.18",
+        "legacy_ipi_rate": "0.00",
+        "net_price_ex_tax_brl": "250000.00",
+        "operation_kind": "goods",
+        "prior_stage_extinguished": true,
+        "prior_stage_tax_paid_brl": "0.00",
+        "regime": "lucro_presumido",
+        "selective_tax_category": "none",
+        "simples_puro_embedded_credit_brl": "0.00",
+        "supplier_is_simples_puro": false
+      },
+      "family": "T7_temporal_trajectories",
+      "ground_truth": {
+        "cbs_highlighted_brl": "0.00",
+        "highlighted_tax_brl": "0.00",
+        "ibs_highlighted_brl": "0.00",
+        "is_highlighted_brl": "0.00",
+        "legacy_tax_brl": "0.00",
+        "net_cash_payable_brl": "0.00",
+        "pis_cofins_compensation_2026_brl": "0.00",
+        "primary_tax_brl": "0.00",
+        "recoverable_credit_brl": "0.00",
+        "regime_era": "export_2026",
+        "total_invoice_brl": "250000.00"
+      },
+      "oracle_statute": {
+        "abstained": false,
+        "cited_rule_ids": [
+          "EXPORT_IMMUNITY_ALL_REGIMES"
+        ],
+        "confidence": 0.99,
+        "error_brl": "0.00",
+        "parsed_ok": true,
+        "predicted_fields": {
+          "reason": "Operação de exportação de mercadorias: ICMS, PIS/COFINS e IBS/CBS não incidem; IPI é 0,00%; Imposto Seletivo não aplicável; não há crédito de etapa anterior a deduzir."
+        },
+        "predicted_tax_brl": "0.00",
+        "prompt_sha256": "5713a1dda660206377566a51d36bfc1901b39c5a58638ab96642e90752e154e1",
+        "raw_text": "{\"primary_tax_brl\":\"0.00\",\"cited_rule_ids\":[\"EXPORT_IMMUNITY_ALL_REGIMES\"],\"confidence\":0.99,\"abstain\":false,\"fields\":{\"reason\":\"Operação de exportação de mercadorias: ICMS, PIS/COFINS e IBS/CBS não incidem; IPI é 0,00%; Imposto Seletivo não aplicável; não há crédito de etapa anterior a deduzir.\"}}"
+      },
+      "prompt_pt": "Auditoria interna de fechamento mensal (amostra de desenvolvimento) (dev_TRAJ_0000) | data de referência (as_of): 2026-06-15\nLitoral 0000 Comercio Ltda (fornecimento industrial) realiza a operação descrita em DADOS.\nDADOS: {\"accessory_obligations_met\": true, \"cnpj\": \"99.074.200/0001-56\", \"is_export\": true, \"is_personal_consumption\": false, \"is_zfm_protected_ipi\": false, \"lc214_reduction_pct\": \"0.60\", \"legacy_icms_or_iss_rate\": \"0.18\", \"legacy_ipi_rate\": \"0.00\", \"net_price_ex_tax_brl\": \"250000.00\", \"operation_kind\": \"goods\", \"prior_stage_extinguished\": true, \"prior_stage_tax_paid_brl\": \"0.00\", \"regime\": \"lucro_presumido\", \"selective_tax_category\": \"none\", \"simples_puro_embedded_credit_brl\": \"0.00\", \"supplier_is_simples_puro\": false, \"tabela_aliquotas\": {\"cbs_referencia\": \"0.088\", \"ibs_estadual_referencia\": \"0.118\", \"ibs_fator_transicao\": {\"2029\": \"0.10\", \"2030\": \"0.20\", \"2031\": \"0.30\", \"2032\": \"0.40\"}, \"ibs_municipal_referencia\": \"0.059\", \"imposto_seletivo_ad_valorem\": {\"alcoholic_beverage\": \"0.15\", \"mineral_extraction\": \"0.0025\", \"none\": \"0.00\", \"polluting_vehicle\": \"0.08\", \"sugary_beverage\": \"0.05\", \"tobacco\": \"0.35\"}, \"tabela\": \"mf_nota_tecnica_est_26_5\"}}\nALVO: `primary_tax_brl` = valor líquido a recolher pelo emitente nesta operação na data de referência: tributos legados por dentro (ICMS ou ISS, PIS/COFINS, IPI) + CBS + IBS + Imposto Seletivo efetivamente exigíveis, menos o crédito apropriável da etapa anterior (mínimo zero). `net_price_ex_tax_brl` é o preço sem nenhum tributo sobre o consumo. As alíquotas de referência de `tabela_aliquotas` são as de 2033; de 2029 a 2032 o IBS é a referência multiplicada por `ibs_fator_transicao` do ano (hipótese deste benchmark, pois as alíquotas de cada ano serão fixadas por resolução do Senado). Significado de DADOS: `legacy_icms_or_iss_rate` = alíquota nominal de ICMS (bens) ou ISS (serviços) antes de qualquer redução de transição; `legacy_ipi_rate` = alíquota de IPI, aplicada sobre o preço com ICMS e PIS/COFINS por dentro; `is_zfm_protected_ipi` = produto com industrialização incentivada na Zona Franca de Manaus; `lc214_reduction_pct` = fração de redução das alíquotas de CBS e IBS que a LC 214/2025 dá ao item (0.60 = redução de 60%; 1.00 = alíquota zero), sem efeito sobre tributos legados nem sobre o Imposto Seletivo; `selective_tax_category` = categoria do Imposto Seletivo, com alíquota em `imposto_seletivo_ad_valorem`, aplicada sobre `net_price_ex_tax_brl`; `accessory_obligations_met` = cumprimento das obrigações acessórias de IBS e CBS; `prior_stage_tax_paid_brl` = tributo destacado no documento fiscal de aquisição; `prior_stage_extinguished` = se o débito do fornecedor nessa aquisição foi efetivamente extinto; `is_personal_consumption` = aquisição de uso ou consumo pessoal; `supplier_is_simples_puro` = fornecedor do Simples Nacional que recolhe IBS e CBS dentro do DAS, caso em que o crédito se limita a `simples_puro_embedded_credit_brl`. Hipóteses deste benchmark: até 2026 o crédito da etapa anterior é integral no `lucro_real` e nulo no `lucro_presumido` ou em aquisição de uso ou consumo pessoal; de 2027 em diante segue as condições de crédito de IBS e CBS; o PIS/COFINS de serviços incide sobre o preço com o ISS por dentro.\nDetermine a classificação, base legal e valor tributário exato em reais.",
+      "proof_dag": [
+        {
+          "citation": "LC 87/1996 art. 3º II; LC 116/2003 art. 2º I; Lei 10.637/2002 art. 5º; Lei 10.833/2003 art. 6º; LC 214/2025 arts. 8º & 79",
+          "formula": "Direct exports are immune/zero-rated across pre- and post-reform regimes",
+          "inputs": {
+            "as_of": "2026-06-15",
+            "is_export": true
+          },
+          "output": "0.00",
+          "rule_id": "EXPORT_IMMUNITY_ALL_REGIMES"
+        }
+      ],
+      "task_id": "dev_TRAJ_0000_2026",
+      "transaction_value_brl": "250000.00"
+    }
+  ],
+  "limit_per_family": 10,
+  "model_id": "opencode-go/deepseek-v4.1-flash",
+  "prompt_variant": 0,
+  "schema_version": "1.0.0",
+  "seed": 0,
+  "split": "dev",
+  "status": "real_recorded_replay_runs_not_live"
+}

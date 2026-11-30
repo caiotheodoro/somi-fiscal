@@ -1,0 +1,95 @@
+/*
+ * Opt-in base styles. Nothing here touches html or body: everything is scoped
+ * to .sf-root, so wrapping one module in <div class="sf-root"> is enough and
+ * unwrapped parts of the app are unaffected.
+ */
+
+.sf-root {
+  font-family: var(--sf-font-sans);
+  font-size: var(--sf-text-md);
+  line-height: var(--sf-leading-normal);
+  color: var(--sf-color-text);
+  background: var(--sf-color-bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sf-root *,
+.sf-root *::before,
+.sf-root *::after {
+  box-sizing: border-box;
+}
+
+.sf-root :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+.sf-root :where(h1, h2, h3, h4) {
+  line-height: var(--sf-leading-tight);
+  font-weight: var(--sf-weight-semibold);
+  text-wrap: balance;
+}
+
+.sf-root :where(h1) {
+  font-size: var(--sf-text-3xl);
+  letter-spacing: -0.01em;
+}
+
+.sf-root :where(h2) {
+  font-size: var(--sf-text-2xl);
+}
+
+.sf-root :where(h3) {
+  font-size: var(--sf-text-xl);
+}
+
+.sf-root :where(h4) {
+  font-size: var(--sf-text-lg);
+}
+
+.sf-root :where(p, li) {
+  max-width: var(--sf-measure);
+  text-wrap: pretty;
+}
+
+.sf-root :where(a) {
+  color: var(--sf-color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.sf-root :where(a:hover) {
+  color: var(--sf-color-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.sf-root :where(code, kbd, samp, pre) {
+  font-family: var(--sf-font-mono);
+  font-size: 0.9em;
+}
+
+.sf-root :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.sf-root :where(img, svg, canvas) {
+  max-width: 100%;
+}
+
+.sf-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--sf-focus-width) solid var(--sf-color-focus);
+  outline-offset: var(--sf-focus-offset);
+}
+
+.sf-root ::selection {
+  background: var(--sf-color-accent-soft);
+  color: var(--sf-color-text);
+}
+
+@media (forced-colors: active) {
+  .sf-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+}

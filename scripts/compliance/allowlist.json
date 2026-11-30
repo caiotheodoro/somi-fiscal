@@ -1,0 +1,4 @@
+{
+  "_comment": "Reviewed exceptions. Each entry needs rule, path (trailing * allowed), optional match substring, and a mandatory reason. Suppressed findings stay visible at info level.",
+  "entries": []
+}

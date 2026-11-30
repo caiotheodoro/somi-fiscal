@@ -1,0 +1,5 @@
+/* One import for the whole design system: tokens, scoped base, components, bridge. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./bridge.css";

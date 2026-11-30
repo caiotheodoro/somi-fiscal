@@ -1,0 +1,29 @@
+/*
+ * Bridge for the optional --somi-* variables that other modules already read
+ * with their own fallbacks (src/components/evidence/evidence.module.css and
+ * src/modules/scenario-lab/ScenarioLab.module.css at the time of writing).
+ * Importing this file makes those modules follow the design tokens and the
+ * active theme; without it they keep their fallbacks and nothing breaks.
+ *
+ * The selector list repeats the places a theme can be set, so each alias
+ * resolves against the theme in force at that element.
+ */
+
+:root,
+[data-theme],
+.sf-root {
+  --somi-accent: var(--sf-color-accent);
+  --somi-border: var(--sf-color-border-strong);
+  --somi-muted: var(--sf-color-text-muted);
+  --somi-surface: var(--sf-color-surface);
+  --somi-focus: var(--sf-color-focus);
+  --somi-font-mono: var(--sf-font-mono);
+  --somi-warn: var(--sf-tone-caution-fg);
+  --somi-danger: var(--sf-tone-critical-fg);
+  --somi-tone-checked: var(--sf-tone-positive-fg);
+  --somi-tone-statutory: var(--sf-tone-info-fg);
+  --somi-tone-estimated: var(--sf-tone-caution-fg);
+  --somi-tone-own-model: var(--sf-tone-neutral-fg);
+  --somi-tone-bad: var(--sf-tone-critical-fg);
+  --somi-tone-unknown: var(--sf-tone-neutral-fg);
+}

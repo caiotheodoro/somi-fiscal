@@ -1,0 +1,232 @@
+/*
+ * Somi Fiscal design tokens.
+ *
+ * Every custom property is prefixed --sf- so this file can be imported next
+ * to any other stylesheet without collisions. It sets variables only: no
+ * element or class rules live here.
+ *
+ * Themes: light is the default. Dark applies with data-theme="dark" on any
+ * ancestor, or follows the OS with data-theme="auto" on the root element.
+ * The two dark blocks at the bottom must stay identical; contrast.test.ts
+ * fails if they drift, and checks the WCAG ratios listed in contrast.ts.
+ */
+
+:root {
+  /* Colour: surfaces and text */
+  --sf-color-bg: #f6f7f5;
+  --sf-color-surface: #ffffff;
+  --sf-color-surface-sunken: #eef0ed;
+  --sf-color-surface-raised: #ffffff;
+  --sf-color-text: #15201c;
+  --sf-color-text-muted: #4b5852;
+  --sf-color-text-subtle: #5f6b65;
+  --sf-color-border: #d3d9d5;
+  --sf-color-border-strong: #76857e;
+  --sf-color-accent: #0e5a54;
+  --sf-color-accent-hover: #0a4742;
+  --sf-color-accent-soft: #e1efec;
+  --sf-color-on-accent: #ffffff;
+  --sf-color-focus: #1d5fd1;
+  --sf-color-overlay: rgb(21 32 28 / 0.45);
+
+  /* Colour: epistemic tones. See README.md for which claim gets which tone. */
+  --sf-tone-positive-fg: #1b6537;
+  --sf-tone-positive-bg: #e6f2ea;
+  --sf-tone-positive-border: #8fc3a2;
+  --sf-tone-caution-fg: #7a4e00;
+  --sf-tone-caution-bg: #fbf1dc;
+  --sf-tone-caution-border: #d9b05c;
+  --sf-tone-info-fg: #1d5285;
+  --sf-tone-info-bg: #e5eef7;
+  --sf-tone-info-border: #9dbbdb;
+  --sf-tone-speculative-fg: #55399a;
+  --sf-tone-speculative-bg: #efeaf9;
+  --sf-tone-speculative-border: #b7a5e0;
+  --sf-tone-critical-fg: #9e2a2b;
+  --sf-tone-critical-bg: #fbe9e8;
+  --sf-tone-critical-border: #e0a3a1;
+  --sf-tone-neutral-fg: #4b5852;
+  --sf-tone-neutral-bg: #eef0ed;
+  --sf-tone-neutral-border: #c3cac6;
+
+  /* Colour: chart series, one per tax component */
+  --sf-viz-legacy: #6b7772;
+  --sf-viz-cbs: #0f766e;
+  --sf-viz-ibs: #1d5fa8;
+  --sf-viz-is: #b45309;
+  --sf-viz-credit: #6d4ab5;
+  --sf-viz-grid: #d3d9d5;
+
+  /* Typography: system and open fonts only, nothing fetched from a network */
+  --sf-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, sans-serif;
+  --sf-font-serif: "Source Serif 4", "Iowan Old Style", "Noto Serif", Georgia,
+    "Times New Roman", serif;
+  --sf-font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono",
+    "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  --sf-text-xs: 0.75rem;
+  --sf-text-sm: 0.875rem;
+  --sf-text-md: 1rem;
+  --sf-text-lg: 1.125rem;
+  --sf-text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --sf-text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --sf-text-3xl: clamp(1.875rem, 1.5rem + 1.9vw, 2.75rem);
+  --sf-text-figure: clamp(1.75rem, 1.4rem + 1.75vw, 2.5rem);
+
+  --sf-leading-tight: 1.2;
+  --sf-leading-snug: 1.35;
+  --sf-leading-normal: 1.55;
+
+  --sf-weight-regular: 400;
+  --sf-weight-medium: 500;
+  --sf-weight-semibold: 600;
+  --sf-weight-bold: 700;
+
+  --sf-tracking-caps: 0.06em;
+  --sf-measure: 68ch;
+
+  /* Spacing: 4px base. Fluid tokens grow with the viewport. */
+  --sf-space-0: 0;
+  --sf-space-1: 0.25rem;
+  --sf-space-2: 0.5rem;
+  --sf-space-3: 0.75rem;
+  --sf-space-4: 1rem;
+  --sf-space-5: 1.5rem;
+  --sf-space-6: 2rem;
+  --sf-space-7: 3rem;
+  --sf-space-8: 4rem;
+  --sf-space-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --sf-space-section: clamp(2rem, 1.25rem + 3.75vw, 4.5rem);
+  --sf-space-card: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+
+  /* Layout */
+  --sf-width-content: 72rem;
+  --sf-width-prose: 44rem;
+  --sf-target-min: 2.75rem;
+
+  /* Shape, elevation, motion */
+  --sf-radius-sm: 0.25rem;
+  --sf-radius-md: 0.5rem;
+  --sf-radius-lg: 0.75rem;
+  --sf-radius-pill: 999px;
+  --sf-border-width: 1px;
+  --sf-focus-width: 2px;
+  --sf-focus-offset: 2px;
+  --sf-shadow-1: 0 1px 2px rgb(21 32 28 / 0.08);
+  --sf-shadow-2: 0 4px 16px rgb(21 32 28 / 0.1);
+  --sf-duration-fast: 120ms;
+  --sf-duration-base: 200ms;
+  --sf-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --sf-z-sticky: 10;
+  --sf-z-overlay: 100;
+  --sf-z-skip-link: 1000;
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sf-duration-fast: 0ms;
+    --sf-duration-base: 0ms;
+  }
+}
+
+[data-theme="dark"] {
+  --sf-color-bg: #0f1513;
+  --sf-color-surface: #171e1b;
+  --sf-color-surface-sunken: #0b100e;
+  --sf-color-surface-raised: #1e2723;
+  --sf-color-text: #e7ece9;
+  --sf-color-text-muted: #aeb9b3;
+  --sf-color-text-subtle: #8e9a94;
+  --sf-color-border: #2c3833;
+  --sf-color-border-strong: #74837c;
+  --sf-color-accent: #5cc4b4;
+  --sf-color-accent-hover: #7ad3c5;
+  --sf-color-accent-soft: #143a35;
+  --sf-color-on-accent: #06201c;
+  --sf-color-focus: #8ab4ff;
+  --sf-color-overlay: rgb(0 0 0 / 0.6);
+
+  --sf-tone-positive-fg: #7fd19b;
+  --sf-tone-positive-bg: #12301e;
+  --sf-tone-positive-border: #2f6b45;
+  --sf-tone-caution-fg: #e9be6a;
+  --sf-tone-caution-bg: #35280c;
+  --sf-tone-caution-border: #7a5c1a;
+  --sf-tone-info-fg: #8fbdeb;
+  --sf-tone-info-bg: #142a40;
+  --sf-tone-info-border: #2f5680;
+  --sf-tone-speculative-fg: #bfa9f2;
+  --sf-tone-speculative-bg: #261d40;
+  --sf-tone-speculative-border: #57448c;
+  --sf-tone-critical-fg: #f1a09c;
+  --sf-tone-critical-bg: #3b1716;
+  --sf-tone-critical-border: #8a3a38;
+  --sf-tone-neutral-fg: #aeb9b3;
+  --sf-tone-neutral-bg: #1e2723;
+  --sf-tone-neutral-border: #47544e;
+
+  --sf-viz-legacy: #94a19b;
+  --sf-viz-cbs: #4fbfae;
+  --sf-viz-ibs: #6fa8e8;
+  --sf-viz-is: #e0963f;
+  --sf-viz-credit: #a98bea;
+  --sf-viz-grid: #2c3833;
+
+  --sf-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --sf-shadow-2: 0 4px 16px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --sf-color-bg: #0f1513;
+    --sf-color-surface: #171e1b;
+    --sf-color-surface-sunken: #0b100e;
+    --sf-color-surface-raised: #1e2723;
+    --sf-color-text: #e7ece9;
+    --sf-color-text-muted: #aeb9b3;
+    --sf-color-text-subtle: #8e9a94;
+    --sf-color-border: #2c3833;
+    --sf-color-border-strong: #74837c;
+    --sf-color-accent: #5cc4b4;
+    --sf-color-accent-hover: #7ad3c5;
+    --sf-color-accent-soft: #143a35;
+    --sf-color-on-accent: #06201c;
+    --sf-color-focus: #8ab4ff;
+    --sf-color-overlay: rgb(0 0 0 / 0.6);
+
+    --sf-tone-positive-fg: #7fd19b;
+    --sf-tone-positive-bg: #12301e;
+    --sf-tone-positive-border: #2f6b45;
+    --sf-tone-caution-fg: #e9be6a;
+    --sf-tone-caution-bg: #35280c;
+    --sf-tone-caution-border: #7a5c1a;
+    --sf-tone-info-fg: #8fbdeb;
+    --sf-tone-info-bg: #142a40;
+    --sf-tone-info-border: #2f5680;
+    --sf-tone-speculative-fg: #bfa9f2;
+    --sf-tone-speculative-bg: #261d40;
+    --sf-tone-speculative-border: #57448c;
+    --sf-tone-critical-fg: #f1a09c;
+    --sf-tone-critical-bg: #3b1716;
+    --sf-tone-critical-border: #8a3a38;
+    --sf-tone-neutral-fg: #aeb9b3;
+    --sf-tone-neutral-bg: #1e2723;
+    --sf-tone-neutral-border: #47544e;
+
+    --sf-viz-legacy: #94a19b;
+    --sf-viz-cbs: #4fbfae;
+    --sf-viz-ibs: #6fa8e8;
+    --sf-viz-is: #e0963f;
+    --sf-viz-credit: #a98bea;
+    --sf-viz-grid: #2c3833;
+
+    --sf-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --sf-shadow-2: 0 4px 16px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,654 @@
+/*
+ * Component classes. All are prefixed .sf- and read only --sf- tokens, so
+ * they work in both themes without extra rules. Usage notes and markup for
+ * each one are in README.md.
+ */
+
+/* ---------- Layout ---------- */
+
+.sf-container {
+  width: 100%;
+  max-width: var(--sf-width-content);
+  margin-inline: auto;
+  padding-inline: var(--sf-space-gutter);
+}
+
+.sf-section {
+  padding-block: var(--sf-space-section);
+}
+
+.sf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-stack-gap, var(--sf-space-4));
+}
+
+.sf-stack[data-gap="sm"] {
+  --sf-stack-gap: var(--sf-space-2);
+}
+
+.sf-stack[data-gap="lg"] {
+  --sf-stack-gap: var(--sf-space-6);
+}
+
+.sf-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sf-space-2) var(--sf-space-3);
+}
+
+.sf-cluster[data-justify="between"] {
+  justify-content: space-between;
+}
+
+/* Columns collapse on their own: no breakpoint needed. */
+.sf-grid {
+  display: grid;
+  gap: var(--sf-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sf-grid-min, 16rem)), 1fr));
+}
+
+/* Main column plus a side panel that drops below it on narrow containers. */
+.sf-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sf-space-5);
+}
+
+.sf-split > :first-child {
+  flex: 999 1 28rem;
+  min-width: 0;
+}
+
+.sf-split > :last-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+/* ---------- Text ---------- */
+
+.sf-eyebrow {
+  font-size: var(--sf-text-xs);
+  font-weight: var(--sf-weight-semibold);
+  letter-spacing: var(--sf-tracking-caps);
+  text-transform: uppercase;
+  color: var(--sf-color-text-muted);
+}
+
+.sf-lede {
+  font-size: var(--sf-text-lg);
+  color: var(--sf-color-text-muted);
+  max-width: var(--sf-width-prose);
+}
+
+.sf-muted {
+  color: var(--sf-color-text-muted);
+}
+
+.sf-small {
+  font-size: var(--sf-text-sm);
+}
+
+/* Money and any other number a reader compares down a column. */
+.sf-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  white-space: nowrap;
+}
+
+/* Statute and case-law references. */
+.sf-citation {
+  font-family: var(--sf-font-serif);
+  font-size: var(--sf-text-sm);
+  color: var(--sf-color-text-muted);
+}
+
+/* Hashes, commit ids, rule ids. Breaks anywhere rather than overflowing. */
+.sf-hash {
+  font-family: var(--sf-font-mono);
+  font-size: var(--sf-text-xs);
+  color: var(--sf-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sf-skip-link {
+  position: absolute;
+  top: var(--sf-space-2);
+  left: var(--sf-space-2);
+  z-index: var(--sf-z-skip-link);
+  padding: var(--sf-space-2) var(--sf-space-4);
+  background: var(--sf-color-surface);
+  color: var(--sf-color-accent);
+  border: var(--sf-border-width) solid var(--sf-color-border-strong);
+  border-radius: var(--sf-radius-sm);
+  transform: translateY(-200%);
+}
+
+.sf-skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Card ---------- */
+
+.sf-card {
+  background: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-lg);
+  padding: var(--sf-space-card);
+  box-shadow: var(--sf-shadow-1);
+  min-width: 0;
+}
+
+.sf-card[data-variant="sunken"] {
+  background: var(--sf-color-surface-sunken);
+  box-shadow: none;
+}
+
+.sf-card[data-variant="flat"] {
+  box-shadow: none;
+}
+
+.sf-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sf-space-2) var(--sf-space-3);
+  margin-bottom: var(--sf-space-3);
+}
+
+.sf-card__title {
+  font-size: var(--sf-text-lg);
+  font-weight: var(--sf-weight-semibold);
+  line-height: var(--sf-leading-snug);
+  margin: 0;
+}
+
+/* ---------- Stat ---------- */
+
+.sf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-1);
+  min-width: 0;
+}
+
+.sf-stat__label {
+  font-size: var(--sf-text-sm);
+  color: var(--sf-color-text-muted);
+}
+
+.sf-stat__value {
+  font-size: var(--sf-text-figure);
+  font-weight: var(--sf-weight-semibold);
+  line-height: var(--sf-leading-tight);
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.sf-stat__note {
+  font-size: var(--sf-text-sm);
+  color: var(--sf-color-text-muted);
+}
+
+/* ---------- Button ---------- */
+
+.sf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-2);
+  min-height: var(--sf-target-min);
+  padding: var(--sf-space-2) var(--sf-space-4);
+  font: inherit;
+  font-weight: var(--sf-weight-medium);
+  line-height: var(--sf-leading-tight);
+  text-decoration: none;
+  color: var(--sf-color-text);
+  background: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border-strong);
+  border-radius: var(--sf-radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--sf-duration-fast) var(--sf-ease),
+    border-color var(--sf-duration-fast) var(--sf-ease);
+}
+
+.sf-button:hover {
+  background: var(--sf-color-surface-sunken);
+}
+
+.sf-button[data-variant="primary"] {
+  color: var(--sf-color-on-accent);
+  background: var(--sf-color-accent);
+  border-color: var(--sf-color-accent);
+}
+
+.sf-button[data-variant="primary"]:hover {
+  background: var(--sf-color-accent-hover);
+  border-color: var(--sf-color-accent-hover);
+}
+
+.sf-button[data-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-color-accent);
+}
+
+.sf-button[data-variant="quiet"]:hover {
+  background: var(--sf-color-accent-soft);
+}
+
+.sf-button:disabled,
+.sf-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--sf-color-text-subtle);
+  background: var(--sf-color-surface-sunken);
+  border-color: var(--sf-color-border);
+}
+
+.sf-button:focus-visible,
+.sf-segmented__option:focus-visible,
+.sf-input:focus-visible,
+.sf-range:focus-visible {
+  outline: var(--sf-focus-width) solid var(--sf-color-focus);
+  outline-offset: var(--sf-focus-offset);
+}
+
+/* ---------- Badge (epistemic status) ---------- */
+
+.sf-badge {
+  --sf-badge-fg: var(--sf-tone-neutral-fg);
+  --sf-badge-bg: var(--sf-tone-neutral-bg);
+  --sf-badge-border: var(--sf-tone-neutral-border);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-1);
+  padding: 0.125rem var(--sf-space-2);
+  font-size: var(--sf-text-xs);
+  font-weight: var(--sf-weight-semibold);
+  line-height: var(--sf-leading-snug);
+  color: var(--sf-badge-fg);
+  background: var(--sf-badge-bg);
+  border: var(--sf-border-width) solid var(--sf-badge-border);
+  border-radius: var(--sf-radius-pill);
+  white-space: nowrap;
+}
+
+/* The glyph is the non-colour cue. Mark it aria-hidden; the text carries the meaning. */
+.sf-badge__glyph {
+  font-family: var(--sf-font-mono);
+  font-weight: var(--sf-weight-bold);
+}
+
+.sf-badge[data-tone="positive"],
+.sf-callout[data-tone="positive"] {
+  --sf-badge-fg: var(--sf-tone-positive-fg);
+  --sf-badge-bg: var(--sf-tone-positive-bg);
+  --sf-badge-border: var(--sf-tone-positive-border);
+}
+
+.sf-badge[data-tone="caution"],
+.sf-callout[data-tone="caution"] {
+  --sf-badge-fg: var(--sf-tone-caution-fg);
+  --sf-badge-bg: var(--sf-tone-caution-bg);
+  --sf-badge-border: var(--sf-tone-caution-border);
+}
+
+.sf-badge[data-tone="info"],
+.sf-callout[data-tone="info"] {
+  --sf-badge-fg: var(--sf-tone-info-fg);
+  --sf-badge-bg: var(--sf-tone-info-bg);
+  --sf-badge-border: var(--sf-tone-info-border);
+}
+
+.sf-badge[data-tone="speculative"],
+.sf-callout[data-tone="speculative"] {
+  --sf-badge-fg: var(--sf-tone-speculative-fg);
+  --sf-badge-bg: var(--sf-tone-speculative-bg);
+  --sf-badge-border: var(--sf-tone-speculative-border);
+}
+
+.sf-badge[data-tone="critical"],
+.sf-callout[data-tone="critical"] {
+  --sf-badge-fg: var(--sf-tone-critical-fg);
+  --sf-badge-bg: var(--sf-tone-critical-bg);
+  --sf-badge-border: var(--sf-tone-critical-border);
+}
+
+/* Speculative content also gets a dashed edge, so it reads as "not settled" without colour. */
+.sf-badge[data-tone="speculative"],
+.sf-callout[data-tone="speculative"],
+.sf-card[data-speculative="true"] {
+  border-style: dashed;
+}
+
+.sf-card[data-speculative="true"] {
+  border-color: var(--sf-tone-speculative-border);
+}
+
+/* ---------- Callout (scope notes, warnings, sign-off) ---------- */
+
+.sf-callout {
+  --sf-badge-fg: var(--sf-tone-neutral-fg);
+  --sf-badge-bg: var(--sf-tone-neutral-bg);
+  --sf-badge-border: var(--sf-tone-neutral-border);
+  padding: var(--sf-space-3) var(--sf-space-4);
+  color: var(--sf-color-text);
+  background: var(--sf-badge-bg);
+  border: var(--sf-border-width) solid var(--sf-badge-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--sf-radius-md);
+  font-size: var(--sf-text-sm);
+}
+
+.sf-callout__title {
+  display: block;
+  margin-bottom: var(--sf-space-1);
+  font-weight: var(--sf-weight-semibold);
+  color: var(--sf-badge-fg);
+}
+
+/* ---------- Table ---------- */
+
+/* Put the table inside this wrapper and give the wrapper tabindex="0",
+   role="region" and an aria-label so keyboard users can scroll it. */
+.sf-table-wrap {
+  overflow-x: auto;
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-color-surface);
+}
+
+.sf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--sf-text-sm);
+}
+
+.sf-table caption {
+  padding: var(--sf-space-3) var(--sf-space-4);
+  text-align: start;
+  font-weight: var(--sf-weight-semibold);
+  color: var(--sf-color-text);
+}
+
+.sf-table th,
+.sf-table td {
+  padding: var(--sf-space-2) var(--sf-space-4);
+  text-align: start;
+  vertical-align: baseline;
+  border-top: var(--sf-border-width) solid var(--sf-color-border);
+}
+
+.sf-table thead th {
+  font-size: var(--sf-text-xs);
+  font-weight: var(--sf-weight-semibold);
+  letter-spacing: var(--sf-tracking-caps);
+  text-transform: uppercase;
+  color: var(--sf-color-text-muted);
+  background: var(--sf-color-surface-sunken);
+  border-top: 0;
+  white-space: nowrap;
+}
+
+.sf-table tbody th {
+  font-weight: var(--sf-weight-medium);
+}
+
+.sf-table :is(th, td)[data-align="end"],
+.sf-table :is(th, td).sf-num {
+  text-align: end;
+}
+
+.sf-table tr[aria-selected="true"] > *,
+.sf-table tr[data-current="true"] > * {
+  background: var(--sf-color-accent-soft);
+}
+
+.sf-table tr[data-current="true"] > :first-child {
+  box-shadow: inset 3px 0 0 var(--sf-color-accent);
+}
+
+.sf-table tfoot :is(th, td) {
+  font-weight: var(--sf-weight-semibold);
+  border-top: 2px solid var(--sf-color-border-strong);
+}
+
+/* ---------- Form controls ---------- */
+
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-1);
+}
+
+.sf-label {
+  font-size: var(--sf-text-sm);
+  font-weight: var(--sf-weight-medium);
+}
+
+.sf-hint {
+  font-size: var(--sf-text-sm);
+  color: var(--sf-color-text-muted);
+}
+
+.sf-error {
+  font-size: var(--sf-text-sm);
+  color: var(--sf-tone-critical-fg);
+}
+
+.sf-input {
+  width: 100%;
+  min-height: var(--sf-target-min);
+  padding: var(--sf-space-2) var(--sf-space-3);
+  font: inherit;
+  color: var(--sf-color-text);
+  background: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border-strong);
+  border-radius: var(--sf-radius-md);
+}
+
+.sf-input[aria-invalid="true"] {
+  border-color: var(--sf-tone-critical-fg);
+  border-width: 2px;
+}
+
+.sf-range {
+  width: 100%;
+  min-height: var(--sf-target-min);
+  accent-color: var(--sf-color-accent);
+}
+
+/* Segmented control: year picker, preset picker, view switch.
+   Scrolls sideways instead of wrapping when it does not fit. */
+.sf-segmented {
+  display: flex;
+  gap: var(--sf-space-1);
+  padding: var(--sf-space-1);
+  overflow-x: auto;
+  background: var(--sf-color-surface-sunken);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-md);
+}
+
+.sf-segmented__option {
+  flex: 1 0 auto;
+  min-height: var(--sf-target-min);
+  min-width: var(--sf-target-min);
+  padding: var(--sf-space-2) var(--sf-space-3);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-color-text-muted);
+  background: transparent;
+  border: var(--sf-border-width) solid transparent;
+  border-radius: var(--sf-radius-sm);
+  cursor: pointer;
+}
+
+.sf-segmented__option:hover {
+  color: var(--sf-color-text);
+}
+
+.sf-segmented__option:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"]) {
+  color: var(--sf-color-text);
+  font-weight: var(--sf-weight-semibold);
+  background: var(--sf-color-surface);
+  border-color: var(--sf-color-border-strong);
+  box-shadow: var(--sf-shadow-1);
+}
+
+/* ---------- Proof steps ---------- */
+
+.sf-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-3);
+  counter-reset: sf-step;
+}
+
+.sf-step {
+  position: relative;
+  padding: var(--sf-space-3) var(--sf-space-4);
+  padding-inline-start: calc(var(--sf-space-4) + 2rem);
+  max-width: none;
+  background: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-md);
+  counter-increment: sf-step;
+}
+
+.sf-step::before {
+  content: counter(sf-step);
+  position: absolute;
+  inset-inline-start: var(--sf-space-3);
+  top: var(--sf-space-3);
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  font-size: var(--sf-text-xs);
+  font-weight: var(--sf-weight-semibold);
+  color: var(--sf-color-accent);
+  background: var(--sf-color-accent-soft);
+  border-radius: var(--sf-radius-pill);
+}
+
+.sf-step__formula {
+  font-family: var(--sf-font-mono);
+  font-size: var(--sf-text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Definition list (facts, provenance) ---------- */
+
+.sf-meta {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: var(--sf-space-1) var(--sf-space-4);
+  margin: 0;
+  font-size: var(--sf-text-sm);
+}
+
+.sf-meta dt {
+  color: var(--sf-color-text-muted);
+}
+
+.sf-meta dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 22rem) {
+  .sf-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Chart legend ---------- */
+
+.sf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-space-2) var(--sf-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sf-text-sm);
+}
+
+.sf-legend__swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline-end: var(--sf-space-1);
+  border-radius: 2px;
+  background: var(--sf-swatch, var(--sf-viz-legacy));
+  vertical-align: -0.05em;
+}
+
+.sf-legend__swatch[data-series="legacy"] { --sf-swatch: var(--sf-viz-legacy); }
+.sf-legend__swatch[data-series="cbs"] { --sf-swatch: var(--sf-viz-cbs); }
+.sf-legend__swatch[data-series="ibs"] { --sf-swatch: var(--sf-viz-ibs); }
+.sf-legend__swatch[data-series="is"] { --sf-swatch: var(--sf-viz-is); }
+.sf-legend__swatch[data-series="credit"] { --sf-swatch: var(--sf-viz-credit); }
+
+/* ---------- Loading ---------- */
+
+.sf-skeleton {
+  display: block;
+  min-height: 1em;
+  background: var(--sf-color-surface-sunken);
+  border-radius: var(--sf-radius-sm);
+}
+
+/* ---------- Print and forced colours ---------- */
+
+@media print {
+  .sf-card,
+  .sf-table-wrap {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .sf-table-wrap {
+    overflow: visible;
+  }
+
+  .sf-skip-link,
+  .sf-no-print {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sf-badge,
+  .sf-callout,
+  .sf-card,
+  .sf-button,
+  .sf-segmented__option {
+    border-color: CanvasText;
+  }
+
+  .sf-legend__swatch {
+    forced-color-adjust: none;
+  }
+}

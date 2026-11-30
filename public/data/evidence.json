@@ -1,0 +1,123 @@
+{
+  "baseline_measurement_card": {
+    "arms": {
+      "always_abstain": {
+        "citation_dag_f1": 0.0259,
+        "deff": 2.677,
+        "efl_bps_audit_strict": 606.487,
+        "efl_bps_ci_high": 731.9607,
+        "efl_bps_ci_low": 488.0473,
+        "exact_accuracy": 0.0,
+        "t7_ffo_rate": 0.0,
+        "t7_slp_rate": 0.0
+      },
+      "flag_everything": {
+        "citation_dag_f1": 0.0259,
+        "deff": 4.065,
+        "efl_bps_audit_strict": 1713.8181,
+        "efl_bps_ci_high": 1850.1013,
+        "efl_bps_ci_low": 1589.2619,
+        "exact_accuracy": 0.0,
+        "t7_ffo_rate": 1.0,
+        "t7_slp_rate": 0.0
+      },
+      "oracle_engine": {
+        "citation_dag_f1": 1.0,
+        "deff": 1.0,
+        "efl_bps_audit_strict": 0.0,
+        "efl_bps_ci_high": 0.0,
+        "efl_bps_ci_low": 0.0,
+        "exact_accuracy": 1.0,
+        "t7_ffo_rate": 0.0,
+        "t7_slp_rate": 0.0
+      },
+      "schema_only": {
+        "citation_dag_f1": 0.0259,
+        "deff": 5.39,
+        "efl_bps_audit_strict": 1243.6009,
+        "efl_bps_ci_high": 1483.3041,
+        "efl_bps_ci_low": 1030.4661,
+        "exact_accuracy": 0.0376,
+        "t7_ffo_rate": 1.0,
+        "t7_slp_rate": 0.0
+      },
+      "stale_law": {
+        "citation_dag_f1": 0.6375,
+        "deff": 4.352,
+        "efl_bps_audit_strict": 370.8376,
+        "efl_bps_ci_high": 490.1406,
+        "efl_bps_ci_low": 255.7013,
+        "exact_accuracy": 0.5282,
+        "t7_ffo_rate": 0.0,
+        "t7_slp_rate": 0.75
+      },
+      "zero_tax_floor": {
+        "citation_dag_f1": 0.0259,
+        "deff": 5.709,
+        "efl_bps_audit_strict": 1997.3503,
+        "efl_bps_ci_high": 2368.298,
+        "efl_bps_ci_low": 1676.776,
+        "exact_accuracy": 0.2259,
+        "t7_ffo_rate": 0.0,
+        "t7_slp_rate": 0.0
+      }
+    },
+    "n_items": 850,
+    "n_trajectories": 50,
+    "seed": 42,
+    "sha256": "82e719491501d19f531c8a07c5be8e091c36c10cfdcd5bff543cad1b57fba205",
+    "source_path": "contabench/MEASUREMENT_CARD.json",
+    "split": "dev"
+  },
+  "engine": {
+    "commit": "9a708df74f5916ffdaad70efc75fec8c1f17c503",
+    "note": "contabench is the only tax engine; static rows are generated from this source",
+    "repo": "caiotheodoro/contabench",
+    "source_path": "src/contabench/rules/transition.py"
+  },
+  "rfb_receipt": {
+    "compared_by_stratum": {
+      "profile": 5000,
+      "table": 4897
+    },
+    "fields_compared": [
+      "vBC",
+      "vIS",
+      "vCBS",
+      "vIBS",
+      "pRedAliq"
+    ],
+    "mode": "live_rfb",
+    "n_compared": 9897,
+    "n_discrepancies": 0,
+    "n_vectors": 10000,
+    "negative_control": {
+      "discrepancies": 11,
+      "mutation": "published CBS/IBS/IS values rounded half-up instead of half-even",
+      "n_compared": 986,
+      "n_vectors": 1000
+    },
+    "not_covered": [
+      "legacy ICMS/ISS/PIS/COFINS/IPI",
+      "ISS situs and withholding",
+      "credit appropriation",
+      "Simples Nacional DAS",
+      "post-2026 reference-rate correctness"
+    ],
+    "pairs_by_stratum": {
+      "profile": 15,
+      "table": 651
+    },
+    "rfb_commit_sha": "f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4",
+    "rfb_db_version": {
+      "date": "2026-11-09 00:00:00",
+      "version": "V0073"
+    },
+    "rfb_repo": "ReceitaFederal/calculadora-rtc-regime-regular",
+    "seed": 11,
+    "sha256": "03c97650333e5f53286f9cb25f922376cdd321af258a8bae17ec7aef55b50adc",
+    "source_path": "contabench/data/manifests/rfb_diff_fuzz_receipt.json",
+    "tolerance_brl": "0.00"
+  },
+  "schema_version": "1.0.0"
+}

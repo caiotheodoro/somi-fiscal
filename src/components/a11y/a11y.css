@@ -1,0 +1,317 @@
+/*
+ * Somi Fiscal — accessibility base layer (src/components/a11y/a11y.css)
+ *
+ * Self-contained: every colour is a --a11y-* custom property with a literal
+ * fallback, so this file works before the design-system tokens are wired.
+ * The integrator may remap them, e.g.  /* Light surfaces (default; matches the design-system light theme). */
+:root {
+  /* Two-tone focus ring: dark-blue outline + white halo. Against ANY
+     background at least one of the two tones reaches 3:1 (tested), so the
+     ring does not depend on which shell theme wins. */
+  --a11y-focus: #1e3a8a;
+  --a11y-focus-halo: #ffffff;
+  --a11y-surface: #ffffff;
+  --a11y-text: #0f172a;
+  --a11y-text-muted: #475569;
+  --a11y-border: #64748b; /* >= 3:1 against surface (WCAG 1.4.11) */
+  --a11y-ok: #166534;
+  --a11y-warn: #92400e;
+  --a11y-danger: #991b1b;
+  --a11y-info: #1e40af;
+  --a11y-skip-bg: #0f172a;
+  --a11y-skip-text: #ffffff;
+  --a11y-ring-width: 3px;
+  --a11y-ring-offset: 2px;
+  --a11y-halo-width: 2px;
+  --a11y-target-min: 44px;
+}
+
+/* Dark surfaces: the current src/app/globals.css shell, or the design
+   system's dark theme. Put .a11y-theme-dark on <body> (or rely on data-theme). */
+.a11y-theme-dark,
+[data-theme="dark"] {
+  --a11y-surface: #10221f;
+  --a11y-text: #edf7f2;
+  --a11y-text-muted: #9fb8af;
+  --a11y-border: #7d978d;
+  --a11y-ok: #5ee5a7;
+  --a11y-warn: #ffc857;
+  --a11y-danger: #ff8a8a;
+  --a11y-info: #75b8ff;
+}
+
+/* ---------- visually hidden, still announced ---------- */
+.a11y-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- focus ---------- */
+/* Opt-in scope so we never fight another lane's reset: put .a11y-scope on <body>. */
+.a11y-scope :focus-visible,
+.a11y-focusable:focus-visible {
+  outline: var(--a11y-ring-width) solid var(--a11y-focus);
+  outline-offset: var(--a11y-ring-offset);
+  box-shadow: 0 0 0 calc(var(--a11y-ring-offset) + var(--a11y-ring-width) + var(--a11y-halo-width))
+    var(--a11y-focus-halo);
+}
+/* Programmatic focus targets (<main tabindex="-1">) get no ring. */
+.a11y-scope [tabindex="-1"]:focus {
+  outline: none;
+}
+/* Sticky headers must not cover the focused element (WCAG 2.2 — 2.4.11). */
+.a11y-scope :focus-visible {
+  scroll-margin-block: 5rem;
+}
+
+/* ---------- skip link ---------- */
+.a11y-skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--a11y-skip-bg);
+  color: var(--a11y-skip-text);
+  font-weight: 600;
+  text-decoration: underline;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+.a11y-skip-link:focus,
+.a11y-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: var(--a11y-ring-width) solid var(--a11y-focus);
+  outline-offset: var(--a11y-ring-offset);
+  box-shadow: 0 0 0 calc(var(--a11y-ring-offset) + var(--a11y-ring-width) + var(--a11y-halo-width))
+    var(--a11y-focus-halo);
+}
+
+/* ---------- pointer target size (WCAG 2.5.8 AA = 24px; we aim for 44px) ---------- */
+.a11y-target {
+  min-inline-size: var(--a11y-target-min);
+  min-block-size: var(--a11y-target-min);
+}
+
+/* ---------- tabs ---------- */
+.a11y-tablist {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto; /* narrow viewports: scroll, never wrap out of order */
+  border-block-end: 1px solid currentColor;
+}
+.a11y-tab {
+  flex: 0 0 auto;
+  min-block-size: var(--a11y-target-min);
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background: transparent;
+  color: inherit; /* transparent background: inherit the shell's text colour */
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-tab[aria-selected="true"] {
+  font-weight: 700; /* selection = weight + underline, never colour alone */
+  border-block-end-color: currentColor;
+}
+.a11y-tab[aria-disabled="true"] {
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* ---------- radio "segmented" group ---------- */
+.a11y-radio-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.a11y-radio-group > legend {
+  padding: 0;
+  font-weight: 600;
+}
+.a11y-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+.a11y-radio-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--a11y-target-min);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--a11y-border);
+  border-radius: 6px;
+  color: var(--a11y-text);
+  background: var(--a11y-surface);
+  cursor: pointer;
+}
+/* The native radio stays visible: it is the non-colour selection indicator. */
+.a11y-radio-option:has(input:checked) {
+  border-color: var(--a11y-text);
+  box-shadow: inset 0 0 0 1px var(--a11y-text);
+  font-weight: 600;
+}
+.a11y-radio-option:has(input:focus-visible) {
+  outline: var(--a11y-ring-width) solid var(--a11y-focus);
+  outline-offset: var(--a11y-ring-offset);
+  box-shadow: 0 0 0 calc(var(--a11y-ring-offset) + var(--a11y-ring-width) + var(--a11y-halo-width))
+    var(--a11y-focus-halo);
+}
+.a11y-radio-option input {
+  accent-color: var(--a11y-text);
+}
+.a11y-radio-option:has(input:disabled) {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+/* ---------- year slider ---------- */
+.a11y-year-slider {
+  display: grid;
+  gap: 0.5rem;
+}
+.a11y-year-slider__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.a11y-year-slider input[type="range"] {
+  flex: 1 1 auto;
+  min-block-size: var(--a11y-target-min);
+  accent-color: currentColor;
+}
+.a11y-year-slider__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.a11y-step-button {
+  min-inline-size: var(--a11y-target-min);
+  min-block-size: var(--a11y-target-min);
+  border: 1px solid var(--a11y-border);
+  border-radius: 6px;
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-step-button[aria-disabled="true"] {
+  color: var(--a11y-text-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* ---------- disclosure ---------- */
+.a11y-disclosure__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--a11y-target-min);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--a11y-border);
+  border-radius: 6px;
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.a11y-disclosure__chevron {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+.a11y-disclosure__button[aria-expanded="true"] .a11y-disclosure__chevron {
+  transform: rotate(90deg);
+}
+
+/* ---------- status label (never colour alone) ---------- */
+.a11y-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--a11y-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.a11y-status--ok { color: var(--a11y-ok); }
+.a11y-status--warn { color: var(--a11y-warn); }
+.a11y-status--danger { color: var(--a11y-danger); }
+.a11y-status--info { color: var(--a11y-info); }
+.a11y-status--neutral { color: var(--a11y-text-muted); }
+
+/* ---------- abbreviations ---------- */
+abbr.a11y-abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
+/* ---------- money / numbers ---------- */
+.a11y-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- wide tables: scroll container must be keyboard reachable ---------- */
+.a11y-scroll-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .a11y-scope *,
+  .a11y-scope *::before,
+  .a11y-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .a11y-disclosure__chevron {
+    transition: none;
+  }
+}
+
+/* ---------- Windows High Contrast / forced colours ---------- */
+@media (forced-colors: active) {
+  .a11y-scope :focus-visible,
+  .a11y-focusable:focus-visible,
+  .a11y-skip-link:focus {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+  .a11y-tab[aria-selected="true"] {
+    border-block-end-color: Highlight;
+  }
+  .a11y-status {
+    border-color: CanvasText;
+    color: CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+}
+
+/* ---------- print (signoff card / export) ---------- */
+@media print {
+  .a11y-skip-link,
+  .a11y-no-print {
+    display: none !important;
+  }
+}

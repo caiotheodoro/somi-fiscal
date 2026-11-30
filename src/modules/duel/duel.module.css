@@ -1,0 +1,360 @@
+/* Scoped to the duel module. Inherits text colour and font from the app shell,
+   so it sits on light or dark surfaces; and picks up the shell's --accent-strong, --danger, --amber and --blue tokens when present. */
+.root {
+  --duel-line: color-mix(in srgb, currentColor 16%, transparent);
+  --duel-fill: color-mix(in srgb, currentColor 5%, transparent);
+  --duel-dim: color-mix(in srgb, currentColor 66%, transparent);
+  --duel-good: var(--accent-strong, #1f8a4c);
+  --duel-bad: var(--danger, #c2362b);
+  --duel-warn: var(--amber, #a86400);
+  --duel-engine: var(--blue, #2b62c9);
+  --duel-radius: 10px;
+  --duel-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  color: inherit;
+  line-height: 1.45;
+}
+.root :where(h3, h4, p, dl, dd, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.root :where(ul, ol) {
+  list-style: none;
+}
+.root code {
+  font-family: var(--duel-mono);
+  font-size: 0.86em;
+}
+.top {
+  display: grid;
+  gap: 0.6rem;
+}
+.top h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.caveat {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--duel-warn) 55%, transparent);
+  border-left-width: 4px;
+  border-radius: var(--duel-radius);
+  background: color-mix(in srgb, var(--duel-warn) 9%, transparent);
+  font-size: 0.9rem;
+  max-width: 75ch;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.85rem;
+}
+.meta > div {
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.meta dt {
+  color: var(--duel-dim);
+}
+.dim {
+  color: var(--duel-dim);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--duel-line);
+  border-radius: var(--duel-radius);
+  background: var(--duel-fill);
+  font-variant-numeric: tabular-nums;
+}
+.picker {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+}
+.picker > li {
+  flex: 0 0 auto;
+}
+.pick {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.45rem 0.7rem;
+  min-height: 44px;
+  border: 1px solid var(--duel-line);
+  border-radius: var(--duel-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pick:hover {
+  background: var(--duel-fill);
+}
+.pick:focus-visible,
+.raw:focus-visible,
+.details > summary:focus-visible {
+  outline: 2px solid var(--duel-engine);
+  outline-offset: 2px;
+}
+.pickOn {
+  border-color: var(--duel-engine);
+  background: color-mix(in srgb, var(--duel-engine) 10%, transparent);
+  box-shadow: inset 0 0 0 1px var(--duel-engine);
+}
+.pickId {
+  font-family: var(--duel-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.pickMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--duel-dim);
+  font-size: 0.78rem;
+}
+.dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--duel-dim);
+}
+.dot.good {
+  background: var(--duel-good);
+}
+.dot.bad {
+  background: var(--duel-bad);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.example {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.exHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+}
+.exHead h4 {
+  font-size: 1rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+.card {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--duel-line);
+  border-top: 4px solid var(--duel-dim);
+  border-radius: var(--duel-radius);
+  background: var(--duel-fill);
+}
+.card.engine {
+  border-top-color: var(--duel-engine);
+}
+.card.good {
+  border-top-color: var(--duel-good);
+}
+.card.bad {
+  border-top-color: var(--duel-bad);
+}
+.cardHead h4 {
+  font-size: 0.95rem;
+}
+.sub {
+  color: var(--duel-dim);
+  font-size: 0.8rem;
+}
+.amount {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.amountNote {
+  color: var(--duel-dim);
+  font-size: 0.8rem;
+}
+.verdictRow {
+  display: flex;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.good {
+  color: color-mix(in srgb, var(--duel-good) 72%, currentColor);
+}
+.badge.bad {
+  color: color-mix(in srgb, var(--duel-bad) 72%, currentColor);
+}
+.badge.neutral {
+  color: var(--duel-dim);
+}
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.facts > div:last-child {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.1rem;
+}
+.facts dt {
+  color: var(--duel-dim);
+}
+.facts dd {
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.hash {
+  overflow-wrap: anywhere;
+}
+.note {
+  font-size: 0.85rem;
+  color: var(--duel-dim);
+}
+.warn {
+  color: var(--duel-warn);
+  border-color: var(--duel-warn);
+}
+.details {
+  margin-top: 0;
+  min-width: 0;
+  border-top: 1px solid var(--duel-line);
+  padding-top: 0.5rem;
+  font-size: 0.88rem;
+}
+.details > summary {
+  color: inherit;
+  cursor: pointer;
+  min-height: 28px;
+  font-weight: 600;
+}
+.details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+.raw {
+  max-height: 22rem;
+  margin: 0 0 0.5rem;
+  padding: 0.7rem;
+  overflow: auto;
+  border: 1px solid var(--duel-line);
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-family: var(--duel-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  table-layout: fixed;
+}
+.kv th,
+.kv td {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--duel-line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.kv th {
+  width: 55%;
+  padding-right: 0.6rem;
+  color: var(--duel-dim);
+  font-family: var(--duel-mono);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+.kv td {
+  color: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.proof {
+  display: grid;
+  gap: 0.7rem;
+  counter-reset: step;
+}
+.proof > li {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--duel-engine);
+}
+.ruleId {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.citation {
+  font-size: 0.82rem;
+}
+.formula,
+.stepOut {
+  color: var(--duel-dim);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.chips > li {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--duel-line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.chipHit {
+  border-color: var(--duel-good) !important;
+  background: color-mix(in srgb, var(--duel-good) 10%, transparent);
+}

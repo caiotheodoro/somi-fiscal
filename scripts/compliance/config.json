@@ -1,0 +1,67 @@
+{
+  "_comment": "Tunable inputs for the compliance gates. Edit here, not in the scripts. Every entry is reviewed text, not a secret.",
+  "private_marks": [
+    {
+      "id": "avenza",
+      "pattern": "\\bavenza\\b",
+      "severity": "error",
+      "why": "PROVENANCE.md data policy: no Avenza marks"
+    }
+  ],
+  "heldout_splits": [
+    "test_frozen"
+  ],
+  "dev_tooling_prefixes": [
+    "swarm/",
+    "scripts/"
+  ],
+  "allowed_email_domains": [
+    "users.noreply.github.com",
+    "example.com",
+    "example.org"
+  ],
+  "policy_doc_roots": [
+    "docs",
+    "contracts",
+    "PROVENANCE.md",
+    "swarm",
+    "evals",
+    "validation",
+    "tests",
+    "scripts",
+    "engine"
+  ],
+  "numbers_roots": [
+    "src",
+    "app",
+    "pages",
+    "components",
+    "submission",
+    "README.md",
+    "PROVENANCE.md",
+    "docs"
+  ],
+  "artifact_dirs": [
+    "public/data",
+    "validation"
+  ],
+  "single_engine": {
+    "code_roots": [
+      "src",
+      "app",
+      "pages",
+      "components",
+      "api"
+    ],
+    "allowed_python_engine_prefixes": [
+      "engine/contabench_vendored/",
+      "scripts/export_static_data.py",
+      "scripts/compliance/"
+    ]
+  },
+  "non_permissive_license_re": "(?i)\\b(A?GPL|LGPL|SSPL|BUSL|CC-BY-NC|Commons-Clause|UNLICENSED)\\b",
+  "discussion_roots": [
+    "swarm"
+  ],
+  "_comment_roots": "Claims gate: files under discussion_roots are capped at info, under policy_doc_roots at warning; everything else is product copy at full severity."
+}

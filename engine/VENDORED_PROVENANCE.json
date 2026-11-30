@@ -1,0 +1,25 @@
+{
+  "engine": {
+    "repo": "caiotheodoro/contabench",
+    "commit": "9a708df74f5916ffdaad70efc75fec8c1f17c503",
+    "source_path": "src/contabench/rules/transition.py",
+    "note": "contabench is the only tax engine; static rows are generated from this source"
+  },
+  "copied_files": [
+    {
+      "source": "src/contabench/schema.py",
+      "dest": "engine/contabench_vendored/schema.py",
+      "sha256": "5ab394d0354a6927c5d3401ebbe6fbf029acb00d9212ccea64c2de4f5af305e7"
+    },
+    {
+      "source": "src/contabench/rules/registry.py",
+      "dest": "engine/contabench_vendored/rules/registry.py",
+      "sha256": "1f5bc00597b33592cdf9444106443474e76d61acd33cb05136cf2d40e247d1ec"
+    },
+    {
+      "source": "src/contabench/rules/transition.py",
+      "dest": "engine/contabench_vendored/rules/transition.py",
+      "sha256": "bd5fdb93aeaa8925d2014884ed7e424ac5eb988ee950a07684b73cfa9579aba0"
+    }
+  ]
+}
