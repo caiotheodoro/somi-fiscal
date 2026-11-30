@@ -35,6 +35,90 @@
   font-size: 0.82rem;
   color: var(--duel-dim);
 }
+.signoff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--duel-radius-card);
+  border: 1px solid var(--duel-line);
+  background: #ffffff;
+}
+.signoffCopy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.signoffEyebrow {
+  font-family: var(--duel-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--duel-faint);
+}
+.signoffCopy p {
+  font-size: 13px;
+  color: var(--duel-dim);
+}
+.signoffActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.signoffBtn {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--duel-line-strong);
+  background: #ffffff;
+  color: var(--fg, #111111);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.signoffBtn:hover {
+  background: var(--duel-fill);
+}
+.signoffBtnApproveOn {
+  background: var(--fg, #111111);
+  border-color: var(--fg, #111111);
+  color: #ffffff;
+}
+.signoffBtnApproveOn:hover {
+  background: #292927;
+}
+.signoffBtnEscalateOn {
+  background: var(--warn-bg, #fcf6eb);
+  border-color: var(--duel-warn);
+  color: var(--duel-warn);
+}
+.signoffReceipt {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--duel-line);
+  font-size: 12px;
+  color: var(--duel-dim);
+}
+.copyBtn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--duel-line-strong);
+  background: var(--duel-fill);
+  color: var(--fg, #111111);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .signoff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .auditInner {
   display: grid;
   gap: 1rem;

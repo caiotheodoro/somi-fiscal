@@ -1,6 +1,6 @@
 {
   "engine": {
-    "commit": "381ad9e3edddf52f209a601eeb0f5e05b8ed5da2",
+    "commit": "00efd98e223757e196ea96254436aa2b0affb2eb",
     "note": "contabench is the only tax engine; static rows are generated from this source",
     "repo": "caiotheodoro/contabench",
     "source_path": "src/contabench/rules/transition.py"

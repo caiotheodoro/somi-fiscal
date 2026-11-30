@@ -26,7 +26,7 @@ Submission licence: Apache-2.0 (`LICENSE`).
 ### Engine (single source of truth)
 
 - Repository: `caiotheodoro/contabench`
-- Commit: `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2`
+- Commit: `00efd98e223757e196ea96254436aa2b0affb2eb`
 - Entry point: `src/contabench/rules/transition.py`
 - Inventory file: `engine/VENDORED_PROVENANCE.json`
 
@@ -42,10 +42,11 @@ Submission licence: Apache-2.0 (`LICENSE`).
 |---|---|---|
 | `public/data/duel-replay.json` | `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8` | yes |
 | `public/data/eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` | yes |
-| `public/data/evidence.json` | `0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f` | yes |
-| `public/data/presets.json` | `ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765` | yes |
+| `public/data/evidence.json` | `97dda6e4ac746e052d962b6b40b396d1e3995616666438153acf21530b5e8e47` | yes |
+| `public/data/presets.json` | `29cd71a88463f3f0b92f4a4358e90c0081a2913cc323daab44a43c481baed52f` | yes |
 | `public/data/scenario-vectors.json` | `b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97` | yes |
-| `public/data/prompt-materials.json` | `354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5` | yes |
+| `public/data/prompt-materials.json` | `675d6b3da6ea7f83b6e6050aadf79fc9a1b0733503e95e81020ce790036adc6f` | yes |
+| `public/data/rate-sensitivity.json` | `205babdde18fc9d301c44a4275182949864120436c064f54013153c53031393a` | yes |
 
 ### Receita Federal differential receipt
 

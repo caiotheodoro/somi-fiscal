@@ -7,20 +7,23 @@
       "sha256": "de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e"
     },
     "evidence.json": {
-      "sha256": "0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f"
+      "sha256": "97dda6e4ac746e052d962b6b40b396d1e3995616666438153acf21530b5e8e47"
     },
     "presets.json": {
-      "sha256": "ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765"
+      "sha256": "29cd71a88463f3f0b92f4a4358e90c0081a2913cc323daab44a43c481baed52f"
     },
     "scenario-vectors.json": {
       "sha256": "b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97"
     }
   },
-  "generated_at_utc": "2026-11-30T22:02:10Z",
+  "generated_at_utc": "2026-11-30T23:49:32Z",
   "schema_version": "1.0.0",
   "supplementary_artifacts": {
     "prompt-materials.json": {
-      "sha256": "354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5"
+      "sha256": "675d6b3da6ea7f83b6e6050aadf79fc9a1b0733503e95e81020ce790036adc6f"
+    },
+    "rate-sensitivity.json": {
+      "sha256": "205babdde18fc9d301c44a4275182949864120436c064f54013153c53031393a"
     }
   },
   "vendored_engine": {
@@ -42,7 +45,7 @@
       }
     ],
     "engine": {
-      "commit": "381ad9e3edddf52f209a601eeb0f5e05b8ed5da2",
+      "commit": "00efd98e223757e196ea96254436aa2b0affb2eb",
       "note": "contabench is the only tax engine; static rows are generated from this source",
       "repo": "caiotheodoro/contabench",
       "source_path": "src/contabench/rules/transition.py"

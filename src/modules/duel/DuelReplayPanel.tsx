@@ -1128,6 +1128,8 @@ function ExampleView({
         ))}
       </div>
 
+      <HumanSignoffBar taskId={example.task_id} asOf={example.as_of} truth={truth} />
+
       <details className={styles.details}>
         <summary>{L.taskPrompt}</summary>
         <p className={styles.dim}>{C.PROMPT_NOTE}</p>
@@ -1151,6 +1153,87 @@ function ExampleView({
         </details>
       )}
     </article>
+  );
+}
+
+function HumanSignoffBar({
+  taskId,
+  asOf,
+  truth,
+}: {
+  taskId: string;
+  asOf: string;
+  truth: string | null;
+}) {
+  const [decisions, setDecisions] = useState<Record<string, { status: "approved" | "escalated"; at: string }>>({});
+  const [copied, setCopied] = useState(false);
+  const current = decisions[taskId] ?? null;
+
+  const record = (status: "approved" | "escalated") => {
+    setCopied(false);
+    setDecisions((prev) => ({
+      ...prev,
+      [taskId]: { status, at: new Date().toISOString().replace(/\.\d+Z$/, "Z") },
+    }));
+  };
+
+  const handleCopy = () => {
+    if (!current) return;
+    const summary = [
+      `Somi Fiscal — Registro local de decisão humana`,
+      `Tarefa: ${taskId} (data-base ${asOf})`,
+      `Referência do motor: ${formatBrl(truth)}`,
+      `Decisão: ${current.status === "approved" ? "Aprovar referência do motor" : "Escalar para contador"}`,
+      `Registrado em: ${current.at}`,
+    ].join("\n");
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(summary).then(
+        () => setCopied(true),
+        () => setCopied(false),
+      );
+    }
+  };
+
+  return (
+    <section className={styles.signoff} data-testid="human-signoff-card" aria-label="Decisão humana e revisão contábil">
+      <div className={styles.signoffCopy}>
+        <span className={styles.signoffEyebrow}>VALIDAÇÃO HUMANA</span>
+        <p>O sistema mostra a referência do motor e o desvio do modelo; o profissional decide.</p>
+      </div>
+      <div className={styles.signoffActions}>
+        <button
+          type="button"
+          data-testid="signoff-approve"
+          aria-pressed={current?.status === "approved"}
+          className={cx(styles.signoffBtn, current?.status === "approved" && styles.signoffBtnApproveOn)}
+          onClick={() => record("approved")}
+        >
+          Aprovar referência
+        </button>
+        <button
+          type="button"
+          data-testid="signoff-escalate"
+          aria-pressed={current?.status === "escalated"}
+          className={cx(styles.signoffBtn, current?.status === "escalated" && styles.signoffBtnEscalateOn)}
+          onClick={() => record("escalated")}
+        >
+          Escalar para contador
+        </button>
+      </div>
+      {current && (
+        <div className={styles.signoffReceipt} role="status" data-testid="signoff-status">
+          <span>
+            <strong>
+              {current.status === "approved" ? "Aprovado para revisão" : "Escalado para contador"}
+            </strong>{" "}
+            · <code>{taskId}</code> · {formatBrl(truth)} · <span className={styles.mono}>{current.at}</span>
+          </span>
+          <button type="button" className={styles.copyBtn} onClick={handleCopy}>
+            {copied ? "Copiado" : "Copiar registro"}
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 

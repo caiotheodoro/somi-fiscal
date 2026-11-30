@@ -400,6 +400,63 @@ h1 {
   color: var(--fg-3);
 }
 
+/* Live in-browser SHA-256 cryptographic verifier */
+.verify-bar {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--hair);
+  background: var(--stage);
+  display: grid;
+  gap: 12px;
+}
+.verify-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.verify-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.verify-copy p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+.verify-ok { color: var(--ok); }
+.verify-fail { color: var(--danger); }
+.verify-list {
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 8px 18px;
+}
+.verify-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.verify-badge-ok,
+.verify-badge-fail {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.verify-badge-ok { background: var(--ok-bg); color: var(--ok); }
+.verify-badge-fail { background: var(--danger-bg); color: var(--danger); }
+
 /* Clean expandable audit drawers (100% evidence on demand, zero visual slop) */
 .audit-drawer {
   margin-top: 16px;

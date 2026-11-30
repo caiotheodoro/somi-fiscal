@@ -23,17 +23,26 @@ export const metadata: Metadata = {
     siteName: "Somi Fiscal",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/og-somi-fiscal.png",
+        width: 1200,
+        height: 630,
+        alt: "Somi Fiscal — Simulador determinístico da Reforma Tributária 2025 a 2033",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Somi Fiscal | Reforma tributária sem alucinação",
     description:
       "Motor determinístico para a transição CBS/IBS no Brasil (2025 a 2033), com prova por artigo de lei e comparação real contra modelos de linguagem.",
+    images: ["/og-somi-fiscal.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffff5",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 

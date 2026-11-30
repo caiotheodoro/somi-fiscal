@@ -135,3 +135,18 @@ This section records the current pre-freeze Ramp/Stack interface, Path A engine 
 | `public/data/prompt-materials.json` | `354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5` |
 
 Verification: TypeScript pass; `617` unit tests across `16` files passed; static production build `/` `68.8 kB` and first-load JS `172 kB`; release compliance `--upstream ../contabench` `0` errors (`0` upstream-license warnings); static fallback `14` pass / `0` failures. Public human-voiced YouTube video URL to be inserted before the final Hack Brasil 23:59 BRT freeze.
+
+## Pre-freeze hillclimb snapshot — 2026-11-30 23:54 UTC (`contabench@00efd98e2237`, PUBLIC Apache-2.0)
+
+Added counterfactual Senate reference-rate sensitivity (`24,5%` / `26,5%` / `28,0%` computed offline by `contabench` in `rate-sensitivity.json`), zero-dependency deterministic `XLSX` export, interactive human sign-off bar (`Aprovar referência` / `Escalar para contador`) inside `#duelo`, live Web Crypto SHA-256 artifact verifier in `#evidencia`, and `1200×630` OpenGraph social card (`public/og-somi-fiscal.png`).
+
+| Artifact | SHA-256 (`contabench@00efd98e2237`) |
+|---|---|
+| `public/data/artifact-manifest.json` | `101966836479814c0a11e6a4ee44bbb60b853a8ad5d96040861befd55439c7f9` |
+| `public/data/duel-replay.json` | `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8` |
+| `public/data/eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` |
+| `public/data/evidence.json` | `97dda6e4ac746e052d962b6b40b396d1e3995616666438153acf21530b5e8e47` |
+| `public/data/presets.json` | `29cd71a88463f3f0b92f4a4358e90c0081a2913cc323daab44a43c481baed52f` |
+| `public/data/scenario-vectors.json` | `b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97` |
+| `public/data/prompt-materials.json` | `675d6b3da6ea7f83b6e6050aadf79fc9a1b0733503e95e81020ce790036adc6f` |
+| `public/data/rate-sensitivity.json` | `205babdde18fc9d301c44a4275182949864120436c064f54013153c53031393a` |

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { presetsData } from "@/lib/data";
+import { pct, presetsData, rateSensitivityData } from "@/lib/data";
 import type { Preset, PresetRow } from "@/lib/types";
 import { ProofDagExplorer } from "@/modules/proof-dag";
 import { buildPresetCsv, csvFilename, downloadCsv } from "@/modules/time-machine/csv";
+import { buildPresetXlsx, downloadXlsx, xlsxFilename } from "@/modules/time-machine/xlsx";
 import { eraInfoOf } from "@/modules/time-machine/eras";
 import { COMPOSITION_LABELS, presetFacts } from "@/modules/time-machine/labels";
 import { formatBrl, formatCentavos, formatRelativeChange, toCentavos } from "@/modules/time-machine/money";
@@ -21,6 +22,11 @@ import {
 import styles from "./TimelineCockpit.module.css";
 
 const YEARS = [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
+const SCHEDULE_OPTIONS: Array<{ id: string; tag: string }> = [
+  { id: "cf_senate_24_5", tag: "Senado baixo" },
+  { id: "mf_nota_tecnica_est_26_5", tag: "Base" },
+  { id: "cf_senate_28_0", tag: "Senado alto" },
+];
 
 function splitPresetLabel(label: string): { title: string; subtitle: string | null } {
   const parts = label.split(/\s+[—–]\s+/);
@@ -55,9 +61,17 @@ export function TimelineCockpit({
   const first = presetsData.presets[0];
   const [presetId, setPresetId] = useState(first.id);
   const [requestedYear, setRequestedYear] = useState(2027);
+  const baseScheduleId = String(presetsData.rate_schedule.schedule_id);
+  const [scheduleId, setScheduleId] = useState<string>(baseScheduleId);
 
-  const preset = findPreset(presetsData, presetId);
-  const years = useMemo(() => yearsOf(presetsData, preset), [preset]);
+  const activeData =
+    scheduleId === baseScheduleId
+      ? presetsData
+      : (rateSensitivityData.schedules[scheduleId] ?? presetsData);
+  const isCounterfactual = scheduleId !== baseScheduleId;
+
+  const preset = findPreset(activeData, presetId);
+  const years = useMemo(() => yearsOf(activeData, preset), [activeData, preset]);
   const year = years.includes(requestedYear) ? requestedYear : years[0];
   const row = findRow(preset, year);
   const baseline = preset ? findRow(preset, 2025) : undefined;
@@ -115,7 +129,7 @@ export function TimelineCockpit({
     ? formatRelativeChange(fullSpanDelta.deltaCents, fullSpanDelta.baselineCents)
     : null;
   const contrastPresetId = preset.id === "servico-tecnologia" ? "industria-moveis" : "servico-tecnologia";
-  const contrastPreset = findPreset(presetsData, contrastPresetId);
+  const contrastPreset = findPreset(activeData, contrastPresetId);
   const contrast25 = contrastPreset ? findRow(contrastPreset, 2025) : undefined;
   const contrast33 = contrastPreset ? findRow(contrastPreset, 2033) : undefined;
   const contrastDelta = contrast25 && contrast33 ? amountDelta(contrast33, contrast25, "net_cash_payable_brl") : null;
@@ -127,19 +141,30 @@ export function TimelineCockpit({
 
   return (
     <section className={styles.stage} id="simulador" aria-label="Simulador da transição tributária 2025 a 2033">
-      {/* Top bar: CSV first in DOM (visually right via CSS order) + 5 clean sector pills */}
+      {/* Top bar: CSV first in DOM (visually right via CSS order) + XLSX + 5 clean sector pills */}
       <div className={styles.toolbar}>
-        <button
-          type="button"
-          data-testid="export-csv"
-          className={styles.csvButton}
-          onClick={() => downloadCsv(csvFilename(preset), buildPresetCsv(preset, presetsData))}
-        >
-          Exportar CSV
-        </button>
+        <div className={styles.exportGroup}>
+          <button
+            type="button"
+            data-testid="export-csv"
+            className={styles.csvButton}
+            onClick={() => downloadCsv(csvFilename(preset), buildPresetCsv(preset, activeData))}
+          >
+            Exportar CSV
+          </button>
+          <button
+            type="button"
+            data-testid="export-xlsx"
+            className={styles.xlsxButton}
+            title="Baixar planilha XLSX com abas Comparação e Proveniência"
+            onClick={() => downloadXlsx(xlsxFilename(preset), buildPresetXlsx(preset, activeData))}
+          >
+            XLSX
+          </button>
+        </div>
 
         <div className={styles.sectorPills} role="group" aria-label="Escolha uma operação brasileira">
-          {presetsData.presets.map((option) => {
+          {activeData.presets.map((option) => {
             const p25 = findRow(option, 2025);
             const p33 = findRow(option, 2033);
             const d33 = p25 && p33 ? amountDelta(p33, p25, "net_cash_payable_brl") : null;
@@ -173,6 +198,29 @@ export function TimelineCockpit({
               <p className={styles.chartSub}>Clique em qualquer ano para inspecionar o cálculo e a prova legal.</p>
             </div>
             <span className={styles.eraChip}>{era.short}</span>
+          </div>
+
+          <div className={styles.scheduleBar} role="group" aria-label="Sensibilidade da alíquota de referência pós-2026">
+            <span className={styles.scheduleLabel}>Alíquota ref. (pós-2026)</span>
+            <div className={styles.schedulePills}>
+              {SCHEDULE_OPTIONS.map((opt) => {
+                const rawRate = rateSensitivityData.total_reference_rates[opt.id];
+                const rateText = rawRate ? pct(Number(rawRate)) : opt.tag;
+                const active = scheduleId === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    data-testid={`schedule-${opt.id}`}
+                    aria-pressed={active}
+                    className={active ? `${styles.schedBtn} ${styles.schedBtnActive}` : styles.schedBtn}
+                    onClick={() => setScheduleId(opt.id)}
+                  >
+                    <strong>{rateText}</strong> <span>{opt.tag}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className={styles.bars} role="tablist" aria-label="Anos da transição 2025 a 2033">
@@ -314,7 +362,11 @@ export function TimelineCockpit({
 
           <p className={styles.eraNote}>
             {era.body}
-            {estimated ? " Alíquotas pós-2026 são estimativas do motor." : ""}
+            {estimated
+              ? isCounterfactual
+                ? " Cenário contrafactual de sensibilidade do Senado — estimativa, não alíquota fixada em lei."
+                : " Alíquotas pós-2026 são estimativas do motor."
+              : ""}
           </p>
 
           {(cashDiffers ||

@@ -3,6 +3,7 @@ import evidenceJson from "../../public/data/evidence.json";
 import evalScorecardJson from "../../public/data/eval-scorecard.json";
 import duelReplayJson from "../../public/data/duel-replay.json";
 import scenarioVectorsJson from "../../public/data/scenario-vectors.json";
+import rateSensitivityJson from "../../public/data/rate-sensitivity.json";
 import artifactManifestJson from "../../public/data/artifact-manifest.json";
 import type { DuelReplay, EvalScorecard, EvidenceData, PresetsData } from "./types";
 
@@ -11,8 +12,14 @@ export const evidenceData = evidenceJson as unknown as EvidenceData;
 export const evalScorecard = evalScorecardJson as unknown as EvalScorecard;
 export const duelReplay = duelReplayJson as unknown as DuelReplay;
 export const scenarioVectors = scenarioVectorsJson;
+export const rateSensitivityData = rateSensitivityJson as unknown as {
+  note: string;
+  total_reference_rates: Record<string, string>;
+  schedules: Record<string, PresetsData>;
+};
 export const artifactManifest = artifactManifestJson as {
   artifacts: Record<string, { sha256: string }>;
+  supplementary_artifacts?: Record<string, { sha256: string }>;
   generated_at_utc: string;
 };
 

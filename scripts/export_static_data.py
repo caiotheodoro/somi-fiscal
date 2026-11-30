@@ -26,7 +26,11 @@ sys.path.insert(0, str(CONTABENCH / "src"))
 
 from contabench.generators.suite import generate_full_split  # noqa: E402
 from contabench.rules.transition import evaluate_transition  # noqa: E402
-from contabench.schema import OFFICIAL_BASELINE_SCHEDULE  # noqa: E402
+from contabench.schema import (  # noqa: E402
+    COUNTERFACTUAL_SENATE_HIGH,
+    COUNTERFACTUAL_SENATE_LOW,
+    OFFICIAL_BASELINE_SCHEDULE,
+)
 
 
 def dec(obj: Any) -> Any:
@@ -146,13 +150,13 @@ PRESETS = [
 YEARS = list(range(2025, 2034))
 
 
-def export_presets() -> dict[str, Any]:
+def export_presets_for_schedule(schedule: Any) -> dict[str, Any]:
     presets = []
     for preset in PRESETS:
         rows = []
         for year in YEARS:
             answer, proof = evaluate_transition(
-                preset["facts"], date(year, 6, 15), OFFICIAL_BASELINE_SCHEDULE
+                preset["facts"], date(year, 6, 15), schedule
             )
             rows.append(
                 {
@@ -168,9 +172,37 @@ def export_presets() -> dict[str, Any]:
         "schema_version": "1.0.0",
         "generated_by": "scripts/export_static_data.py",
         "engine": engine_metadata(),
-        "rate_schedule": OFFICIAL_BASELINE_SCHEDULE,
+        "rate_schedule": schedule,
         "years": YEARS,
         "presets": presets,
+    }
+
+
+def export_presets() -> dict[str, Any]:
+    return export_presets_for_schedule(OFFICIAL_BASELINE_SCHEDULE)
+
+
+def export_rate_sensitivity() -> dict[str, Any]:
+    return {
+        "schema_version": "1.0.0",
+        "generated_by": "scripts/export_static_data.py",
+        "engine": engine_metadata(),
+        "note": "Counterfactual Senate reference-rate schedules computed offline by contabench; post-2026 rates are sensitivity assumptions, not settled statutory law.",
+        "total_reference_rates": {
+            OFFICIAL_BASELINE_SCHEDULE.schedule_id: str(
+                OFFICIAL_BASELINE_SCHEDULE.cbs_reference_rate + OFFICIAL_BASELINE_SCHEDULE.ibs_total_reference_rate
+            ),
+            COUNTERFACTUAL_SENATE_LOW.schedule_id: str(
+                COUNTERFACTUAL_SENATE_LOW.cbs_reference_rate + COUNTERFACTUAL_SENATE_LOW.ibs_total_reference_rate
+            ),
+            COUNTERFACTUAL_SENATE_HIGH.schedule_id: str(
+                COUNTERFACTUAL_SENATE_HIGH.cbs_reference_rate + COUNTERFACTUAL_SENATE_HIGH.ibs_total_reference_rate
+            ),
+        },
+        "schedules": {
+            COUNTERFACTUAL_SENATE_LOW.schedule_id: export_presets_for_schedule(COUNTERFACTUAL_SENATE_LOW),
+            COUNTERFACTUAL_SENATE_HIGH.schedule_id: export_presets_for_schedule(COUNTERFACTUAL_SENATE_HIGH),
+        },
     }
 
 
@@ -762,13 +794,17 @@ def main() -> None:
     replay, materials = export_replay()
     write_json("duel-replay.json", replay)
     write_json("prompt-materials.json", materials)
+    write_json("rate-sensitivity.json", export_rate_sensitivity())
     write_json("scenario-vectors.json", export_scenario_vectors())
     manifest = {
         "schema_version": "1.0.0",
         "generated_at_utc": subprocess.check_output(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], text=True).strip(),
         "artifacts": {},
         # Reference files that are not part of the first-paint payload; hash-pinned here all the same.
-        "supplementary_artifacts": {"prompt-materials.json": {"sha256": sha256(OUT / "prompt-materials.json")}},
+        "supplementary_artifacts": {
+            "prompt-materials.json": {"sha256": sha256(OUT / "prompt-materials.json")},
+            "rate-sensitivity.json": {"sha256": sha256(OUT / "rate-sensitivity.json")},
+        },
         "vendored_engine": vendored,
     }
     for name in ["presets.json", "evidence.json", "eval-scorecard.json", "duel-replay.json", "scenario-vectors.json"]:

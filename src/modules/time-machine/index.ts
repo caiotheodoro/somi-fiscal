@@ -9,6 +9,7 @@ export { ProofPanel, formatProofValue } from "./ProofPanel";
 export { YearScrubber } from "./YearScrubber";
 export { buildPresetCsv, csvFilename, downloadCsv, escapeCsvCell, CSV_HEADERS } from "./csv";
 export type { CsvDialect, CsvOptions } from "./csv";
+export { buildPresetXlsx, downloadXlsx, xlsxFilename, XLSX_HEADERS, XLSX_MIME } from "./xlsx";
 export { eraHighlights, eraInfoOf, eraKeyOf, rowCitations } from "./eras";
 export type { EraHighlight, EraInfo, EraKey } from "./eras";
 export { formatBrl, formatCentavos, formatRate, formatRelativeChange, fromCentavos, toCentavos } from "./money";

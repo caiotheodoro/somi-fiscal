@@ -10,7 +10,7 @@ Updated state: 2026-11-30 (pre-freeze working integration).
 | Team | **Caio Theodoro & Matheus Theodoro** |
 | Production URL (zero login) | https://somi-fiscal.vercel.app |
 | Primary Repository (web + proofs) | https://github.com/caiotheodoro/somi-fiscal (`Apache-2.0`) |
-| Engine Repository (deterministic math) | https://github.com/caiotheodoro/contabench (`Apache-2.0`, commit `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2`) |
+| Engine Repository (deterministic math) | https://github.com/caiotheodoro/contabench (`PUBLIC`, `Apache-2.0`, commit `00efd98e223757e196ea96254436aa2b0affb2eb`) |
 | Companion Open-Access Paper (outside submitted code) | https://doi.org/10.5281/zenodo.24697525 (*Priced, not passed*, SPED audit study, CC-BY-4.0) |
 | Public Demo Video (PT-BR, ≤ 3 min) | **[INSERIR LINK PÚBLICO DO YOUTUBE ANTES DO ENVIO]** |
 | Post-opening eligibility (Regulamento `§6.1` / `§6.2`) | Autoria integral após a abertura do Hack Brasil em 2026-11-04 21:00 BRT: `contabench` criado em **2026-11-25**, `somi-fiscal` criado em **2026-11-30**. Preprint complementar no Zenodo (primeira versão 2026-11-25, revisão 2026-11-30) citado apenas como pesquisa exploratória independente fora do código submetido. |
@@ -28,10 +28,10 @@ Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e inicia uma transição
 
 O **Somi Fiscal** separa estritamente explicação e cálculo usando um único motor determinístico em `Decimal` (`caiotheodoro/contabench`, Apache-2.0), com zero cálculo tributário no navegador:
 
-1. **Simulador 2025 → 2033 sem login:** cinco operações sintéticas brasileiras, gráfico interativo de nove anos, contraste direto Indústria vs. Serviços, árvore de prova com regra, artigo de lei, fórmula, entradas e saídas, rótulos de cobertura por linha e exportação CSV.
-2. **Prova contra a Receita Federal + Controle Negativo:** `9.897` de `10.000` vetores fuzzed comparados contra a calculadora open-source da Receita (`ReceitaFederal/calculadora-rtc-regime-regular`, DB `V0073`, commit `f1eebd7ce315`) com **0 divergências** a R$ 0,00 em `vBC`, `vIS`, `vCBS`, `vIBS` e `pRedAliq` (`103` recusados por regra de entrada). Um controle negativo (mutando o arredondamento de `half-even` para `half-up`) acusou **11 divergências em 986 casos**, comprovando que a verificação detecta bugs reais.
-3. **Evidência empírica em dois domínios fiscais brasileiros:**
-   - *Reforma Tributária (`contabench` — código submetido):* em execuções reais gravadas piloto (`dev`/`val_cal`, `n = 110`, 3 modelos: `deepseek-v4.1-flash`, `qwen3.8-flash`, `glm-5.3-flash`), mesmo com o texto integral da lei no prompt (`arm1b`), os modelos ainda erram ao centavo (`75,5%` de acerto ao centavo em `dev` para `deepseek-v4.1-flash`, contra `46,4%` sem lei; erros concretos de `+R$ 13.326,61` sem lei em `dev_T6_0007` e `+R$ 939,30` **com** lei em `dev_T6_0000`).
+1. **Simulador 2025 → 2033 sem login:** cinco operações sintéticas brasileiras, gráfico interativo de nove anos, sensibilidade contrafactual de alíquota do Senado (`24,5%`, `26,5%` base e `28,0%` calculadas offline pelo `contabench`), contraste direto Indústria vs. Serviços, árvore de prova com regra, artigo de lei, fórmula, entradas e saídas, rótulos de cobertura por linha e exportação CSV + XLSX determinístico.
+2. **Prova contra a Receita Federal + Controle Negativo + Web Crypto SHA-256:** `9.897` de `10.000` vetores fuzzed comparados contra a calculadora open-source da Receita (`ReceitaFederal/calculadora-rtc-regime-regular`, DB `V0073`, commit `f1eebd7ce315`) com **0 divergências** a R$ 0,00 em `vBC`, `vIS`, `vCBS`, `vIBS` e `pRedAliq` (`103` recusados por regra de entrada). Um controle negativo (mutando o arredondamento de `half-even` para `half-up`) acusou **11 divergências em 986 casos**, e um verificador Web Crypto SHA-256 em 1 clique permite ao avaliador recomputar o hash de todos os `7` arquivos servidos em `/data/` direto no navegador.
+3. **Evidência empírica em dois domínios fiscais brasileiros + Validação Humana:**
+   - *Reforma Tributária (`contabench` — código submetido):* em execuções reais gravadas piloto (`dev`/`val_cal`, `n = 110`, 3 modelos: `deepseek-v4.1-flash`, `qwen3.8-flash`, `glm-5.3-flash`), mesmo com o texto integral da lei no prompt (`arm1b`), os modelos ainda erram ao centavo (`75,5%` de acerto ao centavo em `dev` para `deepseek-v4.1-flash`, contra `46,4%` sem lei; erros concretos de `+R$ 13.326,61` sem lei em `dev_T6_0007` e `+R$ 939,30` **com** lei em `dev_T6_0000`), com barra de decisão humana (`Aprovar referência` / `Escalar para contador`) e registro copiável.
    - *Auditoria SPED (preprint complementar aberto dos autores, `DOI 10.5281/zenodo.24697525`, fora do código submetido):* em mundos sintéticos de ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12, automação determinística superou todos os agentes medidos, e um modelo usado uma única vez como transcritor sem loop para regras determinísticas venceu o agente híbrido em **54 de 54 mundos sem empate** (**0 derrotas**) *(preprint exploratório, não revisado por pares)*.
 4. **Rigor regulatório em Split Payment:** o laboratório de cenários vem desligado por padrão e simula apenas prazo e custo financeiro hipotético sobre a operação selecionada, deixando explícito que o split payment (LC 214/2025, arts. 31–35) depende de ato conjunto do CGIBS e da Receita.
 
@@ -41,28 +41,29 @@ O **Somi Fiscal** separa estritamente explicação e cálculo usando um único m
 
 | Check | Verified Result |
 |---|---|
-| Engine commit (single source of truth) | `caiotheodoro/contabench` @ `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2` (`Apache-2.0`) |
+| Engine commit (single source of truth) | `caiotheodoro/contabench` @ `00efd98e223757e196ea96254436aa2b0affb2eb` (`PUBLIC`, `Apache-2.0`) |
 | Receita Federal reference | `ReceitaFederal/calculadora-rtc-regime-regular` @ `f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073` |
-| TypeScript & static build | PASS (`/` `68.8 kB`, First Load JS `172 kB`) |
+| TypeScript & static build | PASS (`/` `81.9 kB`, First Load JS `185 kB`) |
 | Unit tests | `617` passed across `16` files |
 | End-to-end & WCAG AA contrast suite | `41` passed, `4` intentionally skipped (`10/10` a11y checks passed, `0px` horizontal overflow at `1440px` and `390px`) |
 | Release compliance (`--release --upstream ../contabench`) | PASS — `0` errors (`[single-engine]` `0` errors / `0` warnings; `[provenance]` `0` errors, `0` upstream-license warnings) |
 | Static fallback checks | `14` pass, `2` warnings, `0` failures |
-| Production artifact verification | `python3 submission/verify_hashes.py` → PASS across all `7` artifacts |
+| Production artifact verification | `python3 submission/verify_hashes.py` + live Web Crypto SHA-256 → PASS across all `8` files (`artifact-manifest.json` + `7` data artifacts) |
 
 ---
 
-## Artifact hashes (`contabench@381ad9e3eddd`)
+## Artifact hashes (`contabench@00efd98e2237`)
 
 | Artifact | SHA-256 |
 |---|---|
-| `artifact-manifest.json` | `0d25876ebd71f8862a0b838e2347574a88d2da13064452595ffde8cb304df4b0` |
+| `artifact-manifest.json` | `101966836479814c0a11e6a4ee44bbb60b853a8ad5d96040861befd55439c7f9` |
 | `duel-replay.json` | `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8` |
 | `eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` |
-| `evidence.json` | `0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f` |
-| `presets.json` | `ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765` |
+| `evidence.json` | `97dda6e4ac746e052d962b6b40b396d1e3995616666438153acf21530b5e8e47` |
+| `presets.json` | `29cd71a88463f3f0b92f4a4358e90c0081a2913cc323daab44a43c481baed52f` |
 | `scenario-vectors.json` | `b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97` |
-| `prompt-materials.json` | `354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5` |
+| `prompt-materials.json` | `675d6b3da6ea7f83b6e6050aadf79fc9a1b0733503e95e81020ce790036adc6f` |
+| `rate-sensitivity.json` | `205babdde18fc9d301c44a4275182949864120436c064f54013153c53031393a` |
 
 ---
 

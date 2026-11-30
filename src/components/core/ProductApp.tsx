@@ -48,6 +48,119 @@ function splitTitle(label: string): string {
   return label.split(/\s+[—–]\s+/)[0] ?? label;
 }
 
+type HashCheckRow = {
+  file: string;
+  expected: string;
+  actual: string | null;
+  ok: boolean;
+};
+
+async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
+  const digest = await window.crypto.subtle.digest("SHA-256", buffer);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function ArtifactHashVerifier() {
+  const [state, setState] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [rows, setRows] = useState<HashCheckRow[]>([]);
+  const [errorNote, setErrorNote] = useState<string | null>(null);
+
+  const pinned = useMemo(() => {
+    const map: Array<[string, string]> = [];
+    for (const [name, meta] of Object.entries(artifactManifest.artifacts)) {
+      map.push([name, meta.sha256]);
+    }
+    for (const [name, meta] of Object.entries(artifactManifest.supplementary_artifacts ?? {})) {
+      map.push([name, meta.sha256]);
+    }
+    return map.sort(([a], [b]) => a.localeCompare(b));
+  }, []);
+
+  const runCheck = useCallback(async () => {
+    if (typeof window === "undefined" || !window.crypto?.subtle) {
+      setState("error");
+      setErrorNote("Web Crypto indisponível neste navegador. Use python3 submission/verify_hashes.py no terminal.");
+      return;
+    }
+    setState("running");
+    setErrorNote(null);
+    try {
+      const checked: HashCheckRow[] = [];
+      for (const [file, expected] of pinned) {
+        const res = await fetch(`/data/${file}`, { cache: "no-store" });
+        if (!res.ok) {
+          checked.push({ file, expected, actual: null, ok: false });
+          continue;
+        }
+        const actual = await sha256Hex(await res.arrayBuffer());
+        checked.push({ file, expected, actual, ok: actual === expected });
+      }
+      setRows(checked);
+      setState("done");
+    } catch {
+      setState("error");
+      setErrorNote("Sem conexão para buscar /data/*.json agora. O app segue 100% funcional offline; confira com python3 submission/verify_hashes.py.");
+    }
+  }, [pinned]);
+
+  const passedCount = rows.filter((r) => r.ok).length;
+
+  return (
+    <div className="verify-bar" data-testid="sha256-verifier">
+      <div className="verify-head">
+        <div className="verify-copy">
+          <span className="research-eyebrow">INTEGRIDADE CRIPTOGRÁFICA · WEB CRYPTO SHA-256</span>
+          <p>
+            {state === "done" ? (
+              passedCount === rows.length ? (
+                <strong className="verify-ok">
+                  {passedCount} de {rows.length} artefatos íntegros — SHA-256 recomputado agora no seu navegador.
+                </strong>
+              ) : (
+                <strong className="verify-fail">
+                  {passedCount} de {rows.length} artefatos conferidos com sucesso.
+                </strong>
+              )
+            ) : state === "error" ? (
+              <span>{errorNote}</span>
+            ) : (
+              <span>
+                Confira os {pinned.length} arquivos estáticos servidos em <code>/data/</code> contra o manifesto pinado no build.
+              </span>
+            )}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="button-secondary button-sm"
+          data-testid="verify-sha256-btn"
+          onClick={runCheck}
+          disabled={state === "running"}
+        >
+          {state === "running"
+            ? "Calculando SHA-256..."
+            : state === "done"
+              ? "Reverificar SHA-256"
+              : "Verificar SHA-256 no navegador"}
+        </button>
+      </div>
+      {state === "done" && rows.length > 0 && (
+        <ul className="verify-list" aria-label="Resultado da conferência SHA-256">
+          {rows.map((item) => (
+            <li key={item.file}>
+              <span className={item.ok ? "verify-badge-ok" : "verify-badge-fail"}>{item.ok ? "OK" : "DIF"}</span>
+              <code>{item.file}</code>
+              <span className="hash">{item.actual ? item.actual.slice(0, 16) : "indisponível"}…</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function TelemetryTicker() {
   const r = evidenceData.rfb_receipt;
   const control = (r.negative_control ?? {}) as { discrepancies?: number; n_compared?: number };
@@ -230,6 +343,8 @@ function EvidenceBand() {
             </a>
           </div>
         </article>
+
+        <ArtifactHashVerifier />
 
         <details className="audit-drawer">
           <summary>

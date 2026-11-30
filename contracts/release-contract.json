@@ -3,7 +3,7 @@
   "frozen_at": "2026-11-30T06:55:00-03:00",
   "engine_source": {
     "repo": "caiotheodoro/contabench",
-    "commit": "381ad9e",
+    "commit": "00efd98",
     "rule": "contabench is the only tax engine; generated static artifacts are the production floor"
   },
   "layer0_required": [
