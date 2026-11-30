@@ -1,6 +1,6 @@
 # Final freeze evidence — Somi Fiscal
 
-Frozen at 2026-11-30 07:58 UTC.
+Frozen at 2026-11-30 08:03 UTC.
 
 ## Deployment
 
@@ -9,10 +9,10 @@ Frozen at 2026-11-30 07:58 UTC.
 | Public production URL | https://somi-fiscal.vercel.app |
 | Production access | HTTP 200, zero login |
 | Vercel project | `caiotheodoros-projects/somi-fiscal` |
-| Production deployment | `dpl_5VvaTTxQnrTn9S7T47dEic5nSyzt` |
-| Deployment URL | `https://somi-fiscal-nctoz4b8f-caiotheodoros-projects.vercel.app` |
-| Deployed product commit | `8f17532fe12ff0313687836783f9a4be5b8fa6f9` |
-| GitHub CI on deployed commit | success (`ci` run 46377324748) |
+| Production deployment | `dpl_28ugLHTfu5aTL4Cqb12J8cxgnSDe` |
+| Deployment URL | `https://somi-fiscal-3ohfuhpmp-caiotheodoros-projects.vercel.app` |
+| Deployed product commit | `01c5491d483c0cd045873a33ad36425d4edec622` |
+| GitHub CI on deployed commit | success (`ci` run 46378001773) |
 
 The generated Vercel deployment URL may be protected by Vercel authentication; judges should use only the production alias `https://somi-fiscal.vercel.app`, which is public.
 
@@ -54,4 +54,4 @@ The three skipped browser tests are NF-e upload/security tests. NF-e upload is i
 
 ## Freeze-note commit semantics
 
-This file is documentation-only. The deployed product commit is `8f17532fe12ff0313687836783f9a4be5b8fa6f9`; committing this freeze note does not change product code or generated artifacts.
+This file is documentation-only. The validated product commit is `01c5491d483c0cd045873a33ad36425d4edec622`. Committing this freeze note is documentation-only and does not change product code or generated artifacts; any later Vercel deployment of that documentation commit serves the same application source and generated data artifacts.
