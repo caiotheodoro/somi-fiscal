@@ -108,6 +108,21 @@ export function TimelineCockpit({
   const estimated = usesEstimatedRates(row);
   const rfbBadgeText =
     row.coverage?.cbs_ibs_is_arithmetic || (rfbChecked ? "Método comparado com Receita" : "Fora da conferência RFB");
+  const row2025 = findRow(preset, 2025);
+  const row2033 = findRow(preset, 2033);
+  const fullSpanDelta = row2025 && row2033 ? amountDelta(row2033, row2025, "net_cash_payable_brl") : null;
+  const fullSpanRel = fullSpanDelta
+    ? formatRelativeChange(fullSpanDelta.deltaCents, fullSpanDelta.baselineCents)
+    : null;
+  const contrastPresetId = preset.id === "servico-tecnologia" ? "industria-moveis" : "servico-tecnologia";
+  const contrastPreset = findPreset(presetsData, contrastPresetId);
+  const contrast25 = contrastPreset ? findRow(contrastPreset, 2025) : undefined;
+  const contrast33 = contrastPreset ? findRow(contrastPreset, 2033) : undefined;
+  const contrastDelta = contrast25 && contrast33 ? amountDelta(contrast33, contrast25, "net_cash_payable_brl") : null;
+  const contrastRel = contrastDelta
+    ? formatRelativeChange(contrastDelta.deltaCents, contrastDelta.baselineCents)
+    : null;
+
   const isZeroExport = slices.length === 0;
 
   return (
@@ -188,6 +203,40 @@ export function TimelineCockpit({
                 </button>
               );
             })}
+          </div>
+
+          <div className={styles.horizonStrip} aria-label="Resumo da transição 2025 para 2033">
+            <div>
+              <span>Base 2025</span>
+              <strong>{row2025 ? formatBrl(row2025.answer.net_cash_payable_brl) : "n/d"}</strong>
+            </div>
+            <div>
+              <span>Regime pleno 2033</span>
+              <strong>{row2033 ? formatBrl(row2033.answer.net_cash_payable_brl) : "n/d"}</strong>
+            </div>
+            <div>
+              <span>Choque 2025 a 2033</span>
+              <strong
+                className={
+                  fullSpanDelta && fullSpanDelta.deltaCents > 0
+                    ? styles.horizonUp
+                    : fullSpanDelta && fullSpanDelta.deltaCents < 0
+                      ? styles.horizonDown
+                      : undefined
+                }
+              >
+                {fullSpanRel ?? "Desonerada"}
+              </strong>
+            </div>
+            {contrastPreset && contrastRel && (
+              <button
+                type="button"
+                className={styles.contrastBtn}
+                onClick={() => setPresetId(contrastPresetId)}
+              >
+                Contrastar: {splitPresetLabel(contrastPreset.label).title} ({contrastRel}) →
+              </button>
+            )}
           </div>
 
           {/* Operation parameters neatly underneath the chart */}

@@ -1,56 +1,83 @@
 # Somi Fiscal
 
-Deterministic Brazilian CBS/IBS tax-transition simulator with auditable proofs and recorded model-vs-engine evaluation.
+**Hack Brasil 2026 · Trilha 05 (Pagamentos & Finanças)** — Simulador determinístico da transição tributária brasileira (2025–2033) com prova legal artigo por artigo, paridade verificada contra a calculadora open-source da Receita Federal e duelo gravado modelo vs. motor.
 
-> Em 1º de janeiro de 2027, a CBS passa a ser cobrada e PIS/Cofins são extintos. O Somi Fiscal mostra, ano a ano até 2033, o imposto calculado em cinco operações sintéticas de exemplo. A aritmética CBS/IBS/IS do motor foi comparada com a calculadora open-source da Receita no escopo medido; lacunas de cobertura são explícitas. **Quem calcula é o motor; o modelo é só comparado com ele.**
+> **Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga tributária de cada setor até 2033.** O Somi Fiscal calcula no motor determinístico `contabench`, expõe a árvore de prova com artigos de lei e limites de cobertura na mesma tela, e prova empiricamente por que modelos de linguagem não podem calcular tributo. **A IA explica; quem calcula é o motor.**
 
-Production: https://somi-fiscal.vercel.app
+- **Aplicação em produção (zero login):** https://somi-fiscal.vercel.app
+- **Motor determinístico (Apache-2.0):** `caiotheodoro/contabench` (`381ad9e3eddd`, criado em 2026-11-25)
+- **Preprint complementar (SPED, acesso aberto):** https://doi.org/10.5281/zenodo.24697525
+- **Vídeo de demonstração (PT-BR, ≤ 3 min):** _[adicionar URL pública do YouTube antes do envio final]_
 
-## What it is
+![Somi Fiscal — Simulador 2025–2033](docs/assets/somi-fiscal-preview.png)
 
-- Five synthetic preset operations across 2025–2033, generated offline by `contabench` and rendered as static artifacts.
-- Per-row proof steps, citations, formulas, inputs, outputs and coverage labels.
-- Recorded model-vs-engine replay; no live model call and no fabricated benchmark.
-- Explicit hypothetical Scenario Lab for split-payment cash timing. Split payment is in LC 214/2025 arts. 31–35, but implementation is gradual and depends on a joint CGIBS/Receita act; the product never presents it as a rule in force.
-- CSV export and human-review/sign-off framing.
-- Apache-2.0 codebase with hashed artifact and vendored-engine provenance.
+---
 
-## What it is not
+## Evidência medida (dois domínios fiscais brasileiros)
 
-- Not tax, accounting or legal advice.
-- Not arbitrary-invoice calculation: the production floor is the five presets.
-- Not a live LLM demo: duel examples are recorded runs.
-- Not a claim that the Receita certified individual rows or future rates.
-- Not a full legacy-tax oracle. ICMS/ISS/PIS/Cofins/IPI modelling, credits, Simples, ISS situs/withholding and the art. 348 cash waiver are outside the Receita receipt unless separately labelled.
+Em vez de repetir "IA não faz conta" como slogan, o Somi Fiscal apoia sua arquitetura em evidência medida no código submetido (`contabench` + `somi-fiscal`) e em pesquisa complementar aberta publicada pelos autores:
 
-## Evidence boundary
+| Evidência | Escopo | Medição verificada | Artefato / Fonte |
+|---|---|---|---|
+| **Paridade Receita Federal** | Aritmética CBS/IBS/IS (`vBC`, `vIS`, `vCBS`, `vIBS`, `pRedAliq`), DB `V0073` | **9.897 de 10.000** vetores comparados, **0 divergências** a R$ 0,00 (103 recusados por regra de entrada) | `public/data/evidence.json` (`f1eebd7ce315`) |
+| **Controle negativo** | Mutação intencional de arredondamento (`half-even` → `half-up`) | **11 divergências em 986** vetores comparados (prova que a checagem detecta falhas reais) | `public/data/evidence.json` |
+| **Choque setorial 2025 → 2033** | `Indústria de móveis` vs. `Serviço de tecnologia` (débito bruto sem créditos) | Indústria: R$ 47.483,71 → R$ 26.500,00 (`-44,2%`) · Serviço TI: R$ 13.294,46 → R$ 21.200,00 (`+59,5%`) | `public/data/presets.json` |
+| **Duelo LLM vs. motor (piloto)** | `deepseek-v4.1-flash`, `qwen3.8-flash`, `glm-5.3-flash` em `dev`/`val_cal` (`n = 110`) | Em `dev`: `46,4%` sem lei → `75,5%` com texto integral da lei ao centavo (`88,2%` em ±R$ 0,05 mascara `12,7 p.p.`); erros concretos de `+R$ 13.326,61` sem lei (`dev_T6_0007`) e `+R$ 939,30` **com** lei (`dev_T6_0000`) | `public/data/eval-scorecard.json`, `public/data/duel-replay.json` |
+| **Pesquisa complementar (SPED)** | Preprint aberto *Priced, not passed* (ECD + EFD-Contribuições, Lei 8.218/1991, art. 12) — **fora do código submetido** | Leitor sem loop + regras determinísticas venceu o agente híbrido em **54 de 54** mundos sem empate (**0 derrotas**); agente híbrido saiu mais caro em **45 de 54** mundos *(exploratório, não revisado por pares)* | https://doi.org/10.5281/zenodo.24697525 |
 
-The upstream differential fuzz receipt compared **9,897 of 10,000** generated vectors against Receita Federal's `calculadora-rtc-regime-regular` (`f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073`) with **0 discrepancies** in `vBC`, `vIS`, `vCBS`, `vIBS` and `pRedAliq` at zero tolerance; **103** inputs were rejected by RFB input rules. A negative control using the wrong rounding mode produced **11 discrepancies in 986** compared cases, showing the check can fail.
+---
 
-That receipt validates arithmetic given the supplied rates. It does not validate post-2026 reference rates, legacy taxes, credits, Simples Nacional, ISS situs/withholding, export treatment or the art. 348 cash waiver. The UI repeats these limits next to the evidence.
+## O que o produto entrega
 
-## Verify locally
+1. **Linha do tempo interativa 2025 → 2033 (`#simulador`):** cinco operações sintéticas brasileiras (`Indústria de móveis`, `Bebida açucarada`, `Serviço de tecnologia`, `Alimentos`, `Exportação direta`), gráfico interativo de nove anos, contraste rápido Indústria vs. Serviços, árvore de prova artigo por artigo (`proof_dag`), rótulos explícitos de cobertura por linha e exportação CSV.
+2. **Duelo gravado modelo vs. motor (`#duelo`):** 16 exemplos gravados (com hash SHA-256 e materiais de prompt publicados em `public/data/prompt-materials.json`) comparando resposta sem lei, resposta com texto legal e referência determinística, com card de decisão humana (`Aprovar` / `Escalar para contador`).
+3. **Prova RFB & Scorecard dos 3 modelos (`#evidencia`):** cards de paridade (`9.897 / 10.000`), controle negativo (`11 de 986`), piloto de modelos, card da pesquisa complementar no Zenodo e gaveta de auditoria com recibo completo, lista `not_covered` e tabela dos 3 modelos avaliados.
+4. **Laboratório hipotético de Split Payment (`#cenarios`):** desligado por padrão, conectado à operação e ao ano selecionados; mede apenas prazo e custo financeiro hipotético no caixa, deixando explícito que split payment (LC 214/2025, arts. 31–35) depende de ato conjunto do CGIBS e da Receita.
+
+---
+
+## Verificar localmente (reprodutibilidade)
+
+### 1. Interface, testes, compliance e build estático (`somi-fiscal`)
 
 ```bash
 npm ci
 npm run validate
 npm run test:e2e
+python3 submission/verify_hashes.py
 ```
 
-`npm run validate` runs typecheck, the unit suite, the compliance gates, the static fallback checks and a production static build. `npm run test:e2e` serves the built `out/` directory and runs the Playwright suite against it, so run it after `npm run validate`. If Playwright has no browser installed, point `PLAYWRIGHT_CHROME_PATH` at a local Chrome or Chromium binary.
+`npm run validate` executa verificação de tipos (`tsc --noEmit`), suíte unitária (`vitest`), gates de compliance (`check_forbidden_claims.py`, `check_numbers.py`, `check_single_engine.py`, `check_provenance.py`), checagens de fallback estático e `next build`. `npm run test:e2e` valida jornada de ponta a ponta, caos e contraste WCAG AA contra o `out/` gerado (use `PLAYWRIGHT_CHROME_PATH` para apontar um Chrome/Chromium local). `python3 submission/verify_hashes.py` verifica os 7 artefatos publicados em https://somi-fiscal.vercel.app contra `public/data/artifact-manifest.json`.
 
-Test counts are not repeated here because they change with the suite; the counts recorded at freeze are in `submission/FREEZE.md`. NF-e browser tests are intentionally skipped because that unfinished Layer-1 feature is hidden from production.
+### 2. Motor determinístico (`contabench`)
 
-## Engine and provenance
+```bash
+git clone https://github.com/caiotheodoro/contabench.git
+cd contabench
+make validate
+```
 
-`contabench` is the only tax engine. The generated artifacts pin `caiotheodoro/contabench` commit `9a708df74f5916ffdaad70efc75fec8c1f17c503`; three source files are vendored verbatim under `engine/contabench_vendored/` for audit reference. The upstream repository is currently private and has no LICENSE at the pinned commit, so those files are a non-runnable reference in this repository; redistribution permission and hashes are documented in `PROVENANCE.md`.
+`make validate` roda offline `ruff`, `pytest`, `leak-probe`, `diff-fuzz-offline`, `privacy-gate` e `check-no-tbd` sem chaves de API.
 
-Generated artifact hashes are in `public/data/artifact-manifest.json`. See `PROVENANCE.md` for the complete evidence inventory and verification command.
+---
 
-## Demo video script
+## Motor, proveniência e elegibilidade (Regulamento Hack Brasil)
 
-`docs/video/final-demo-script.md` is the only current script. `docs/video/script-a.md`, `script-b.md`, `script-c.md` and `storyboard.md` are superseded exploratory drafts; each file says why and where its full text is kept in git history.
+- **Autoria pós-abertura:** ambos os repositórios submetidos foram criados após a abertura do Hack Brasil 2026 (2026-11-04 21:00 BRT): `caiotheodoro/contabench` em **2026-11-25** e `caiotheodoro/somi-fiscal` em **2026-11-30**.
+- **Motor único:** `contabench` (`381ad9e3edddf52f209a601eeb0f5e05b8ed5da2`, Apache-2.0) é o único motor tributário. O navegador não recalcula imposto estatutário em TypeScript. Três arquivos do motor são espelhados em `engine/contabench_vendored/` e conferidos por SHA-256 em `PROVENANCE.md` e `public/data/artifact-manifest.json`.
+- **Pesquisa complementar:** o preprint aberto no Zenodo (`10.5281/zenodo.24697525`, primeira versão 2026-11-25, revisão 2026-11-30) investiga auditoria SPED (ECD/EFD) em estudo independente e **não** faz parte do código submetido nem é necessário para executar ou auditar o Somi Fiscal.
 
-## License
+---
 
-Apache-2.0. See `LICENSE` and `PROVENANCE.md`.
+## Limites explícitos e fronteira de evidência
+
+- **Não é parecer fiscal, contábil ou jurídico:** simulação com cinco operações sintéticas para empresas no Lucro Real/Presumido; **Simples Nacional não é coberto**.
+- **Alíquotas pós-2026 são estimativas do motor:** a rampa IBS 2029–2032 e as alíquotas de Imposto Seletivo dos presets são premissas de simulação, não alíquotas fixadas em lei.
+- **Escopo do recibo da Receita:** valida aritmética CBS/IBS/IS dadas as alíquotas de entrada; **não** valida tributos legados (ICMS/ISS/PIS/Cofins/IPI), créditos (arts. 47 e 57), Simples Nacional, situs/retenção de ISS, exportação ou dispensa do art. 348.
+- **Duelo gravado e piloto:** não chama modelo ao vivo; scorecard refere-se exclusivamente aos splits `dev` e `val_cal` (`test_frozen` intocado) e não é benchmark confirmatório.
+- **Upload de NF-e:** permanece oculto em produção porque não há caminho de motor para notas arbitrárias nesta entrega.
+- **Roteiro de vídeo:** `docs/video/final-demo-script.md` é o único roteiro vigente.
+
+## Licença
+
+Apache-2.0 (`LICENSE`). Consulte `PROVENANCE.md` para o inventário completo de hashes e licenças.

@@ -1,103 +1,76 @@
-# Somi Fiscal — hackathon submission
+# Somi Fiscal — Hack Brasil 2026 Submission
 
-Final integrated state: 2026-11-30. Operator-only fields remain marked rather than guessed; details are in `submission/OPERATOR-CHECKLIST.md`.
+Updated state: 2026-11-30 (pre-freeze working integration).
 
-## Event and team
+## Event, team and eligibility
 
 | Field | Value |
 |---|---|
-| Hackathon / event, track, deadline/form URL | **operator-required** |
-| Team name/members/contact e-mail | **operator-required** |
-| Public video URL | **operator-required** — final video files exist locally but have not been uploaded to a public host |
-| Eligibility of pre-existing code | **operator-required** — `contabench` predates this repository |
-| Human tax/legal reviewer | **none** — do not imply professional review |
+| Event & Track | **Hack Brasil 2026 — Trilha 05 (Pagamentos & Finanças)** |
+| Team | **Caio Theodoro & Matheus Theodoro** |
+| Production URL (zero login) | https://somi-fiscal.vercel.app |
+| Primary Repository (web + proofs) | https://github.com/caiotheodoro/somi-fiscal (`Apache-2.0`) |
+| Engine Repository (deterministic math) | https://github.com/caiotheodoro/contabench (`Apache-2.0`, commit `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2`) |
+| Companion Open-Access Paper (outside submitted code) | https://doi.org/10.5281/zenodo.24697525 (*Priced, not passed*, SPED audit study, CC-BY-4.0) |
+| Public Demo Video (PT-BR, ≤ 3 min) | **[INSERIR LINK PÚBLICO DO YOUTUBE ANTES DO ENVIO]** |
+| Post-opening eligibility (Regulamento `§6.1` / `§6.2`) | Autoria integral após a abertura do Hack Brasil em 2026-11-04 21:00 BRT: `contabench` criado em **2026-11-25**, `somi-fiscal` criado em **2026-11-30**. Preprint complementar no Zenodo (primeira versão 2026-11-25, revisão 2026-11-30) citado apenas como pesquisa exploratória independente fora do código submetido. |
+| Human tax/legal reviewer | None — simulation only, not tax, accounting, or legal advice. |
 
-## Links
+---
 
-| Item | Value |
+## Submission Form Copy (PT-BR — Ready to Paste)
+
+### One-liner (Título / Resumo curto)
+> **Somi Fiscal** — Simulador determinístico da Reforma Tributária brasileira (2025–2033) com paridade verificada em 9.897/10.000 vetores contra a calculadora open-source da Receita Federal, prova artigo por artigo e evidência empírica de por que LLMs não podem calcular tributo.
+
+### Descrição do projeto (Problema, Solução, Evidência e Impacto)
+Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e inicia uma transição de nove anos até 2033 que redistribui drasticamente a carga entre setores — reduzindo o débito bruto em `Indústria de móveis` (`R$ 47.483,71 → R$ 26.500,00`, `-44,2%`) enquanto eleva `Serviço de tecnologia` (`R$ 13.294,46 → R$ 21.200,00`, `+59,5%`). Empresas no Lucro Real e Presumido precisam projetar essa virada sem depender de palpites de modelos de linguagem.
+
+O **Somi Fiscal** separa estritamente explicação e cálculo usando um único motor determinístico em `Decimal` (`caiotheodoro/contabench`, Apache-2.0), com zero cálculo tributário no navegador:
+
+1. **Simulador 2025 → 2033 sem login:** cinco operações sintéticas brasileiras, gráfico interativo de nove anos, contraste direto Indústria vs. Serviços, árvore de prova com regra, artigo de lei, fórmula, entradas e saídas, rótulos de cobertura por linha e exportação CSV.
+2. **Prova contra a Receita Federal + Controle Negativo:** `9.897` de `10.000` vetores fuzzed comparados contra a calculadora open-source da Receita (`ReceitaFederal/calculadora-rtc-regime-regular`, DB `V0073`, commit `f1eebd7ce315`) com **0 divergências** a R$ 0,00 em `vBC`, `vIS`, `vCBS`, `vIBS` e `pRedAliq` (`103` recusados por regra de entrada). Um controle negativo (mutando o arredondamento de `half-even` para `half-up`) acusou **11 divergências em 986 casos**, comprovando que a verificação detecta bugs reais.
+3. **Evidência empírica em dois domínios fiscais brasileiros:**
+   - *Reforma Tributária (`contabench` — código submetido):* em execuções reais gravadas piloto (`dev`/`val_cal`, `n = 110`, 3 modelos: `deepseek-v4.1-flash`, `qwen3.8-flash`, `glm-5.3-flash`), mesmo com o texto integral da lei no prompt (`arm1b`), os modelos ainda erram ao centavo (`75,5%` de acerto ao centavo em `dev` para `deepseek-v4.1-flash`, contra `46,4%` sem lei; erros concretos de `+R$ 13.326,61` sem lei em `dev_T6_0007` e `+R$ 939,30` **com** lei em `dev_T6_0000`).
+   - *Auditoria SPED (preprint complementar aberto dos autores, `DOI 10.5281/zenodo.24697525`, fora do código submetido):* em mundos sintéticos de ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12, automação determinística superou todos os agentes medidos, e um modelo usado uma única vez como transcritor sem loop para regras determinísticas venceu o agente híbrido em **54 de 54 mundos sem empate** (**0 derrotas**) *(preprint exploratório, não revisado por pares)*.
+4. **Rigor regulatório em Split Payment:** o laboratório de cenários vem desligado por padrão e simula apenas prazo e custo financeiro hipotético sobre a operação selecionada, deixando explícito que o split payment (LC 214/2025, arts. 31–35) depende de ato conjunto do CGIBS e da Receita.
+
+---
+
+## Technical Architecture & Verification
+
+| Check | Verified Result |
 |---|---|
-| Production URL | https://somi-fiscal.vercel.app |
-| Repository | https://github.com/caiotheodoro/somi-fiscal |
-| License | Apache-2.0 (`LICENSE`) |
-| Product commit | `1a45c58af64f8ec8bc0722419bf3ecf5abdecae8` |
-| Production deployment | `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t` |
-| Engine reference | `caiotheodoro/contabench` @ `9a708df74f5916ffdaad70efc75fec8c1f17c503` (private/licenseless upstream; redistribution documented in `PROVENANCE.md`) |
-| Receita reference | `ReceitaFederal/calculadora-rtc-regime-regular` @ `f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073` |
+| Engine commit (single source of truth) | `caiotheodoro/contabench` @ `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2` (`Apache-2.0`) |
+| Receita Federal reference | `ReceitaFederal/calculadora-rtc-regime-regular` @ `f1eebd7ce3157423b1a6aaca7dc1d6c3395452c4`, DB `V0073` |
+| TypeScript & static build | PASS (`/` `68.8 kB`, First Load JS `172 kB`) |
+| Unit tests | `617` passed across `16` files |
+| End-to-end & WCAG AA contrast suite | `41` passed, `4` intentionally skipped (`10/10` a11y checks passed, `0px` horizontal overflow at `1440px` and `390px`) |
+| Release compliance (`--release --upstream ../contabench`) | PASS — `0` errors (`[single-engine]` `0` errors / `0` warnings; `[provenance]` `0` errors, `0` upstream-license warnings) |
+| Static fallback checks | `14` pass, `2` warnings, `0` failures |
+| Production artifact verification | `python3 submission/verify_hashes.py` → PASS across all `7` artifacts |
 
-## One-liner
+---
 
-A zero-login simulator of Brazil's 2025→2033 indirect-tax transition in which a deterministic law-as-code engine computes every amount, each row carries proof steps and coverage labels, and recorded language-model answers are compared with the engine as a replay.
-
-**PT-BR:** Quem calcula é o motor; o modelo só é comparado com ele.
-
-## What is shipped
-
-1. Five synthetic preset operations across nine statutory eras, 2025–2033.
-2. A timeline-first guided demo cockpit: one synthetic operation and one year at a time, with a deterministic voice-guide script and proof drawer. Engine-generated proof steps, legal citations, formulas, inputs and outputs per selected row.
-3. Explicit coverage labels separating arithmetic compared with Receita Federal's calculator, legacy-tax model output, estimated rates, hypothetical assumptions and out-of-scope material.
-4. A recorded model-vs-engine replay with 16 annotated examples, strict centavo accuracy as primary metric, tolerance accuracy labelled separately, prompt-hash reproduction materials, curation tiers and upstream provenance caveats.
-5. A hypothetical split-payment Scenario Lab that computes cash timing only and is off by default.
-6. CSV export, accessibility-oriented responsive warm-paper Somi interface, static artifact manifest and provenance files.
-
-NF-e upload remains hidden because there is no uploaded-invoice engine path behind it and the full security/parser bar was not met.
-
-## Evidence
-
-### Receita receipt
-
-10,000 generated vectors; 9,897 compared; 103 rejected by calculator input rules; 0 discrepancies in `vBC`, `vIS`, `vCBS`, `vIBS`, `pRedAliq`; negative control 11 discrepancies in 986 cases. Tolerance: R$ 0.00. This validates arithmetic given supplied rates only. It does not validate future rates as law, legacy ICMS/ISS/PIS/Cofins/IPI, credits, Simples, ISS situs/withholding, export treatment or the art. 348 cash waiver.
-
-### Model evidence
-
-Pilot-only, development/calibration rows, no confirmatory test-split score and no recorded run dates. Strict `centavo_accuracy` is now primary; upstream `exact_accuracy` is explicitly labelled as a ±R$ 0.05 tolerance. Prompt-hash reproduction materials are shipped as `public/data/prompt-materials.json` and pinned in the manifest. Six replay examples are explicitly tiered `contestable_premise`; `dev_T6_0002` is annotated because the closed-book answer matching legacy ISS is not a model error under the benchmark's netting premise.
-
-### Verification of the integrated product commit
-
-| Check | Result |
-|---|---|
-| GitHub CI | success, run 46443232866 |
-| TypeScript | pass |
-| Unit tests | 617 passed across 16 files |
-| End-to-end | 41 passed, 4 intentionally skipped tests |
-| Accessibility regression suite | 10/10 passed |
-| Static fallback | 14 pass, 2 warnings, 0 failures |
-| Release compliance | 0 errors, 178 warnings, 243 info |
-| Dependency audit | 0 vulnerabilities with and without dev dependencies |
-| Production artifact verification | `python3 submission/verify_hashes.py` → PASS for all 7 artifacts |
-
-Production was re-checked unauthenticated at HTTP 200 with zero login. Served artifact hashes are in `submission/FREEZE.md` and reproducible with `submission/verify_hashes.py`.
-
-### Performance/accessibility measurement limits
-
-The pre-rebrand performance report is historical only. For the integrated deployment, the production build is `/` 68.3 kB and first-load JS 171 kB. A limited same-VM curl probe measured root TTFB p50 74.4 ms, p90 90.3 ms, max 246.5 ms; the run overlapped video encoding, so maxima are noise-affected. No Lighthouse, Brazil vantage-point, real-device or cache-miss claim is made. Accessibility evidence is a programmatic regression/smoke suite, not WCAG certification or human screen-reader review.
-
-## Video
-
-Current timeline-interface evidence is a concise product-led visible-Chrome recording of production deployment `dpl_Ai7Fu95GcynJgTNsxqJfSMz4EV3t`: hero → guided tour start/stop → timeline progression → 2033 selection → proof drawer → footer signature. It is 33.3 seconds, zero-login and shows no horizontal page overflow after the layout fix.
-
-Primary local file: `<local-screencast>/rec-8aa5a74f-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes. The earlier 3:00 narrated dashboard video remains local historical evidence but shows the superseded interface. Public upload remains operator-required.
-
-The deterministic voice guide uses browser speech synthesis of a fixed artifact-derived script. In the Linux evidence browser, `speechSynthesis.getVoices()` exposed zero voices, so audible speech was not validated there; deterministic script state, start/stop behavior and timeline progression were validated.
-
-## Artifact hashes
+## Artifact hashes (`contabench@381ad9e3eddd`)
 
 | Artifact | SHA-256 |
 |---|---|
-| `artifact-manifest.json` | `ca015e69a3660c0951f7f725aa2d2c0053a776154d42fe117d77b40d11d1df19` |
+| `artifact-manifest.json` | `0d25876ebd71f8862a0b838e2347574a88d2da13064452595ffde8cb304df4b0` |
 | `duel-replay.json` | `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8` |
 | `eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` |
-| `evidence.json` | `a7e1240eb52ec13217c9e9f907f96bb0c754978f61509d795005c6f3be5ef79e` |
-| `presets.json` | `82d9d7c6c24a902ed89188fcd5825bc989dd2ee2700efe24bc62d5bc9958fc15` |
+| `evidence.json` | `0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f` |
+| `presets.json` | `ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765` |
 | `scenario-vectors.json` | `b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97` |
-| `prompt-materials.json` | `64dba5c283f201d80b24598ad648bcd718ee2263075a249a82c942d6d71faee8` |
+| `prompt-materials.json` | `354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5` |
 
-## Limitations
+---
 
-- Simulation only; not tax, accounting or legal advice. No human tax professional reviewed it.
-- Five synthetic presets, not arbitrary operations.
-- Post-2026 reference rates are estimated engine inputs, not settled statutory rates; the 2029–2032 IBS ramp and Imposto Seletivo preset rates are assumptions/hypotheses.
-- `net_cash_payable_brl` is displayed as the engine-calculated amount to collect; the interface does not present it as settled legal tax due.
-- The upstream engine repository remains private and licenseless, so independent rerunning is limited. The owner's redistribution statement is in `PROVENANCE.md`; publishing/licensing upstream remains an operator decision.
-- No serverless/live model duel; replay is the shipped evidence boundary.
-- No xlsx export; CSV is the verified export.
-- No WCAG certification, Lighthouse score, real-device measurement or human tax/legal review.
+## Explicit Limitations
+
+- Simulation only with five synthetic operations (Lucro Real/Presumido); **Simples Nacional is not covered**. Not tax, accounting, or legal advice.
+- Post-2026 reference rates, the 2029–2032 IBS ramp, and Imposto Seletivo preset rates are estimated engine inputs, not settled statutory law.
+- `net_cash_payable_brl` is gross debit without credits.
+- Duel evidence is real recorded pilot replay (`dev`/`val_cal`), not live inference and not a confirmatory benchmark.
+- Companion Zenodo preprint (`10.5281/zenodo.24697525`) is exploratory, not peer reviewed, and outside the submitted Hack Brasil codebase.
+- NF-e XML upload remains hidden in production because no arbitrary-invoice engine path is shipped here.

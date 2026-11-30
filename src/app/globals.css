@@ -337,6 +337,69 @@ h1 {
   color: rgba(255, 255, 255, 0.78);
 }
 
+/* Companion Zenodo research strip inside Evidence band */
+.research-card {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) auto;
+  gap: 20px 28px;
+  align-items: center;
+  padding: 24px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--hair);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+}
+.research-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.research-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
+.research-copy h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.research-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  max-width: 74ch;
+}
+.research-aside {
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+.research-stat {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.research-stat strong {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.research-stat span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
 /* Clean expandable audit drawers (100% evidence on demand, zero visual slop) */
 .audit-drawer {
   margin-top: 16px;
@@ -439,8 +502,9 @@ pre.raw { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); back
 .footer p { margin: 0; overflow-wrap: anywhere; }
 
 @media (max-width: 960px) {
-  .bento-3, .split-2 { grid-template-columns: minmax(0, 1fr); }
+  .bento-3, .split-2, .research-card { grid-template-columns: minmax(0, 1fr); }
   .bento-card { min-height: 0; }
+  .research-aside, .research-stat { justify-items: start; }
 }
 
 @media (max-width: 720px) {

@@ -205,6 +205,32 @@ function EvidenceBand() {
           </article>
         </div>
 
+        <article className="research-card" aria-label="Pesquisa complementar publicada no Zenodo">
+          <div className="research-copy">
+            <span className="research-eyebrow">PESQUISA COMPLEMENTAR · PREPRINT ABERTO NO ZENODO</span>
+            <h3>
+              Mesma tese medida em auditoria SPED: leitor sem loop + regras venceu o agente híbrido em 54 de 54 mundos.
+            </h3>
+            <p>
+              No preprint complementar publicado pelos autores (<em>Priced, not passed</em>, ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12), automação determinística superou todos os agentes medidos; o agente híbrido saiu mais caro em 45 de 54 mundos sem empate, enquanto o modelo usado uma única vez como transcritor para regras determinísticas teve 0 derrotas. Preprint exploratório, não revisado por pares e fora do escopo do código submetido.
+            </p>
+          </div>
+          <div className="research-aside">
+            <div className="research-stat">
+              <strong>54 / 54</strong>
+              <span>mundos sem empate (0 derrotas)</span>
+            </div>
+            <a
+              className="button-secondary button-sm"
+              href="https://doi.org/10.5281/zenodo.24697525"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ler preprint (Zenodo) ↗
+            </a>
+          </div>
+        </article>
+
         <details className="audit-drawer">
           <summary>
             Abrir recibo completo da Receita, scorecard dos 3 modelos avaliados e limites de cobertura
@@ -403,6 +429,10 @@ export default function ProductApp() {
               Motor <code>contabench</code> commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span> ·{" "}
               <a href="/data/artifact-manifest.json">
                 <code>public/data/artifact-manifest.json</code>
+              </a>{" "}
+              ·{" "}
+              <a href="https://doi.org/10.5281/zenodo.24697525" target="_blank" rel="noopener noreferrer">
+                Preprint Zenodo (SPED)
               </a>
             </p>
           </div>

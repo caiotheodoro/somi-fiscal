@@ -1,67 +1,63 @@
-# Final demo script — Somi Fiscal
+# Final demo script — Somi Fiscal (2:40 PT-BR, voz humana)
 
-Target length: 2:30–3:00. Language: Portuguese. Record only against https://somi-fiscal.vercel.app after the production freeze. This supersedes exploratory variants A/B/C, which were written before the UI existed and retain stale wording.
+Target length: **2:40** (margem segura abaixo do limite de 3:00 do regulamento).  
+Language: **Português (voz humana — sem narração sintética)**.  
+Capture target: **https://somi-fiscal.vercel.app** em 1080p60, janela limpa sem login, barra de endereço visível.
 
-## Required framing
+## Regras de rigor (zero claims proibidos)
 
-- Say “aritmética CBS/IBS/IS do motor comparada com a calculadora open-source da Receita”; never say Receita certified individual rows.
-- Say “débito bruto sem créditos”, not net tax burden or net liability.
-- Say rates after 2026 are estimated engine inputs, not settled law.
-- Say the duel is a recorded replay, not live inference.
-- Say split payment is hypothetical and depends on a joint CGIBS/Receita act.
-- Do not mention countdowns, payment interception as fact, per-invoice penalties, or “every centavo verified”.
+- Dizer **"calculadora open-source da Receita Federal"** (nunca insinuar certificação da Receita por linha).
+- Dizer **"débito bruto sem créditos"** para `net_cash_payable_brl`.
+- Dizer que alíquotas pós-2026 são **estimativas do motor**, não alíquotas fixadas em lei.
+- Dizer que o duelo reproduz **execuções reais gravadas** (piloto em `dev`/`val_cal`, não benchmark confirmatório).
+- Ao citar o preprint do Zenodo (`DOI 10.5281/zenodo.24697525`), deixar explícito: **pesquisa complementar exploratória, não revisada por pares, fora do código submetido**.
+- Nunca falar em multas por nota, retenção automática obrigatória em janeiro ou "cada centavo verificado" sem escopo.
 
-## Script
+---
 
-### 0:00–0:12 — Opening
+## Roteiro cena a cena
 
-**Screen:** production home page, zero login, hero visible.
+### 0:00–0:15 — Abertura e tese
+**Tela:** Home em https://somi-fiscal.vercel.app (zero login). Hero visível: *"O imposto muda todo ano. A conta não pode chutar."* + gráfico 2025–2033 já aberto abaixo da dobra.
 
-**Narration:**
-> A reforma tributária muda a resposta da mesma operação ano a ano até 2033. O Somi Fiscal mostra essa transição com uma regra simples: quem calcula é o motor; o modelo de linguagem é só comparado com ele.
+> Em 1º de janeiro de 2027, PIS e Cofins acabam e a CBS entra no caixa das empresas brasileiras — abrindo uma transição tributária de nove anos até 2033. Nenhuma empresa pode confiar a própria nota fiscal a um palpite de IA. O Somi Fiscal calcula no motor determinístico `contabench` e prova, em dados reais, por que isso importa.
 
-### 0:12–0:38 — Time machine
+### 0:15–0:52 — Choque setorial 2025 → 2033 (Indústria vs. Serviços)
+**Tela:** No `#simulador` (`Indústria de móveis`), clicar nas barras `2025` (`R$ 47.483,71`), `2026` (destacado `R$ 48.483,71`, a recolher `R$ 47.483,71`), `2027` (`R$ 30.751,22`) e `2033` (`R$ 26.500,00`). Em seguida, clicar no botão **`Contrastar: Serviço de tecnologia (+59,5%) →`** abaixo do gráfico e alternar `2025` (`R$ 13.294,46`) → `2033` (`R$ 21.200,00`).
 
-**Screen:** select `Indústria de móveis — venda B2B`; sweep 2025, 2026, 2027, 2029 and 2033. Keep values legible.
+> Sem login, na aplicação em produção, percorremos cinco operações sintéticas de 2025 a 2033. Numa venda B2B da indústria de móveis de cem mil reais, o débito bruto sem créditos sai de R$ 47.483,71 em 2025; em 2026, CBS e IBS de teste aparecem destacados com o caixa preservado na dispensa do artigo 348; em 2027 cai para R$ 30.751,22 e chega a R$ 26.500,00 em 2033 — queda de `44,2%`. Com um clique, contrastamos serviço de tecnologia: o mesmo calendário leva o débito bruto de R$ 13.294,46 para R$ 21.200,00 — alta de `59,5%`. Todos os valores pós-2026 usam alíquotas de referência estimadas do motor, sinalizadas na tela.
 
-**Narration:**
-> Sem login, escolhemos uma operação sintética de cem mil reais antes dos tributos. Em 2025, o débito bruto é R$ 47.483,71. Em 2026, CBS e IBS aparecem destacados, mas o caixa do ano de teste permanece R$ 47.483,71 no cenário do motor. Em 2027, PIS e Cofins saem e o débito bruto passa a R$ 30.751,22. Em 2033, restam CBS e IBS estimados: R$ 26.500,00. Esses valores futuros usam alíquotas de referência estimadas, não alíquotas fixadas em lei.
+### 0:52–1:12 — Árvore de prova e cobertura
+**Tela:** Voltar para `Indústria de móveis`, clicar em `2027` (`R$ 30.751,22`) e abrir **`Ver prova e artigos de lei`**. Mostrar os nós `LC87_ART13_ICMS_POR_DENTRO` (`R$ 21.951,22`) e `LC214_2027_CBS_FULL_PIS_EXTINCT` (CBS `R$ 8.700,00`, IBS `R$ 100,00`) e o badge `Método comparado com Receita`.
 
-### 0:38–1:00 — Proof and limits
+> Cada cálculo vem com sua árvore de prova: regra, artigo de lei, fórmula, entradas e saída — aqui em 2027, ICMS por dentro pela LC 87 e CBS plena pela LC 214 somam exatamente os R$ 30.751,22 do motor. E cada linha declara abertamente o que foi conferido com a Receita e o que é modelo próprio ou estimativa.
 
-**Screen:** open proof panel on 2025 or 2027. Scroll citations, formulas and coverage chips. Show the proof-coverage note.
+### 1:12–1:48 — Duelo gravado: por que LLMs erram mesmo com a lei no prompt
+**Tela:** Rolar até `#duelo`. Caso padrão **`dev_T6_0007`** (2027): destacar Motor (`R$ 107.303,47`), Sem lei (`+R$ 13.326,61`) e Com texto integral da lei (`+R$ 0,01`, dentro de `±R$ 0,05` mas errado ao centavo). Clicar em **`dev_T6_0000`** (2026): mostrar erro de `+R$ 939,30` **mesmo com a lei vigente de 2026**.
 
-**Narration:**
-> Cada linha mostra os passos de prova que o motor produziu: regra, citação, fórmula, entradas e saída. Quando há lacuna, a interface diz isso. Em 2025 e 2026, por exemplo, parte do IPI aparece no total do motor sem um nó específico no DAG. O rótulo de cobertura também separa o que foi comparado com a Receita, o que é modelo próprio e o que está fora da conferência.
+> Para ser 100% reproduzível — sem teatro de live demo — o duelo reproduz execuções reais gravadas com hash SHA-256 e prompt publicado. Neste caso de 2027, o motor apura R$ 107.303,47. Sem a lei, o modelo erra por R$ 13.326,61; com a lei inteira no prompt, ainda erra por um centavo — erro que uma tolerância frouxa de cinco centavos esconderia. Já em 2026, sob lei vigente, erra por R$ 939,30 mesmo recebendo o texto legal. No piloto em `dev`, o acerto ao centavo sobe de `46,4%` para `75,5%` com a lei — quase um em quatro casos ainda falha ao centavo.
 
-### 1:00–1:30 — Receita evidence
+### 1:48–2:18 — Paridade Receita Federal + Controle Negativo + Preprint Zenodo (SPED)
+**Tela:** Rolar até `#evidencia`. Mostrar os 3 cards Bento (`9.897 / 10.000`, `11 de 986`, `75,4% vs 46,4%`) e o card **`PESQUISA COMPLEMENTAR · PREPRINT ABERTO NO ZENODO`** (`54 / 54 mundos sem empate`). Abrir rapidamente a gaveta de auditoria mostrando os 3 modelos avaliados e a lista `O que fica fora do recibo`.
 
-**Screen:** evidence section; scroll receipt counts and not-covered list.
+> Nossa prova tem três camadas. Primeiro: `9.897` de `10.000` vetores comparados contra a calculadora open-source da Receita Federal na base `V0073`, com zero divergências a R$ 0,00 em `vBC`, `vIS`, `vCBS`, `vIBS` e `pRedAliq` — e com os limites fora do recibo declarados na mesma tela. Segundo: um controle negativo trocando o arredondamento para `half-up` acusou 11 falhas em 986 casos, provando que o teste falha quando a conta está errada. E terceiro: no preprint complementar aberto que publicamos hoje no Zenodo sobre auditoria SPED — fora do código submetido, exploratório e não revisado por pares — um modelo usado uma única vez como leitor para regras determinísticas venceu o agente híbrido em 54 de 54 mundos, com zero derrotas.
 
-**Narration:**
-> A evidência externa é estreita e declarada. Dez mil vetores foram gerados; a calculadora da Receita aceitou 9.897. Nos campos vBC, vIS, vCBS, vIBS e pRedAliq, com tolerância zero, houve zero discrepâncias. Um controle negativo com arredondamento errado produziu 11 discrepâncias em 986 casos — a verificação consegue falhar. O recibo não cobre tributos legados, créditos, Simples, situs do ISS, nem a correção das alíquotas futuras.
+### 2:18–2:32 — Rigor regulatório em Split Payment
+**Tela:** Rolar até `#cenarios`. Mostrar o laboratório desligado por padrão, ligar rapidamente para mostrar o impacto hipotético no caixa da operação ativa e apontar o aviso da LC 214/2025 arts. 31–35.
 
-### 1:30–2:05 — Recorded model duel
+> Split payment está previsto nos artigos 31 a 35 da LC 214, mas depende de ato conjunto do CGIBS e da Receita. Por isso o laboratório vem desligado por padrão e mede, como hipótese, o efeito de prazo no caixa sem tocar no imposto apurado.
 
-**Screen:** duel section; show model answer, statute-conditioned answer and engine reference. Emphasize recorded replay badge and error in reais.
+### 2:32–2:42 — Fechamento
+**Tela:** Clicar rapidamente em `Exportar CSV` (mostrando o download) e encerrar no rodapé com `contabench` commit + `artifact-manifest.json` + link do preprint Zenodo.
 
-**Narration:**
-> O duelo não chama modelo ao vivo. Ele mostra execuções reais gravadas. A mesma tarefa aparece em duas condições: sem a lei e com o texto legal fornecido. Ao lado, a referência determinística do motor e o erro em reais. O scorecard é piloto, somente em splits de desenvolvimento e calibração; não é apresentado como benchmark confirmatório.
+> Tudo roda sem login, em código Apache-2.0 auditável com exportação CSV para conferência humana — simulação sintética, não parecer fiscal ou jurídico. Porque na reforma tributária, o imposto muda ano a ano. A prova precisa continuar.
 
-### 2:05–2:25 — Hypothetical Scenario Lab
+---
 
-**Screen:** open Scenario Lab collapsed/off state; show hypothetical warning. Do not present as rule in force.
+## Hashes dos artefatos usados (`contabench@381ad9e3eddd`)
 
-**Narration:**
-> O laboratório de cenários é apenas hipotético. Split payment está nos artigos 31 a 35 da Lei Complementar 214, mas depende de implementação gradual e de ato conjunto do CGIBS e da Receita. Aqui, ele só calcula efeito de caixa e tempo sob parâmetros escolhidos pelo usuário.
-
-### 2:25–2:45 — Close
-
-**Screen:** export CSV, human sign-off card, footer/provenance link.
-
-**Narration:**
-> O resultado pode ser exportado para conferência humana. Não é parecer fiscal, contábil ou jurídico. A proposta é tornar visível a diferença entre cálculo determinístico, evidência externa, estimativa e hipótese — ano por ano, com os limites na tela.
-
-## Exact artifact values used
-
-All values above are in `public/data/presets.json` for `industria-moveis` and were current at artifact hash `82d9d7c6c24a902ed89188fcd5825bc989dd2ee2700efe24bc62d5bc9958fc15`. The evidence numbers are in `public/data/evidence.json` at hash `a7e1240eb52ec13217c9e9f907f96bb0c754978f61509d795005c6f3be5ef79e`. If artifacts are regenerated, update this script before recording.
+- `public/data/presets.json`: `ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765`
+- `public/data/evidence.json`: `0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f`
+- `public/data/eval-scorecard.json`: `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e`
+- `public/data/duel-replay.json`: `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8`
+- `public/data/artifact-manifest.json`: `0d25876ebd71f8862a0b838e2347574a88d2da13064452595ffde8cb304df4b0`

@@ -119,3 +119,19 @@ Verification for this interface: TypeScript pass; 617 unit tests across 16 files
 The deterministic voice guide is implemented as browser speech synthesis of a fixed artifact-derived script. In the Linux test Chrome used for evidence, `speechSynthesis.getVoices()` exposed zero voices, so audible speech is not validated there; the deterministic visual script, start/stop state and timeline progression are validated.
 
 Primary current video evidence: `<local-screencast>/rec-8aa5a74f-edited.mp4`, sha256 `46ddd58c281a3495348c028a37293b9906db634d29804f4f58bc06275eba7765`, 26,537,466 bytes, 33.3 seconds. This supersedes the earlier narrated dashboard video, which shows the superseded interface.
+
+## Working integration snapshot — 2026-11-30 22:05 UTC (pre-freeze, active iteration)
+
+This section records the current pre-freeze Ramp/Stack interface, Path A engine lockstep (`caiotheodoro/contabench` @ `381ad9e3edddf52f209a601eeb0f5e05b8ed5da2`, Apache-2.0), complete voice-mode removal, sectoral-shock contrast strip, and companion Zenodo preprint citation (`https://doi.org/10.5281/zenodo.24697525`, exploratory SPED study outside submitted code).
+
+| Artifact | SHA-256 (`contabench@381ad9e3eddd`) |
+|---|---|
+| `public/data/artifact-manifest.json` | `0d25876ebd71f8862a0b838e2347574a88d2da13064452595ffde8cb304df4b0` |
+| `public/data/duel-replay.json` | `b342e37acffa732449b77cef9b5a68ac6f8d4542cf272efbee1fa28f5abb82a8` |
+| `public/data/eval-scorecard.json` | `de4262c00006c26c942d7f9283cb823f4ac99197c8a57bb4f5e03ccece89c38e` |
+| `public/data/evidence.json` | `0f5ae1be6a717e0d9e25682de3c3514b7b23d492b639547f4e189e33f395f32f` |
+| `public/data/presets.json` | `ac81fe842981ae19921922df79e716e1e32ca1e1307ef43bde686c1c385af765` |
+| `public/data/scenario-vectors.json` | `b6c820e9139fbc1dd11ef99b229cea90e837e43ad64ec9e6cb5209658cf71e97` |
+| `public/data/prompt-materials.json` | `354ff2d346c02c787ac5ef89fc9c24fa6bb36c3edd3330061a6e235020b196e5` |
+
+Verification: TypeScript pass; `617` unit tests across `16` files passed; static production build `/` `68.8 kB` and first-load JS `172 kB`; release compliance `--upstream ../contabench` `0` errors (`0` upstream-license warnings); static fallback `14` pass / `0` failures. Public human-voiced YouTube video URL to be inserted before the final Hack Brasil 23:59 BRT freeze.
