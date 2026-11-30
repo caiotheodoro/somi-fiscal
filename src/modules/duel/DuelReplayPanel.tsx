@@ -844,12 +844,12 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
   return (
     <section className={cx(styles.root, className)} aria-labelledby={headingId} data-testid="duel-replay-panel">
       <header className={styles.top}>
-        <h3 id={headingId}>{C.DUEL_TITLE}</h3>
-        <div className={styles.caveat} role="note" data-testid="duel-caveat">
-          <p>
-            <strong>{C.DUEL_CAVEAT_LEAD}</strong> {C.DUEL_CAVEAT}
+        <div className={styles.compactHead}>
+          <h3 id={headingId}>{C.DUEL_TITLE}</h3>
+          <p className={styles.compactMeta} data-testid="duel-caveat">
+            <strong>{C.DUEL_CAVEAT_LEAD}</strong>{" "}
+            <code>{replay.model_id}</code> (split <code>{replay.split}</code>, sem chamada ao vivo).
           </p>
-          <p>{C.DUEL_REFERENCE_NOTE}</p>
         </div>
         {!statusOk && (
           <p className={cx(styles.caveat, styles.warn)} role="note">
@@ -874,20 +874,31 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
             replayCuration={curation}
             repro={repro}
           />
-          <MetricTable
-            n={tally.n}
-            tally={tally}
-            tolerance={tolerance}
-            curation={curation}
-            primaryMetric={primaryMetric}
-            metricNote={metricNote}
-          />
         </>
       )}
 
       <details className={cx(styles.details, styles.detailsFlat)} data-testid="duel-audit-drawer">
-        <summary>Proveniência, curadoria e metadados do artefato ({replay.model_id}, split {replay.split})</summary>
-        <dl className={styles.meta} aria-label={C.PROVENANCE_HEADING} data-testid="duel-provenance">
+        <summary>
+          Auditoria completa do replay: contagem por braço ({tally.n} casos), curadoria e proveniência
+        </summary>
+        <div className={styles.auditInner}>
+          <div className={styles.caveat} role="note">
+            <p>
+              <strong>{C.DUEL_CAVEAT_LEAD}</strong> {C.DUEL_CAVEAT}
+            </p>
+            <p>{C.DUEL_REFERENCE_NOTE}</p>
+          </div>
+          {examples.length > 0 && (
+            <MetricTable
+              n={tally.n}
+              tally={tally}
+              tolerance={tolerance}
+              curation={curation}
+              primaryMetric={primaryMetric}
+              metricNote={metricNote}
+            />
+          )}
+          <dl className={styles.meta} aria-label={C.PROVENANCE_HEADING} data-testid="duel-provenance">
           <div>
             <dt>{L.model}</dt>
             <dd>
@@ -1016,6 +1027,7 @@ export function DuelReplayPanel({ replay, artifactSha256, initialTaskId, classNa
             <ArtifactFields entries={replayExtras} />
           </details>
         )}
+        </div>
       </details>
     </section>
   );

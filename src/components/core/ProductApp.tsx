@@ -10,12 +10,10 @@ import { formatRelativeChange } from "@/modules/time-machine/money";
 import { Logo } from "@/brand/somi/logo";
 import { TimelineCockpit, type TimelineSelectionPayload } from "@/modules/timeline-cockpit/TimelineCockpit";
 
-/* Fields added to the scorecard artifact in schema 1.1.0; read defensively so an older artifact still renders. */
 type ScoreRow = EvalRow & {
   accuracy_tolerance_brl?: string;
   raw_git_last_commit_at?: string | null;
   run_date?: string | null;
-  efl_bps_mean?: number | null;
 };
 
 const ARM_LABEL: Record<string, string> = {
@@ -50,7 +48,7 @@ function splitTitle(label: string): string {
   return label.split(/\s+[—–]\s+/)[0] ?? label;
 }
 
-function HeroStatusStrip() {
+function TelemetryTicker() {
   const r = evidenceData.rfb_receipt;
   const control = (r.negative_control ?? {}) as { discrepancies?: number; n_compared?: number };
 
@@ -69,70 +67,56 @@ function HeroStatusStrip() {
   const devStatuteRow = (evalScorecard.rows as ScoreRow[]).find(
     (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm1b_oracle_statute",
   );
-  const devClosedRow = (evalScorecard.rows as ScoreRow[]).find(
-    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm0_parametric",
-  );
 
   return (
-    <ul className="status-strip" aria-label="Indicadores verificados nos artefatos">
-      <li>
-        <span className="status-label">Indústria B2B (2025 a 2033)</span>
-        <span className="status-value">
-          <span className="status-mark status-mark-ok" aria-hidden="true" />
-          {indRel ?? "n/d"}
-        </span>
-        <span className="status-note">
-          {ind25 ? brl(ind25.answer.net_cash_payable_brl) : "n/d"} para {ind33 ? brl(ind33.answer.net_cash_payable_brl) : "n/d"} no débito bruto
-        </span>
-      </li>
-
-      <li>
-        <span className="status-label">Serviço de TI (2025 a 2033)</span>
-        <span className="status-value">
-          <span className="status-mark status-mark-warn" aria-hidden="true" />
-          {srvRel ?? "n/d"}
-        </span>
-        <span className="status-note">
-          {srv25 ? brl(srv25.answer.net_cash_payable_brl) : "n/d"} para {srv33 ? brl(srv33.answer.net_cash_payable_brl) : "n/d"} no débito bruto
-        </span>
-      </li>
-
-      <li>
-        <span className="status-label">Conferência Receita Federal</span>
-        <span className="status-value">
-          <span className="status-mark status-mark-ok" aria-hidden="true" />
-          {int(r.n_compared)} / {int(r.n_vectors)}
-        </span>
-        <span className="status-note">
-          {int(r.n_discrepancies)} divergências em {brl(r.tolerance_brl)}; controle negativo {control.discrepancies ?? "n/d"} de {control.n_compared ?? "n/d"}
-        </span>
-      </li>
-
-      <li>
-        <span className="status-label">LLM com texto da lei (piloto)</span>
-        <span className="status-value">
-          <span className="status-mark status-mark-err" aria-hidden="true" />
-          {devStatuteRow ? pct(devStatuteRow.centavo_accuracy) : "n/d"}
-        </span>
-        <span className="status-note">
-          Acerto ao centavo com a lei no prompt ({devClosedRow ? pct(devClosedRow.centavo_accuracy) : "n/d"} sem lei)
-        </span>
-      </li>
-    </ul>
+    <div className="ticker-bar" aria-label="Resumo verificado dos artefatos">
+      <div className="app-shell">
+        <ul className="ticker-list">
+          <li>
+            <span>RECEITA FEDERAL</span>
+            <strong>
+              {int(r.n_compared)} / {int(r.n_vectors)} ({int(r.n_discrepancies)} dif.)
+            </strong>
+          </li>
+          <li>
+            <span>CONTROLE NEGATIVO</span>
+            <strong>
+              {control.discrepancies ?? "n/d"} / {control.n_compared ?? "n/d"}
+            </strong>
+          </li>
+          <li>
+            <span>INDÚSTRIA B2B</span>
+            <strong>{indRel ?? "n/d"}</strong>
+          </li>
+          <li>
+            <span>SERVIÇO TI</span>
+            <strong>{srvRel ?? "n/d"}</strong>
+          </li>
+          <li>
+            <span>LLM COM LEI</span>
+            <strong>{devStatuteRow ? pct(devStatuteRow.centavo_accuracy) : "n/d"} ao centavo</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 }
 
-function DuelSection() {
+function DuelBand() {
   return (
-    <section className="section" id="duelo" aria-labelledby="duel-section-title">
-      <div className="frame">
-        <header className="panel-head">
-          <h2 id="duel-section-title">Duelo gravado: modelo de linguagem vs. motor determinístico</h2>
-          <p>
-            Respostas gravadas de <code>{cleanModelName(duelReplay.model_id)}</code> (split <code>{duelReplay.split}</code>) contra a saída determinística do motor. Sem chamada ao vivo.
+    <section className="band" id="duelo" aria-labelledby="duel-section-title">
+      <div className="app-shell">
+        <div className="band-head">
+          <h2 id="duel-section-title" className="two-tone">
+            Modelos de linguagem erram a conta.{" "}
+            <span>Mesmo com a lei inteira no prompt.</span>
+          </h2>
+          <p className="band-sub">
+            Compare respostas gravadas de <code>{cleanModelName(duelReplay.model_id)}</code> sem e com texto legal contra a referência determinística do motor.
           </p>
-        </header>
-        <div className="panel-body">
+        </div>
+
+        <div className="stage-shell">
           <DuelReplayPanel
             replay={duelReplay}
             initialTaskId="dev_T6_0007"
@@ -144,13 +128,19 @@ function DuelSection() {
   );
 }
 
-function Evidence() {
+function EvidenceBand() {
   const r = evidenceData.rfb_receipt;
   const control = (r.negative_control ?? {}) as { discrepancies?: number; n_compared?: number };
   const rejected = r.n_rfb_rejected ?? r.n_vectors - r.n_compared;
   const allRows = evalScorecard.rows as ScoreRow[];
 
-  // One representative row per (model, split, arm) keeping seed 0 / prompt_variant 0 so all 3 models appear cleanly.
+  const devStatuteRow = allRows.find(
+    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm1b_oracle_statute",
+  );
+  const devClosedRow = allRows.find(
+    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm0_parametric",
+  );
+
   const scorecardRows = useMemo(() => {
     const seen = new Set<string>();
     const picked: ScoreRow[] = [];
@@ -170,154 +160,164 @@ function Evidence() {
   const hasRunDate = scorecardRows.some((row) => row.run_date);
 
   return (
-    <section className="section" id="evidencia" aria-labelledby="evidence-section-title">
-      <div className="frame">
-        <header className="panel-head">
-          <h2 id="evidence-section-title">Evidência verificada e limites declarados</h2>
-          <p>
-            Aritmética de CBS, IBS e IS conferida contra a calculadora open-source da Receita Federal, com lacunas de escopo declaradas na mesma tela.
-          </p>
-        </header>
-
-        <div className="split-2">
-          <div className="split-cell">
-            <h3>Recibo da comparação com a Receita Federal</h3>
-            <dl className="ledger">
-              <div><dt>Vetores gerados</dt><dd>{int(r.n_vectors)}</dd></div>
-              <div><dt>Comparados</dt><dd>{int(r.n_compared)}</dd></div>
-              <div><dt>Recusados por regra de entrada da Receita</dt><dd>{int(rejected)}</dd></div>
-              <div><dt>Discrepâncias em {r.fields_compared.join(", ")}</dt><dd>{int(r.n_discrepancies)}</dd></div>
-              <div><dt>Tolerância aplicada</dt><dd>{brl(r.tolerance_brl)}</dd></div>
-              <div>
-                <dt>Controle negativo (arredondamento trocado)</dt>
-                <dd>{control.discrepancies ?? "n/d"} de {control.n_compared === undefined ? "n/d" : int(control.n_compared)}</dd>
-              </div>
-              <div><dt>Base de dados oficial</dt><dd>{r.rfb_db_version.version}</dd></div>
-              <div className="ledger-wide">
-                <dt>Repositório e commit fixado</dt>
-                <dd className="mono">{r.rfb_repo} @ {r.rfb_commit_sha.slice(0, 12)}</dd>
-              </div>
-              <div className="ledger-wide">
-                <dt>SHA-256 do recibo</dt>
-                <dd className="hash">{r.sha256}</dd>
-              </div>
-            </dl>
-            <p className="note">
-              O controle negativo comprova que o teste acusa erro quando ele existe: trocar o arredondamento de half-even para half-up gerou discrepâncias imediatas.
-            </p>
-          </div>
-
-          <div className="split-cell">
-            <h3>Fronteira explícita de cobertura</h3>
-            <p className="lead-sm">
-              O recibo da Receita valida a aritmética CBS/IBS/IS dadas as alíquotas de entrada. Ficam fora desse recibo:
-            </p>
-            <ul className="plain-list">
-              {r.not_covered.map((item) => {
-                const pt = NOT_COVERED_PT[item];
-                return pt ? <li key={item}>{pt}</li> : <li key={item} lang="en">{item}</li>;
-              })}
-            </ul>
-            <p className="safe-note">
-              Cada número da interface declara sua camada: <strong>comparado com a Receita</strong>, <strong>modelo próprio</strong>, <strong>alíquota estimada</strong> ou <strong>fora da conferência</strong>.
-            </p>
-          </div>
-        </div>
-
-        <div className="panel-body rule-row">
-          <h3 className="panel-subhead">Scorecard gravado dos três modelos avaliados (piloto)</h3>
-          <p className="lead-sm">
-            Execuções reais de piloto em <code>dev</code> e <code>val_cal</code> (110 itens por rodada; <code>test_frozen</code> permanece intocado). Como prompts foram revisados após a leitura inicial e o orçamento de tokens não foi uniforme entre modelos, a tabela serve como evidência de taxa de erro e não como ranking confirmatório.
-          </p>
-          <div className="table-wrap" role="region" aria-label="Scorecard dos três modelos avaliados, tabela rolável" tabIndex={0}>
-            <table>
-              <caption className="sr-only">Acerto dos três modelos gravados contra o motor, por braço do experimento</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Modelo</th>
-                  <th scope="col">Split</th>
-                  <th scope="col">Braço</th>
-                  <th scope="col" className="num">Acerto ao centavo</th>
-                  <th scope="col" className="num">{toleranceLabel}</th>
-                  <th scope="col" className="num">Itens</th>
-                  <th scope="col" className="num">F1 citação</th>
-                  <th scope="col" className="num">Ilegíveis</th>
-                  <th scope="col" className="num">Cortadas</th>
-                </tr>
-              </thead>
-              <tbody>
-                {scorecardRows.map((row) => (
-                  <tr key={row.artifact}>
-                    <th scope="row" className="mono">{cleanModelName(row.model_id)}</th>
-                    <td className="mono">{row.split}</td>
-                    <td>{ARM_LABEL[row.arm] ?? row.arm}</td>
-                    <td className="num strong">{pct(row.centavo_accuracy)}</td>
-                    <td className="num">{pct(row.exact_accuracy)}</td>
-                    <td className="num">{row.n_items}</td>
-                    <td className="num">{row.citation_dag_f1 === null ? "n/d" : pct(row.citation_dag_f1)}</td>
-                    <td className="num">{row.n_unparseable}</td>
-                    <td className="num">{row.n_truncated_by_token_budget}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="note">
-            A métrica principal é o acerto ao centavo (diferença R$ 0,00 contra o motor).
-            {tolerance ? (
-              <>
-                {" "}A coluna “{toleranceLabel}” corresponde ao campo <code>exact_accuracy</code> do benchmark, que aceita até {brl(tolerance)} e por isso mascara erros de centavo.
-              </>
-            ) : null}
-            {" "}Respostas ilegíveis contam como erro.
-            {hasRunDate ? null : lastCommit ? (
-              <> A data de execução não foi gravada na origem; o último commit dos arquivos brutos é de {lastCommit}.</>
-            ) : (
-              <> A data de execução não foi gravada na origem.</>
-            )}
+    <section className="band" id="evidencia" aria-labelledby="evidence-section-title">
+      <div className="app-shell">
+        <div className="band-head">
+          <h2 id="evidence-section-title" className="two-tone">
+            Conferido com a Receita Federal.{" "}
+            <span>Com limites declarados na mesma tela.</span>
+          </h2>
+          <p className="band-sub">
+            Aritmética CBS/IBS/IS verificada contra a calculadora open-source da Receita, com controle negativo e fronteira explícita de escopo.
           </p>
         </div>
+
+        <div className="bento-3">
+          <article className="bento-card bento-card-dark">
+            <span className="bento-eyebrow">PARIDADE RECEITA FEDERAL ({r.rfb_db_version.version})</span>
+            <strong className="bento-metric">
+              {int(r.n_compared)} / {int(r.n_vectors)}
+            </strong>
+            <p className="bento-desc">
+              Vetores comparados em {r.fields_compared.join(", ")} com <strong>{int(r.n_discrepancies)} divergências</strong> em tolerância de {brl(r.tolerance_brl)} ({int(rejected)} recusados por regra de entrada da Receita).
+            </p>
+          </article>
+
+          <article className="bento-card">
+            <span className="bento-eyebrow">CONTROLE NEGATIVO</span>
+            <strong className="bento-metric">
+              {control.discrepancies ?? "n/d"} de {control.n_compared === undefined ? "n/d" : int(control.n_compared)}
+            </strong>
+            <p className="bento-desc">
+              Ao trocar o arredondamento de half-even para half-up de propósito, a checagem acusou falhas reais, provando que o teste não é vazio.
+            </p>
+          </article>
+
+          <article className="bento-card">
+            <span className="bento-eyebrow">PILOTO DE MODELOS (DEV)</span>
+            <strong className="bento-metric">
+              {devStatuteRow ? pct(devStatuteRow.centavo_accuracy) : "n/d"} vs{" "}
+              {devClosedRow ? pct(devClosedRow.centavo_accuracy) : "n/d"}
+            </strong>
+            <p className="bento-desc">
+              Acerto ao centavo com e sem texto legal em {devStatuteRow?.n_items ?? "n/d"} itens. Mesmo com a lei no prompt, modelos ainda falham ao centavo.
+            </p>
+          </article>
+        </div>
+
+        <details className="audit-drawer">
+          <summary>
+            Abrir recibo completo da Receita, scorecard dos 3 modelos avaliados e limites de cobertura
+          </summary>
+          <div className="audit-drawer-body">
+            <div className="split-2">
+              <div className="split-cell">
+                <h3>Recibo da comparação com a Receita</h3>
+                <dl className="ledger">
+                  <div><dt>Vetores gerados</dt><dd>{int(r.n_vectors)}</dd></div>
+                  <div><dt>Comparados</dt><dd>{int(r.n_compared)}</dd></div>
+                  <div><dt>Recusados por regra de entrada</dt><dd>{int(rejected)}</dd></div>
+                  <div><dt>Discrepâncias</dt><dd>{int(r.n_discrepancies)}</dd></div>
+                  <div><dt>Tolerância</dt><dd>{brl(r.tolerance_brl)}</dd></div>
+                  <div><dt>Base de dados</dt><dd>{r.rfb_db_version.version}</dd></div>
+                  <div className="ledger-wide">
+                    <dt>Repositório e commit</dt>
+                    <dd className="mono">{r.rfb_repo} @ {r.rfb_commit_sha.slice(0, 12)}</dd>
+                  </div>
+                  <div className="ledger-wide">
+                    <dt>SHA-256 do recibo</dt>
+                    <dd className="hash">{r.sha256}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="split-cell">
+                <h3>O que fica fora do recibo</h3>
+                <p className="lead-sm">
+                  O recibo valida a aritmética CBS/IBS/IS dadas as alíquotas de entrada. Ficam fora:
+                </p>
+                <ul className="plain-list">
+                  {r.not_covered.map((item) => {
+                    const pt = NOT_COVERED_PT[item];
+                    return pt ? <li key={item}>{pt}</li> : <li key={item} lang="en">{item}</li>;
+                  })}
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="audit-subhead">Scorecard gravado dos 3 modelos avaliados (piloto)</h3>
+              <p className="lead-sm">
+                Execuções de piloto em <code>dev</code> e <code>val_cal</code> (<code>test_frozen</code> intocado). Não é ranking confirmatório.
+              </p>
+              <div className="table-wrap" role="region" aria-label="Scorecard dos três modelos avaliados" tabIndex={0}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Modelo</th>
+                      <th scope="col">Split</th>
+                      <th scope="col">Braço</th>
+                      <th scope="col" className="num">Acerto ao centavo</th>
+                      <th scope="col" className="num">{toleranceLabel}</th>
+                      <th scope="col" className="num">Itens</th>
+                      <th scope="col" className="num">F1 citação</th>
+                      <th scope="col" className="num">Ilegíveis</th>
+                      <th scope="col" className="num">Cortadas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {scorecardRows.map((row) => (
+                      <tr key={row.artifact}>
+                        <th scope="row" className="mono">{cleanModelName(row.model_id)}</th>
+                        <td className="mono">{row.split}</td>
+                        <td>{ARM_LABEL[row.arm] ?? row.arm}</td>
+                        <td className="num strong">{pct(row.centavo_accuracy)}</td>
+                        <td className="num">{pct(row.exact_accuracy)}</td>
+                        <td className="num">{row.n_items}</td>
+                        <td className="num">{row.citation_dag_f1 === null ? "n/d" : pct(row.citation_dag_f1)}</td>
+                        <td className="num">{row.n_unparseable}</td>
+                        <td className="num">{row.n_truncated_by_token_budget}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="note">
+                Métrica principal: acerto ao centavo (diferença R$ 0,00).
+                {hasRunDate ? null : lastCommit ? (
+                  <> Data de execução não registrada na origem; último commit dos brutos em {lastCommit}.</>
+                ) : null}
+              </p>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   );
 }
 
-function ScenarioSection({ selection }: { selection: TimelineSelectionPayload | null }) {
+function ScenarioBand({ selection }: { selection: TimelineSelectionPayload | null }) {
   const taxDueBrl = selection?.row.answer.net_cash_payable_brl;
   const baseSourceLabel = selection
     ? `${splitTitle(selection.preset.label)} (${selection.row.year})`
     : undefined;
 
   return (
-    <section className="section" id="cenarios" aria-labelledby="scenario-section-title">
-      <div className="frame">
-        <header className="panel-head">
-          <h2 id="scenario-section-title">Split payment: laboratório hipotético de caixa</h2>
-          <p>
-            Previsto nos arts. 31 a 35 da LC 214/2025 com implementação gradual pendente de ato conjunto do CGIBS e da Receita. Ative o interruptor para simular efeito de prazo e custo financeiro sobre a operação selecionada.
+    <section className="band band-tight" id="cenarios" aria-labelledby="scenario-section-title">
+      <div className="app-shell">
+        <div className="band-head">
+          <h2 id="scenario-section-title" className="two-tone">
+            Split payment como hipótese.{" "}
+            <span>Nunca como regra já vigente.</span>
+          </h2>
+          <p className="band-sub">
+            Previsto nos arts. 31 a 35 da LC 214/2025 e dependente de ato conjunto do CGIBS e da Receita. Ative o laboratório para simular prazo e custo financeiro sobre a operação selecionada.
           </p>
-        </header>
-        <div className="panel-body">
+        </div>
+
+        <div className="stage-shell">
           <ScenarioLab taxDueBrl={taxDueBrl} baseSourceLabel={baseSourceLabel} />
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Signoff() {
-  return (
-    <section className="section" id="signoff" aria-labelledby="signoff-title">
-      <div className="signoff">
-        <div>
-          <h2 id="signoff-title">O motor calcula e prova. O profissional decide.</h2>
-          <p>
-            O Somi Fiscal não emite parecer fiscal, contábil ou jurídico nem substitui contador ou advogado tributarista. Ele torna auditável o cálculo determinístico, a conferência externa e a fronteira entre regra, estimativa e hipótese.
-          </p>
-        </div>
-        <a className="button-secondary" href="#evidencia">
-          Revisar recibo e scorecard
-        </a>
       </div>
     </section>
   );
@@ -329,11 +329,14 @@ export default function ProductApp() {
     setSelection(next);
   }, []);
 
+  const r = evidenceData.rfb_receipt;
+
   return (
     <>
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
+
       <div className="topbar-wrap">
         <header className="topbar app-shell">
           <a className="brand" href="#conteudo">
@@ -343,62 +346,71 @@ export default function ProductApp() {
           <nav className="topnav" aria-label="Navegação principal">
             <a href="#simulador">Simulador</a>
             <a href="#duelo">Duelo LLM</a>
-            <a href="#evidencia">Evidência RFB</a>
-            <a href="#cenarios">Cenários</a>
+            <a href="#evidencia">Prova RFB</a>
+            <a href="#cenarios">Split payment</a>
           </nav>
-          <ul className="topbar-facts" aria-label="Modo de execução">
-            <li>Sem login</li>
-            <li>Motor determinístico</li>
-          </ul>
+          <div className="topbar-actions">
+            <span className="topbar-pill">Sem login</span>
+            <a className="button-primary button-sm" href="#evidencia">
+              Ver prova RFB
+            </a>
+          </div>
         </header>
       </div>
 
-      <main className="app-shell" id="conteudo" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-top">
-            <h1 id="hero-title">Reforma tributária sem alucinação.</h1>
-            <div className="hero-pitch">
-              <p>
-                <strong>Em 1º de janeiro de 2027, a CBS substitui PIS/Cofins</strong> e muda a carga de cada setor brasileiro até 2033. Modelos de linguagem erram esse cálculo até com a lei no prompt. O Somi Fiscal calcula no motor determinístico <code>contabench</code>, confere a aritmética contra a Receita Federal e entrega a árvore de prova artigo por artigo.
+      <main id="conteudo" tabIndex={-1}>
+        <section className="hero-band" aria-labelledby="hero-title">
+          <div className="app-shell">
+            <div className="hero-head">
+              <div className="hero-stat-pill">
+                <span>REFORMA TRIBUTÁRIA BRASILEIRA 2025 A 2033</span>
+                <code>
+                  {int(r.n_compared)}/{int(r.n_vectors)} RECEITA ({int(r.n_discrepancies)} DIF.)
+                </code>
+              </div>
+              <h1 id="hero-title">O imposto muda todo ano. A conta não pode chutar.</h1>
+              <p className="hero-sub">
+                Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga de cada setor até 2033. O Somi Fiscal calcula no motor determinístico <code>contabench</code> e entrega a prova artigo por artigo.
               </p>
-              <div className="hero-actions">
+              <div className="hero-cta-row">
                 <a className="button-primary" href="#simulador">
-                  Explorar transição 2025 a 2033
+                  Simular 2025 a 2033
                 </a>
-                <a className="button-link" href="#duelo">
+                <a className="button-secondary" href="#duelo">
                   Ver duelo modelo vs. motor
                 </a>
               </div>
             </div>
-          </div>
 
-          <HeroStatusStrip />
+            <TimelineCockpit onSelectionChange={handleSelectionChange} />
+          </div>
         </section>
 
-        <TimelineCockpit onSelectionChange={handleSelectionChange} />
-        <DuelSection />
-        <Evidence />
-        <ScenarioSection selection={selection} />
-        <Signoff />
+        <TelemetryTicker />
+        <DuelBand />
+        <EvidenceBand />
+        <ScenarioBand selection={selection} />
       </main>
 
-      <footer className="footer app-shell">
-        <div className="footer-head">
-          <div className="footer-brand">
-            <Logo label="Somi" className="footer-lockup" />
-            <span className="brand-product">Fiscal</span>
+      <div className="footer-wrap">
+        <footer className="footer app-shell">
+          <div className="footer-head">
+            <div className="footer-brand">
+              <Logo label="Somi" className="footer-lockup" />
+              <span className="brand-product">Fiscal</span>
+            </div>
+            <p>
+              Motor <code>contabench</code> commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span> ·{" "}
+              <a href="/data/artifact-manifest.json">
+                <code>public/data/artifact-manifest.json</code>
+              </a>
+            </p>
           </div>
           <p>
-            Motor <code>contabench</code> commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span>, manifesto verificável em{" "}
-            <a href="/data/artifact-manifest.json">
-              <code>public/data/artifact-manifest.json</code>
-            </a>
+            Simulação com dados sintéticos, sem transações financeiras reais. Nenhum conteúdo desta página constitui parecer fiscal, contábil ou jurídico. O sistema mostra a prova; o profissional decide.
           </p>
-        </div>
-        <p>
-          Simulação com dados sintéticos, sem transações financeiras reais. Split payment é tratado apenas como hipótese configurável. Nenhum conteúdo desta página constitui parecer fiscal, contábil ou jurídico.
-        </p>
-      </footer>
+        </footer>
+      </div>
     </>
   );
 }

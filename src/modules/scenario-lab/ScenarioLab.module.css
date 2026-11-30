@@ -11,9 +11,11 @@
   --lab-muted: var(--somi-muted, color-mix(in srgb, currentColor 68%, transparent));
   --lab-soft: color-mix(in srgb, currentColor 4%, transparent);
   --lab-accent: currentColor;
-  border: 1px solid var(--lab-line-strong);
-  border-radius: 0;
-  padding: 16px;
+  border: 1px solid var(--hair, var(--lab-line));
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card, none);
+  padding: 20px;
   display: grid;
   gap: 12px;
   font-variant-numeric: tabular-nums;
