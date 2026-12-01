@@ -1,0 +1,378 @@
+.root {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* --- 3-Cell Cognition Market Pain Proof Strip --- */
+
+.painStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+  border-bottom: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+  background: var(--cb-surface, #ffffff);
+  min-width: 0;
+}
+
+.painCell {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 20px 22px;
+  border-right: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
+  min-width: 0;
+}
+
+.painCell:last-child {
+  border-right: 0;
+}
+
+.painKicker {
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cb-ink-3, #5c5855);
+}
+
+.painMetric {
+  font-family: var(--cb-sans, var(--font-sans, system-ui, sans-serif));
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cb-ink, #1a1919);
+}
+
+.painDetail {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--cb-ink-2, #4a4644);
+  overflow-wrap: anywhere;
+}
+
+/* --- 5-Milestone Transition Rail --- */
+
+.timelineBlock {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--cb-surface, #ffffff);
+  border: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
+  border-radius: 0;
+  min-width: 0;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-width: 0;
+}
+
+.headerCopy {
+  display: grid;
+  gap: 6px;
+  max-width: 64ch;
+  min-width: 0;
+}
+
+.kicker {
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cb-ink-3, #5c5855);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--cb-sans, var(--font-sans, system-ui, sans-serif));
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--cb-ink, #1a1919);
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cb-ink-2, #4a4644);
+}
+
+.dualTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--cb-accent, #c2440d);
+  background: #fef0e9;
+  color: #b83f0b;
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  max-width: 100%;
+}
+
+.bracketRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.bracketSpacer {
+  min-width: 0;
+}
+
+.bracketBar {
+  grid-column: 2 / 5;
+  border-bottom: 2px solid var(--cb-accent, #c2440d);
+  border-left: 1px solid var(--cb-accent, #c2440d);
+  border-right: 1px solid var(--cb-accent, #c2440d);
+  padding: 0 8px 4px;
+  text-align: center;
+}
+
+.bracketLabel {
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cb-accent, #c2440d);
+}
+
+.rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.step {
+  display: flex;
+  min-width: 0;
+}
+
+.stepButton {
+  width: 100%;
+  min-height: 104px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 12px 14px;
+  text-align: left;
+  background: var(--cb-paper, #f7f6f5);
+  border: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+  border-top: 2px solid var(--cb-bar-muted, #85807d);
+  border-radius: 0;
+  cursor: pointer;
+  color: var(--cb-ink, #1a1919);
+  transition: background-color 140ms ease, border-color 140ms ease;
+  min-width: 0;
+}
+
+.stepButton:hover {
+  background: #f0eeeb;
+  border-color: var(--cb-ink, #1a1919);
+}
+
+.stepButton:focus-visible {
+  outline: 2px solid var(--cb-ink, #1a1919);
+  outline-offset: 2px;
+}
+
+.stepDual .stepButton {
+  border-top-color: var(--cb-accent-bar, #e85a19);
+}
+
+.stepActive .stepButton {
+  background: var(--cb-surface, #ffffff);
+  border-color: var(--cb-ink, #1a1919);
+  border-top: 3px solid var(--cb-ink, #1a1919);
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stepYear {
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cb-ink, #1a1919);
+}
+
+.stepPip {
+  width: 7px;
+  height: 7px;
+  background: var(--cb-accent-bar, #e85a19);
+  flex-shrink: 0;
+}
+
+.stepStage {
+  font-family: var(--cb-sans, var(--font-sans, system-ui, sans-serif));
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cb-ink, #1a1919);
+}
+
+.stepShort {
+  font-family: var(--cb-sans, var(--font-sans, system-ui, sans-serif));
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--cb-ink-2, #4a4644);
+  overflow-wrap: anywhere;
+}
+
+/* --- Active Step Detail Slab --- */
+
+.detailSlab {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--cb-paper, #f7f6f5);
+  border: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+  border-left: 3px solid var(--cb-ink, #1a1919);
+  border-radius: 0;
+  min-width: 0;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.detailBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: var(--cb-ink, #1a1919);
+  color: #ffffff;
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.detailStage {
+  font-family: var(--cb-sans, var(--font-sans, system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cb-ink, #1a1919);
+}
+
+.detailCitation {
+  font-family: var(--cb-mono, var(--font-mono, ui-monospace, monospace));
+  font-size: 12px;
+  padding: 2px 6px;
+  background: var(--cb-surface, #ffffff);
+  border: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+  color: var(--cb-ink-2, #4a4644);
+  overflow-wrap: anywhere;
+}
+
+.detailText {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cb-ink, #1a1919);
+  max-width: 72ch;
+}
+
+.footnote {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cb-ink-3, #5c5855);
+  overflow-wrap: anywhere;
+}
+
+/* --- Responsive Breakpoints --- */
+
+@media (max-width: 960px) {
+  .painStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .painCell {
+    border-right: 0;
+    border-bottom: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
+    padding: 16px 18px;
+  }
+
+  .painCell:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .timelineBlock {
+    padding: 18px 16px;
+  }
+
+  .bracketRow {
+    display: none;
+  }
+
+  .rail {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stepButton {
+    min-height: 44px;
+    border-top: 1px solid var(--cb-hairline-strong, rgba(0, 0, 0, 0.14));
+    border-left: 3px solid var(--cb-bar-muted, #85807d);
+  }
+
+  .stepDual .stepButton {
+    border-left-color: var(--cb-accent-bar, #e85a19);
+  }
+
+  .stepActive .stepButton {
+    border-top: 1px solid var(--cb-ink, #1a1919);
+    border-left: 4px solid var(--cb-ink, #1a1919);
+  }
+}
+
+@media (max-width: 480px) {
+  .timelineBlock {
+    padding: 14px 12px;
+  }
+
+  .detailSlab {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepButton {
+    transition: none;
+  }
+}

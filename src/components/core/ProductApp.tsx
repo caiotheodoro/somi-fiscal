@@ -4,12 +4,18 @@ import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { artifactManifest, brl, duelReplay, evalScorecard, evidenceData, pct, presetsData } from "@/lib/data";
 import type { EvalRow } from "@/lib/types";
-import { DuelReplayPanel } from "@/modules/duel";
-import { ScenarioLab } from "@/modules/scenario-lab";
-import { amountDelta, findPreset, findRow } from "@/modules/time-machine/selectors";
-import { formatRelativeChange } from "@/modules/time-machine/money";
 import { Logo } from "@/brand/somi/logo";
+import {
+  BrazilReformTimeline,
+  ModelAccuracyBenchmark,
+  SpedArchitectureChart,
+  TransitionShockChart,
+} from "@/modules/cognition-benchmarks";
+import { DuelReplayPanel } from "@/modules/duel";
 import { GuidedDemoPlayer } from "@/modules/guided-demo/GuidedDemoPlayer";
+import { ScenarioLab } from "@/modules/scenario-lab";
+import { formatRelativeChange } from "@/modules/time-machine/money";
+import { amountDelta, findPreset, findRow } from "@/modules/time-machine/selectors";
 import { TimelineCockpit, type TimelineSelectionPayload } from "@/modules/timeline-cockpit/TimelineCockpit";
 
 type ScoreRow = EvalRow & {
@@ -30,7 +36,7 @@ const NOT_COVERED_PT: Record<string, string> = {
   "credit appropriation (arts. 47, 57)": "apropriação de créditos (arts. 47 e 57)",
   "art. 348 cash waiver": "dispensa do art. 348",
   "ISS situs and withholding": "local de incidência e retenção do ISS",
-  "post-2026 reference-rate correctness": "correção das alíquotas de referência pós-2026",
+  "post-2026 reference-rate correctness": "fixação futura das alíquotas de referência pós-2026",
 };
 
 function int(value: number): string {
@@ -103,7 +109,7 @@ function ArtifactHashVerifier() {
       setState("done");
     } catch {
       setState("error");
-      setErrorNote("Sem conexão para buscar /data/*.json agora. O app segue 100% funcional offline; confira com python3 submission/verify_hashes.py.");
+      setErrorNote("Sem conexão para buscar /data/*.json agora. O app segue funcional offline; confira com python3 submission/verify_hashes.py.");
     }
   }, [pinned]);
 
@@ -113,23 +119,23 @@ function ArtifactHashVerifier() {
     <div className="verify-bar" data-testid="sha256-verifier">
       <div className="verify-head">
         <div className="verify-copy">
-          <span className="research-eyebrow">INTEGRIDADE CRIPTOGRÁFICA · WEB CRYPTO SHA-256</span>
-          <p>
+          <span className="eyebrow">INTEGRIDADE · WEB CRYPTO SHA-256</span>
+          <p role="status" aria-live="polite">
             {state === "done" ? (
               passedCount === rows.length ? (
                 <strong className="verify-ok">
-                  {passedCount} de {rows.length} artefatos íntegros — SHA-256 recomputado agora no seu navegador.
+                  {passedCount} de {rows.length} arquivos conferidos. SHA-256 recomputado agora no navegador.
                 </strong>
               ) : (
                 <strong className="verify-fail">
-                  {passedCount} de {rows.length} artefatos conferidos com sucesso.
+                  {passedCount} de {rows.length} arquivos conferidos com sucesso.
                 </strong>
               )
             ) : state === "error" ? (
               <span>{errorNote}</span>
             ) : (
               <span>
-                Confira os {pinned.length} arquivos estáticos servidos em <code>/data/</code> contra o manifesto pinado no build.
+                Confira os {pinned.length} arquivos estáticos de <code>/data/</code> contra os hashes fixados no build.
               </span>
             )}
           </p>
@@ -163,9 +169,8 @@ function ArtifactHashVerifier() {
   );
 }
 
-function TelemetryTicker() {
+function ProblemBand() {
   const r = evidenceData.rfb_receipt;
-  const control = (r.negative_control ?? {}) as { discrepancies?: number; n_compared?: number };
 
   const industria = findPreset(presetsData, "industria-moveis");
   const ind25 = findRow(industria, 2025);
@@ -179,55 +184,94 @@ function TelemetryTicker() {
   const srvDelta = srv25 && srv33 ? amountDelta(srv33, srv25, "net_cash_payable_brl") : null;
   const srvRel = srvDelta ? formatRelativeChange(srvDelta.deltaCents, srvDelta.baselineCents) : null;
 
-  const devStatuteRow = (evalScorecard.rows as ScoreRow[]).find(
-    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm1b_oracle_statute",
-  );
-
   return (
-    <div className="ticker-bar" aria-label="Resumo verificado dos artefatos">
+    <section className="editorial-band" id="problema" aria-labelledby="thesis-title">
       <div className="app-shell">
-        <ul className="ticker-list">
+        <div className="thesis-head">
+          <p className="eyebrow">TRANSIÇÃO TRIBUTÁRIA · 2025 A 2033</p>
+          <h1 id="thesis-title">O que muda no Brasil de 2025 a 2033.</h1>
+          <p className="thesis-lead">
+            Entre 2026 e 2032, o Brasil cobra os dois sistemas tributários na mesma nota fiscal. Planilhas quebram quando a regra muda todo ano, e modelos de linguagem erram a conta ao centavo mesmo com a lei inteira no prompt.
+          </p>
+        </div>
+
+        <ul className="proof-strip" aria-label="Indicadores verificados do motor e da pesquisa">
           <li>
-            <span>RECEITA FEDERAL</span>
-            <strong>
-              {int(r.n_compared)} / {int(r.n_vectors)} ({int(r.n_discrepancies)} dif.)
+            <span className="eyebrow">PARIDADE RECEITA FEDERAL</span>
+            <strong className="proof-strip-metric">
+              {int(r.n_compared)} / {int(r.n_vectors)}
             </strong>
+            <p className="proof-strip-desc">
+              Vetores iguais à calculadora open-source da Receita ({int(r.n_discrepancies)} divergências em {brl(r.tolerance_brl)}).
+            </p>
           </li>
           <li>
-            <span>CONTROLE NEGATIVO</span>
-            <strong>
-              {control.discrepancies ?? "n/d"} / {control.n_compared ?? "n/d"}
+            <span className="eyebrow">IMPACTO ENTRE SETORES (2025 A 2033)</span>
+            <strong className="proof-strip-metric">
+              {indRel ?? "n/d"} / {srvRel ?? "n/d"}
             </strong>
+            <p className="proof-strip-desc">
+              Móveis B2B cai e serviço de TI sobe sob a mesma reforma (EC 132/2023 e LC 214/2025).
+            </p>
           </li>
           <li>
-            <span>INDÚSTRIA B2B</span>
-            <strong>{indRel ?? "n/d"}</strong>
-          </li>
-          <li>
-            <span>SERVIÇO TI</span>
-            <strong>{srvRel ?? "n/d"}</strong>
-          </li>
-          <li>
-            <span>LLM COM LEI</span>
-            <strong>{devStatuteRow ? pct(devStatuteRow.centavo_accuracy) : "n/d"} ao centavo</strong>
+            <span className="eyebrow">ESTUDO COMPLEMENTAR SPED (ZENODO)</span>
+            <strong className="proof-strip-metric">54 / 54</strong>
+            <p className="proof-strip-desc">
+              Mundos sem empate onde leitor em passada única + regras determinísticas teve 0 derrotas contra agente híbrido.
+            </p>
           </li>
         </ul>
+
+        <div className="timeline-wrap">
+          <BrazilReformTimeline />
+        </div>
       </div>
-    </div>
+    </section>
+  );
+}
+
+function BenchmarksBand() {
+  return (
+    <section className="editorial-band" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div className="app-shell">
+        <div className="band-head">
+          <p className="eyebrow">BENCHMARKS E EVIDÊNCIA EMPÍRICA</p>
+          <h2 id="benchmarks-title" className="section-title">
+            Impacto setorial, erro de LLMs e prova em SPED.
+          </h2>
+          <p className="band-sub">
+            Cada figura abaixo lê os artefatos estáticos gerados offline pelo motor <code>contabench</code> e o preprint complementar publicado no Zenodo.
+          </p>
+        </div>
+
+        <div className="benchmark-stack">
+          <div className="benchmark-item">
+            <TransitionShockChart />
+          </div>
+          <div className="benchmark-item">
+            <ModelAccuracyBenchmark />
+          </div>
+          <div className="benchmark-item">
+            <SpedArchitectureChart />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
 function DuelBand() {
   return (
-    <section className="band" id="duelo" aria-labelledby="duel-section-title">
+    <section className="audit-band" id="duelo" aria-labelledby="duel-section-title">
       <div className="app-shell">
         <div className="band-head">
-          <h2 id="duel-section-title" className="two-tone">
-            Modelos de linguagem erram a conta.{" "}
-            <span>Mesmo com a lei inteira no prompt.</span>
+          <p className="eyebrow">AUDITORIA 02 · DUELO GRAVADO</p>
+          <h2 id="duel-section-title" className="section-title">
+            Compare a resposta do modelo com o motor.
           </h2>
           <p className="band-sub">
-            Compare respostas gravadas de <code>{cleanModelName(duelReplay.model_id)}</code> sem e com texto legal contra a referência determinística do motor.
+            Veja execuções gravadas de <code>{cleanModelName(duelReplay.model_id)}</code>, sem e com a lei no prompt, lado a lado com a trilha legal do motor.
           </p>
         </div>
 
@@ -249,13 +293,6 @@ function EvidenceBand() {
   const rejected = r.n_rfb_rejected ?? r.n_vectors - r.n_compared;
   const allRows = evalScorecard.rows as ScoreRow[];
 
-  const devStatuteRow = allRows.find(
-    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm1b_oracle_statute",
-  );
-  const devClosedRow = allRows.find(
-    (row) => row.split === duelReplay.split && row.model_id === duelReplay.model_id && row.arm === "arm0_parametric",
-  );
-
   const scorecardRows = useMemo(() => {
     const seen = new Set<string>();
     const picked: ScoreRow[] = [];
@@ -275,76 +312,39 @@ function EvidenceBand() {
   const hasRunDate = scorecardRows.some((row) => row.run_date);
 
   return (
-    <section className="band" id="evidencia" aria-labelledby="evidence-section-title">
+    <section className="audit-band" id="evidencia" aria-labelledby="evidence-section-title">
       <div className="app-shell">
         <div className="band-head">
-          <h2 id="evidence-section-title" className="two-tone">
-            Conferido com a Receita Federal.{" "}
-            <span>Com limites declarados na mesma tela.</span>
+          <p className="eyebrow">AUDITORIA 03 · PARIDADE RFB E INTEGRIDADE</p>
+          <h2 id="evidence-section-title" className="section-title">
+            Confira a paridade com a Receita e os hashes.
           </h2>
           <p className="band-sub">
-            Aritmética CBS/IBS/IS verificada contra a calculadora open-source da Receita, com controle negativo e fronteira explícita de escopo.
+            O motor bate com a calculadora open-source da Receita em {int(r.n_compared)} de {int(r.n_vectors)} vetores, traz controle negativo de arredondamento e verifica cada arquivo estático por SHA-256 no navegador.
           </p>
         </div>
 
-        <div className="bento-3">
-          <article className="bento-card bento-card-dark">
-            <span className="bento-eyebrow">PARIDADE RECEITA FEDERAL ({r.rfb_db_version.version})</span>
-            <strong className="bento-metric">
+        <div className="verify-ledger">
+          <article className="ledger-card">
+            <span className="eyebrow">PARIDADE RECEITA FEDERAL ({r.rfb_db_version.version})</span>
+            <strong className="ledger-metric">
               {int(r.n_compared)} / {int(r.n_vectors)}
             </strong>
-            <p className="bento-desc">
-              Vetores comparados em {r.fields_compared.join(", ")} com <strong>{int(r.n_discrepancies)} divergências</strong> em tolerância de {brl(r.tolerance_brl)} ({int(rejected)} recusados por regra de entrada da Receita).
+            <p className="ledger-desc">
+              Vetores comparados em {r.fields_compared.join(", ")} com <strong>{int(r.n_discrepancies)} divergências</strong> em tolerância de {brl(r.tolerance_brl)} ({int(rejected)} recusados por regra de entrada da Receita). Comparação técnica não significa endosso ou homologação pela Receita Federal.
             </p>
           </article>
 
-          <article className="bento-card">
-            <span className="bento-eyebrow">CONTROLE NEGATIVO</span>
-            <strong className="bento-metric">
-              {control.discrepancies ?? "n/d"} de {control.n_compared === undefined ? "n/d" : int(control.n_compared)}
+          <article className="ledger-card">
+            <span className="eyebrow">CONTROLE NEGATIVO (MUTAÇÃO HALF-UP)</span>
+            <strong className="ledger-metric">
+              {control.discrepancies ?? "n/d"} / {control.n_compared === undefined ? "n/d" : int(control.n_compared)}
             </strong>
-            <p className="bento-desc">
-              Ao trocar o arredondamento de half-even para half-up de propósito, a checagem acusou falhas reais, provando que o teste não é vazio.
-            </p>
-          </article>
-
-          <article className="bento-card">
-            <span className="bento-eyebrow">PILOTO DE MODELOS (DEV)</span>
-            <strong className="bento-metric">
-              {devStatuteRow ? pct(devStatuteRow.centavo_accuracy) : "n/d"} vs{" "}
-              {devClosedRow ? pct(devClosedRow.centavo_accuracy) : "n/d"}
-            </strong>
-            <p className="bento-desc">
-              Acerto ao centavo com e sem texto legal em {devStatuteRow?.n_items ?? "n/d"} itens. Mesmo com a lei no prompt, modelos ainda falham ao centavo.
+            <p className="ledger-desc">
+              Ao trocar o arredondamento de half-even para half-up de propósito, a checagem acusou falhas reais, provando que o teste detecta divergências.
             </p>
           </article>
         </div>
-
-        <article className="research-card" aria-label="Pesquisa complementar publicada no Zenodo">
-          <div className="research-copy">
-            <span className="research-eyebrow">PESQUISA COMPLEMENTAR · PREPRINT ABERTO NO ZENODO</span>
-            <h3>
-              Mesma tese medida em auditoria SPED: leitor sem loop + regras venceu o agente híbrido em 54 de 54 mundos.
-            </h3>
-            <p>
-              No preprint complementar publicado pelos autores (<em>Priced, not passed</em>, ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12), automação determinística superou todos os agentes medidos; o agente híbrido saiu mais caro em 45 de 54 mundos sem empate, enquanto o modelo usado uma única vez como transcritor para regras determinísticas teve 0 derrotas. Preprint exploratório, não revisado por pares e fora do escopo do código submetido.
-            </p>
-          </div>
-          <div className="research-aside">
-            <div className="research-stat">
-              <strong>54 / 54</strong>
-              <span>mundos sem empate (0 derrotas)</span>
-            </div>
-            <a
-              className="button-secondary button-sm"
-              href="https://doi.org/10.5281/zenodo.24697525"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ler preprint (Zenodo) ↗
-            </a>
-          </div>
-        </article>
 
         <ArtifactHashVerifier />
 
@@ -377,7 +377,7 @@ function EvidenceBand() {
               <div className="split-cell">
                 <h3>O que fica fora do recibo</h3>
                 <p className="lead-sm">
-                  O recibo valida a aritmética CBS/IBS/IS dadas as alíquotas de entrada. Ficam fora:
+                  O recibo confere a aritmética CBS/IBS/IS dadas as alíquotas de entrada. Ficam fora:
                 </p>
                 <ul className="plain-list">
                   {r.not_covered.map((item) => {
@@ -446,15 +446,15 @@ function ScenarioBand({ selection }: { selection: TimelineSelectionPayload | nul
     : undefined;
 
   return (
-    <section className="band band-tight" id="cenarios" aria-labelledby="scenario-section-title">
+    <section className="audit-band" id="cenarios" aria-labelledby="scenario-section-title">
       <div className="app-shell">
         <div className="band-head">
-          <h2 id="scenario-section-title" className="two-tone">
-            Split payment como hipótese.{" "}
-            <span>Nunca como regra já vigente.</span>
+          <p className="eyebrow">AUDITORIA 04 · CENÁRIO HIPOTÉTICO</p>
+          <h2 id="scenario-section-title" className="section-title">
+            Simule o split payment como hipótese.
           </h2>
           <p className="band-sub">
-            Previsto nos arts. 31 a 35 da LC 214/2025 e dependente de ato conjunto do CGIBS e da Receita. Ative o laboratório para simular prazo e custo financeiro sobre a operação selecionada.
+            Previsto nos arts. 31 a 35 da LC 214/2025 e dependente de ato conjunto do CGIBS e da Receita, o laboratório testa prazo e custo financeiro sobre a operação escolhida.
           </p>
         </div>
 
@@ -472,8 +472,6 @@ export default function ProductApp() {
     setSelection(next);
   }, []);
 
-  const r = evidenceData.rfb_receipt;
-
   return (
     <>
       <a className="skip-link" href="#conteudo">
@@ -483,60 +481,51 @@ export default function ProductApp() {
       <main id="conteudo" tabIndex={-1}>
         <GuidedDemoPlayer />
 
-        <div className="topbar-wrap">
-          <div className="topbar app-shell">
-            <a className="brand" href="#simulador">
-              <Logo label="Somi" className="brand-lockup" />
-              <span className="brand-product">Auditoria completa</span>
-            </a>
-            <nav className="topnav" aria-label="Navegação da auditoria">
-              <a href="#simulador">Simulador</a>
-              <a href="#duelo">Duelo LLM</a>
-              <a href="#evidencia">Prova RFB</a>
-              <a href="#cenarios">Split payment</a>
-            </nav>
-            <div className="topbar-actions">
-              <Link className="button-primary button-sm" href="/app/" data-testid="topbar-open-platform">
-                Abrir plataforma →
-              </Link>
+        <div className="cognition-editorial">
+          <div className="topbar-wrap">
+            <div className="topbar app-shell">
+              <a className="brand" href="#problema">
+                <Logo label="Somi" className="brand-lockup" />
+                <span className="brand-product">Fiscal</span>
+              </a>
+              <nav className="topnav" aria-label="Navegação da página">
+                <a href="#problema">O problema</a>
+                <a href="#benchmarks">Benchmarks</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#duelo">Duelo LLM</a>
+                <a href="#evidencia">Prova RFB</a>
+              </nav>
+              <div className="topbar-actions">
+                <Link className="button-primary button-sm" href="/app/" data-testid="topbar-open-platform">
+                  Abrir plataforma →
+                </Link>
+              </div>
             </div>
           </div>
+
+          <ProblemBand />
+          <BenchmarksBand />
+
+          <section className="audit-band" id="simulador" aria-labelledby="simulador-section-title">
+            <div className="app-shell">
+              <div className="band-head">
+                <p className="eyebrow">AUDITORIA 01 · SIMULADOR DETERMINÍSTICO</p>
+                <h2 id="simulador-section-title" className="section-title">
+                  Simule a transição ano a ano.
+                </h2>
+                <p className="band-sub">
+                  Escolha um setor, alterne o ano entre 2025 e 2033 e inspecione cada artigo aplicado no cálculo.
+                </p>
+              </div>
+
+              <TimelineCockpit onSelectionChange={handleSelectionChange} />
+            </div>
+          </section>
+
+          <DuelBand />
+          <EvidenceBand />
+          <ScenarioBand selection={selection} />
         </div>
-
-        <section className="hero-band" aria-labelledby="hero-title">
-          <div className="app-shell">
-            <div className="hero-head">
-              <div className="hero-stat-pill">
-                <span>REFORMA TRIBUTÁRIA BRASILEIRA 2025 A 2033</span>
-                <code>
-                  {int(r.n_compared)}/{int(r.n_vectors)} RECEITA ({int(r.n_discrepancies)} DIF.)
-                </code>
-              </div>
-              <h1 id="hero-title">Explore os números completos ou abra a plataforma.</h1>
-              <p className="hero-sub">
-                Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga de cada setor até 2033. O Somi Fiscal calcula no motor determinístico <code>contabench</code> e entrega a prova artigo por artigo.
-              </p>
-              <div className="hero-cta-row">
-                <Link className="button-primary" href="/app/" data-testid="hero-open-platform">
-                  Abrir plataforma livre →
-                </Link>
-                <Link className="button-secondary" href="/demo/">
-                  Tela cheia da demo guiada ↗
-                </Link>
-                <a className="button-secondary" href="#duelo">
-                  Ver duelo modelo vs. motor
-                </a>
-              </div>
-            </div>
-
-            <TimelineCockpit onSelectionChange={handleSelectionChange} />
-          </div>
-        </section>
-
-        <TelemetryTicker />
-        <DuelBand />
-        <EvidenceBand />
-        <ScenarioBand selection={selection} />
       </main>
 
       <div className="footer-wrap">
@@ -554,11 +543,12 @@ export default function ProductApp() {
               ·{" "}
               <a href="https://doi.org/10.5281/zenodo.24697525" target="_blank" rel="noopener noreferrer">
                 Preprint Zenodo (SPED)
-              </a>
+              </a>{" "}
+              · <Link href="/app/">Plataforma</Link> · <Link href="/demo/">Demo guiada</Link>
             </p>
           </div>
           <p>
-            Simulação com dados sintéticos, sem transações financeiras reais. Nenhum conteúdo desta página constitui parecer fiscal, contábil ou jurídico. O sistema mostra a prova; o profissional decide.
+            Simulação com dados sintéticos (Lucro Real e Presumido; Simples Nacional LC 123 fora do escopo), sem transações financeiras reais. Nenhum conteúdo desta página constitui parecer fiscal, contábil ou jurídico. O sistema mostra a prova; o profissional decide.
           </p>
         </footer>
       </div>

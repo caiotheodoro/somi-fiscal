@@ -1,0 +1,555 @@
+.figure {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.titleGroup {
+  min-width: 0;
+  flex: 1 1 320px;
+  display: grid;
+  gap: 6px;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--cb-mono, var(--font-mono));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cb-ink-3, #5c5855);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--cb-ink, #1a1919);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 64ch;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cb-ink-2, #4a4644);
+}
+
+/* Controls — strict 0px Cognition geometry, >=32px WCAG touch target */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 100%;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--cb-hairline-strong, rgba(26, 25, 25, 0.18));
+  border-radius: 0;
+  background: var(--cb-paper, #f7f6f5);
+  max-width: 100%;
+}
+
+.toggleBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cb-ink-2, #4a4644);
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.toggleBtn + .toggleBtn {
+  border-left: 1px solid var(--cb-hairline-strong, rgba(26, 25, 25, 0.18));
+}
+
+.toggleBtn:hover {
+  background: rgba(26, 25, 25, 0.05);
+  color: var(--cb-ink, #1a1919);
+}
+
+.toggleBtn:focus-visible,
+.bandBtn:focus-visible,
+.yearBtn:focus-visible,
+.svgScrollWrap:focus-visible {
+  outline: 2px solid var(--cb-ink, #1a1919);
+  outline-offset: 2px;
+}
+
+.toggleBtnActive {
+  background: var(--cb-ink, #1a1919);
+  color: #ffffff;
+}
+
+.toggleBtnActive:hover {
+  background: var(--cb-ink, #1a1919);
+  color: #ffffff;
+}
+
+.bandBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--cb-hairline-strong, rgba(26, 25, 25, 0.18));
+  border-radius: 0;
+  background: var(--cb-paper, #f7f6f5);
+  color: var(--cb-ink-2, #4a4644);
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  max-width: 100%;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.bandBtn:hover {
+  background: rgba(26, 25, 25, 0.05);
+  color: var(--cb-ink, #1a1919);
+}
+
+.bandBtnActive {
+  border-color: var(--cb-ink, #1a1919);
+  background: rgba(26, 25, 25, 0.06);
+  color: var(--cb-ink, #1a1919);
+}
+
+.bandSwatch {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--cb-accent, #c2440d);
+  background: rgba(232, 90, 25, 0.18);
+}
+
+/* Cognition SWE-2.1 signature plot header: Subject [Y] vs [X] */
+.plotStage {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.chartPillTitle {
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--cb-ink, #1a1919);
+  text-align: center;
+}
+
+.titleChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 0;
+  background: rgba(26, 25, 25, 0.05);
+  color: var(--cb-ink, #1a1919);
+}
+
+.titleVs {
+  color: var(--cb-ink-3, #5c5855);
+}
+
+/* Keyboard-focusable scroll container for <= 420px (WCAG 1.4.10 & 2.1.1) */
+.svgScrollWrap {
+  max-width: 100%;
+  overflow-x: visible;
+}
+
+.plotSvg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--cb-sans, var(--font-sans));
+}
+
+/* Cognition ExploitGym dotted gridlines & flat chrome */
+.gridLine {
+  stroke: rgba(26, 25, 25, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dualSpanBg {
+  fill: rgba(26, 25, 25, 0.035);
+}
+
+.markerRule {
+  stroke: rgba(26, 25, 25, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.regionLabel {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--cb-ink-3, #5c5855);
+  fill: currentColor;
+  letter-spacing: 0.015em;
+}
+
+.axisChipRect {
+  fill: rgba(26, 25, 25, 0.055);
+}
+
+.axisChipText {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cb-ink, #1a1919);
+  fill: currentColor;
+  letter-spacing: 0.017em;
+}
+
+.tickText {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cb-ink, #1a1919);
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+.tickTextActive {
+  font-weight: 700;
+  color: #a83808;
+  fill: currentColor;
+}
+
+.focusGuide {
+  stroke: var(--cb-ink, #1a1919);
+  stroke-width: 1;
+  stroke-opacity: 0.28;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Senate sensitivity bands (all alphas strictly in CSS) */
+.bandFillPrimary {
+  fill: #e85a19;
+  fill-opacity: 0.12;
+  stroke: #c2440d;
+  stroke-width: 1;
+  stroke-opacity: 0.32;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.bandFillSecondary {
+  fill: #2143b9;
+  fill-opacity: 0.1;
+  stroke: #2143b9;
+  stroke-width: 1;
+  stroke-opacity: 0.3;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.bandCallout {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--cb-ink-2, #4a4644);
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Series paths & knockout-halo dots */
+.seriesGroup {
+  transition: opacity 150ms ease-out;
+}
+
+.seriesDimmed {
+  opacity: 0.28;
+}
+
+.seriesLine {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.seriesLineSecondary {
+  stroke-width: 1.75;
+}
+
+.dotHalo {
+  fill: var(--cb-paper, #f7f6f5);
+}
+
+.hitCol {
+  fill: transparent;
+  cursor: pointer;
+}
+
+/* Direct end-of-line Cognition solid rectangular badges */
+.badgeHalo {
+  fill: var(--cb-paper, #f7f6f5);
+}
+
+.badgeText {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+.calloutPillHalo {
+  fill: var(--cb-paper, #f7f6f5);
+}
+
+.calloutPillBg {
+  fill: rgba(33, 67, 185, 0.1);
+  stroke: rgba(33, 67, 185, 0.38);
+  stroke-width: 1;
+}
+
+.calloutPillText {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--cb-blue, #2143b9);
+  fill: currentColor;
+}
+
+/* HTML Legend row (always readable at 12px down to 320px) */
+.legendRow {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--cb-ink-2, #4a4644);
+  font-variant-numeric: tabular-nums;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.legendSwatch {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+.legendStrong {
+  color: var(--cb-ink, #1a1919);
+  font-weight: 600;
+}
+
+/* Interactive Year Selector & Live BRL Readout Strip */
+.inspector {
+  border-top: 1px solid var(--cb-hairline, rgba(26, 25, 25, 0.1));
+  border-bottom: 1px solid var(--cb-hairline, rgba(26, 25, 25, 0.1));
+  padding: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.yearRail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.yearRailLabel {
+  margin-right: 6px;
+  font-family: var(--cb-mono, var(--font-mono));
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cb-ink-3, #5c5855);
+}
+
+.yearBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  min-width: 44px;
+  padding: 3px 8px;
+  border: 1px solid var(--cb-hairline, rgba(26, 25, 25, 0.12));
+  border-radius: 0;
+  background: transparent;
+  color: var(--cb-ink-2, #4a4644);
+  font-family: var(--cb-mono, var(--font-mono));
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+
+.yearBtn:hover {
+  border-color: var(--cb-ink, #1a1919);
+  color: var(--cb-ink, #1a1919);
+}
+
+.yearBtnActive {
+  background: var(--cb-ink, #1a1919);
+  border-color: var(--cb-ink, #1a1919);
+  color: #ffffff;
+}
+
+.yearBtnActive:hover {
+  background: var(--cb-ink, #1a1919);
+  color: #ffffff;
+}
+
+.liveReadout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px 18px;
+  font-family: var(--cb-sans, var(--font-sans));
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--cb-ink-2, #4a4644);
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutCard {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 2px solid var(--cb-hairline-strong, rgba(26, 25, 25, 0.2));
+}
+
+.readoutHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.readoutName {
+  font-weight: 600;
+  color: var(--cb-ink, #1a1919);
+}
+
+.readoutMono {
+  font-family: var(--cb-mono, var(--font-mono));
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cb-ink, #1a1919);
+}
+
+.readoutSub {
+  font-size: 11.5px;
+  color: var(--cb-ink-3, #5c5855);
+  overflow-wrap: anywhere;
+}
+
+.footnote {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--cb-ink-3, #5c5855);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .chartPillTitle {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .toggleBtn,
+  .bandBtn {
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .tickMinor {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .svgScrollWrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .plotSvg {
+    min-width: 480px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seriesGroup,
+  .toggleBtn,
+  .bandBtn,
+  .yearBtn {
+    transition: none;
+  }
+}

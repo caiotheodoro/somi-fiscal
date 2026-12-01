@@ -140,7 +140,7 @@ export function TimelineCockpit({
   const isZeroExport = slices.length === 0;
 
   return (
-    <section className={styles.stage} id="simulador" aria-label="Simulador da transição tributária 2025 a 2033">
+    <section className={styles.stage} aria-label="Simulador da transição tributária 2025 a 2033">
       {/* Top bar: CSV first in DOM (visually right via CSS order) + XLSX + 5 clean sector pills */}
       <div className={styles.toolbar}>
         <div className={styles.exportGroup}>
