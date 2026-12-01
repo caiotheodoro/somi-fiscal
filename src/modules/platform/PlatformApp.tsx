@@ -444,7 +444,7 @@ export function PlatformApp() {
           {view === "operacoes" && (
             <>
               <section className={styles.kpiGrid} aria-label="Indicadores principais">
-                <article className={styles.kpiCard}>
+                <article className={styles.kpiCard} data-testid="kpi-ativa">
                   <span className={styles.kpiLabel}>OPER. ATIVA ({year})</span>
                   <strong className={styles.kpiVal}>{formatBrl(row.answer.net_cash_payable_brl)}</strong>
                   <span className={styles.kpiMeta}>
@@ -452,7 +452,7 @@ export function PlatformApp() {
                   </span>
                 </article>
 
-                <article className={styles.kpiCard}>
+                <article className={styles.kpiCard} data-testid="kpi-industria">
                   <span className={styles.kpiLabel}>CHOQUE INDÚSTRIA (2025 → 2033)</span>
                   <strong className={`${styles.kpiVal} ${styles.textOk}`}>{indRel ?? "n/d"}</strong>
                   <span className={styles.kpiMeta}>
@@ -461,7 +461,7 @@ export function PlatformApp() {
                   </span>
                 </article>
 
-                <article className={styles.kpiCard}>
+                <article className={styles.kpiCard} data-testid="kpi-servico">
                   <span className={styles.kpiLabel}>CHOQUE SERVIÇO TI (2025 → 2033)</span>
                   <strong className={`${styles.kpiVal} ${styles.textDanger}`}>{srvRel ?? "n/d"}</strong>
                   <span className={styles.kpiMeta}>
@@ -610,7 +610,7 @@ export function PlatformApp() {
                     </span>
                   </div>
 
-                  <div className={styles.inspectorMetric}>
+                  <div className={styles.inspectorMetric} data-testid="inspector-amount">
                     <span>Valor a recolher pelo motor (débito bruto)</span>
                     <strong>{formatBrl(row.answer.net_cash_payable_brl)}</strong>
                     <div className={styles.miniPair}>
@@ -710,7 +710,7 @@ export function PlatformApp() {
                     </dl>
                   </div>
 
-                  <div className={styles.inspectorSection}>
+                  <div className={styles.inspectorSection} data-testid="inspector-proof">
                     <h3>Árvore de prova ({row.proof_dag.length} passos)</h3>
                     <ProofDagExplorer
                       steps={row.proof_dag}
@@ -851,13 +851,13 @@ export function PlatformApp() {
                 )}
 
                 <div className={styles.compare3}>
-                  <article className={`${styles.compareCard} ${styles.compareEngine}`}>
+                  <article className={`${styles.compareCard} ${styles.compareEngine}`} data-testid="compare-engine">
                     <span className={styles.compareTag}>MOTOR DETERMINÍSTICO (CONTABENCH)</span>
                     <strong>{formatBrl(activeTruth)}</strong>
                     <p>Referência exata com {activeTicket.proof_dag.length} passos citáveis na árvore de prova.</p>
                   </article>
 
-                  <article className={styles.compareCard}>
+                  <article className={styles.compareCard} data-testid="compare-closed">
                     <span className={styles.compareTag}>MODELO SEM TEXTO DA LEI</span>
                     <strong>
                       {activeTicket.closed_book.parsed_ok
@@ -873,7 +873,7 @@ export function PlatformApp() {
                     </p>
                   </article>
 
-                  <article className={styles.compareCard}>
+                  <article className={styles.compareCard} data-testid="compare-statute">
                     <span className={styles.compareTag}>MODELO COM TEXTO INTEGRAL DA LEI</span>
                     <strong>
                       {activeTicket.oracle_statute.parsed_ok
@@ -941,7 +941,7 @@ export function PlatformApp() {
           {view === "auditoria" && (
             <div className={styles.singleCol}>
               <div className={styles.auditCards}>
-                <article className={`${styles.auditCard} ${styles.auditCardDark}`}>
+                <article className={`${styles.auditCard} ${styles.auditCardDark}`} data-testid="audit-rfb">
                   <span>PARIDADE RECEITA FEDERAL ({rfb.rfb_db_version.version})</span>
                   <strong>
                     {intPt(rfb.n_compared)} / {intPt(rfb.n_vectors)}
@@ -952,7 +952,7 @@ export function PlatformApp() {
                   </p>
                 </article>
 
-                <article className={styles.auditCard}>
+                <article className={styles.auditCard} data-testid="audit-neg">
                   <span>CONTROLE NEGATIVO (HALF-UP)</span>
                   <strong>
                     {negControl.discrepancies ?? "n/d"} / {negControl.n_compared ?? "n/d"}
@@ -960,7 +960,7 @@ export function PlatformApp() {
                   <p>Mutação proposital de arredondamento acusou divergências reais na conferência.</p>
                 </article>
 
-                <article className={styles.auditCard}>
+                <article className={styles.auditCard} data-testid="audit-zenodo">
                   <span>PREPRINT COMPLEMENTAR (ZENODO SPED)</span>
                   <strong>54 / 54</strong>
                   <p>

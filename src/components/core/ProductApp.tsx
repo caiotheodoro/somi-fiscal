@@ -9,6 +9,7 @@ import { ScenarioLab } from "@/modules/scenario-lab";
 import { amountDelta, findPreset, findRow } from "@/modules/time-machine/selectors";
 import { formatRelativeChange } from "@/modules/time-machine/money";
 import { Logo } from "@/brand/somi/logo";
+import { GuidedDemoPlayer } from "@/modules/guided-demo/GuidedDemoPlayer";
 import { TimelineCockpit, type TimelineSelectionPayload } from "@/modules/timeline-cockpit/TimelineCockpit";
 
 type ScoreRow = EvalRow & {
@@ -479,28 +480,29 @@ export default function ProductApp() {
         Pular para o conteúdo
       </a>
 
-      <div className="topbar-wrap">
-        <header className="topbar app-shell">
-          <a className="brand" href="#conteudo">
-            <Logo label="Somi" className="brand-lockup" />
-            <span className="brand-product">Fiscal</span>
-          </a>
-          <nav className="topnav" aria-label="Navegação principal">
-            <a href="#simulador">Simulador</a>
-            <a href="#duelo">Duelo LLM</a>
-            <a href="#evidencia">Prova RFB</a>
-            <a href="#cenarios">Split payment</a>
-          </nav>
-          <div className="topbar-actions">
-            <span className="topbar-pill">Sem login</span>
-            <Link className="button-primary button-sm" href="/app/" data-testid="topbar-open-platform">
-              Abrir plataforma →
-            </Link>
-          </div>
-        </header>
-      </div>
-
       <main id="conteudo" tabIndex={-1}>
+        <GuidedDemoPlayer />
+
+        <div className="topbar-wrap">
+          <div className="topbar app-shell">
+            <a className="brand" href="#simulador">
+              <Logo label="Somi" className="brand-lockup" />
+              <span className="brand-product">Auditoria completa</span>
+            </a>
+            <nav className="topnav" aria-label="Navegação da auditoria">
+              <a href="#simulador">Simulador</a>
+              <a href="#duelo">Duelo LLM</a>
+              <a href="#evidencia">Prova RFB</a>
+              <a href="#cenarios">Split payment</a>
+            </nav>
+            <div className="topbar-actions">
+              <Link className="button-primary button-sm" href="/app/" data-testid="topbar-open-platform">
+                Abrir plataforma →
+              </Link>
+            </div>
+          </div>
+        </div>
+
         <section className="hero-band" aria-labelledby="hero-title">
           <div className="app-shell">
             <div className="hero-head">
@@ -510,17 +512,17 @@ export default function ProductApp() {
                   {int(r.n_compared)}/{int(r.n_vectors)} RECEITA ({int(r.n_discrepancies)} DIF.)
                 </code>
               </div>
-              <h1 id="hero-title">O imposto muda todo ano. A conta não pode chutar.</h1>
+              <h1 id="hero-title">Explore os números completos ou abra a plataforma.</h1>
               <p className="hero-sub">
                 Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga de cada setor até 2033. O Somi Fiscal calcula no motor determinístico <code>contabench</code> e entrega a prova artigo por artigo.
               </p>
               <div className="hero-cta-row">
                 <Link className="button-primary" href="/app/" data-testid="hero-open-platform">
-                  Abrir plataforma →
+                  Abrir plataforma livre →
                 </Link>
-                <a className="button-secondary" href="#simulador">
-                  Simular aqui
-                </a>
+                <Link className="button-secondary" href="/demo/">
+                  Tela cheia da demo guiada ↗
+                </Link>
                 <a className="button-secondary" href="#duelo">
                   Ver duelo modelo vs. motor
                 </a>
