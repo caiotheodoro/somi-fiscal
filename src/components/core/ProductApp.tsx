@@ -235,8 +235,17 @@ function ProblemBand() {
                 rel="noopener noreferrer"
               >
                 paper aberto no Zenodo ↗
+              </a>{" "}
+              (código em{" "}
+              <a
+                className="proof-link"
+                href="https://github.com/caiotheodoro/malha"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                caiotheodoro/malha ↗
               </a>
-              , a mesma tese venceu agentes híbridos em 54 de 54 mundos SPED (pesquisa complementar exploratória).
+              ), a mesma tese venceu agentes híbridos em 54 de 54 mundos SPED (pesquisa complementar exploratória).
             </p>
           </li>
         </ol>
@@ -375,6 +384,15 @@ function EvidenceBand() {
                 rel="noopener noreferrer"
               >
                 DOI 10.5281/zenodo.24697525 ↗
+              </a>{" "}
+              ·{" "}
+              <a
+                className="proof-link"
+                href="https://github.com/caiotheodoro/malha"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub malha ↗
               </a>
             </p>
           </article>
@@ -570,13 +588,25 @@ export default function ProductApp() {
               <span className="brand-product">Fiscal</span>
             </div>
             <p>
-              Motor <code>contabench</code> commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span> ·{" "}
-              <a href="/data/artifact-manifest.json">
-                <code>public/data/artifact-manifest.json</code>
+              Motor{" "}
+              <a href="https://github.com/caiotheodoro/contabench" target="_blank" rel="noopener noreferrer">
+                <code>contabench</code>
+              </a>{" "}
+              commit <span className="mono">{presetsData.engine.commit.slice(0, 12)}</span> ·{" "}
+              <a href="https://github.com/caiotheodoro/somi-fiscal" target="_blank" rel="noopener noreferrer">
+                GitHub somi-fiscal
+              </a>{" "}
+              ·{" "}
+              <a href="https://github.com/caiotheodoro/malha" target="_blank" rel="noopener noreferrer">
+                GitHub malha (SPED)
               </a>{" "}
               ·{" "}
               <a href="https://doi.org/10.5281/zenodo.24697525" target="_blank" rel="noopener noreferrer">
-                Preprint Zenodo (SPED)
+                Preprint Zenodo (DOI)
+              </a>{" "}
+              ·{" "}
+              <a href="/data/artifact-manifest.json">
+                <code>artifact-manifest.json</code>
               </a>{" "}
               · <Link href="/app/">Plataforma</Link> · <Link href="/demo/">Demo guiada</Link>
             </p>

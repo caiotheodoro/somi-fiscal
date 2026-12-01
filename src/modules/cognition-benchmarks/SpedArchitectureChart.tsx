@@ -139,14 +139,24 @@ export function SpedArchitectureChart() {
         <p className={styles.footnote}>
           Preprint aberto &ldquo;Priced, not passed&rdquo; (ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12). Pesquisa complementar exploratória dos autores, não revisada por pares e fora do escopo do código submetido.
         </p>
-        <a
-          className={styles.zenodoLink}
-          href="https://doi.org/10.5281/zenodo.24697525"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ler preprint no Zenodo (DOI 10.5281/zenodo.24697525)
-        </a>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px" }}>
+          <a
+            className={styles.zenodoLink}
+            href="https://doi.org/10.5281/zenodo.24697525"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ler preprint no Zenodo (DOI 10.5281/zenodo.24697525)
+          </a>
+          <a
+            className={styles.zenodoLink}
+            href="https://github.com/caiotheodoro/malha"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Repositório malha (GitHub) ↗
+          </a>
+        </div>
       </div>
     </article>
   );
