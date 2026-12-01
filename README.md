@@ -4,7 +4,8 @@
 
 > **Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga tributária de cada setor até 2033.** O Somi Fiscal calcula no motor determinístico `contabench`, expõe a árvore de prova com artigos de lei e limites de cobertura na mesma tela, e prova empiricamente por que modelos de linguagem não podem calcular tributo. **A IA explica; quem calcula é o motor.**
 
-- **Aplicação em produção (zero login):** https://somi-fiscal.vercel.app
+- **Apresentação + simulador (zero login):** https://somi-fiscal.vercel.app
+- **Plataforma interativa / Workspace (zero login):** https://somi-fiscal.vercel.app/app/
 - **Motor determinístico (público, Apache-2.0):** [`caiotheodoro/contabench`](https://github.com/caiotheodoro/contabench) (`00efd98e2237`, criado em 2026-11-25)
 - **Preprint complementar (SPED, acesso aberto):** https://doi.org/10.5281/zenodo.24697525
 - **Vídeo de demonstração (PT-BR, ≤ 3 min):** _[adicionar URL pública do YouTube antes do envio final]_

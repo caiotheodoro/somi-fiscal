@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { artifactManifest, brl, duelReplay, evalScorecard, evidenceData, pct, presetsData } from "@/lib/data";
 import type { EvalRow } from "@/lib/types";
@@ -492,9 +493,9 @@ export default function ProductApp() {
           </nav>
           <div className="topbar-actions">
             <span className="topbar-pill">Sem login</span>
-            <a className="button-primary button-sm" href="#evidencia">
-              Ver prova RFB
-            </a>
+            <Link className="button-primary button-sm" href="/app/" data-testid="topbar-open-platform">
+              Abrir plataforma →
+            </Link>
           </div>
         </header>
       </div>
@@ -514,8 +515,11 @@ export default function ProductApp() {
                 Em 1º de janeiro de 2027, a CBS substitui PIS e Cofins e redesenha a carga de cada setor até 2033. O Somi Fiscal calcula no motor determinístico <code>contabench</code> e entrega a prova artigo por artigo.
               </p>
               <div className="hero-cta-row">
-                <a className="button-primary" href="#simulador">
-                  Simular 2025 a 2033
+                <Link className="button-primary" href="/app/" data-testid="hero-open-platform">
+                  Abrir plataforma →
+                </Link>
+                <a className="button-secondary" href="#simulador">
+                  Simular aqui
                 </a>
                 <a className="button-secondary" href="#duelo">
                   Ver duelo modelo vs. motor

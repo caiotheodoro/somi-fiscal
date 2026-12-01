@@ -8,7 +8,7 @@ Updated state: 2026-11-30 (pre-freeze working integration).
 |---|---|
 | Event & Track | **Hack Brasil 2026 — Trilha 05 (Pagamentos & Finanças)** |
 | Team | **Caio Theodoro & Matheus Theodoro** |
-| Production URL (zero login) | https://somi-fiscal.vercel.app |
+| Production URL (zero login) | https://somi-fiscal.vercel.app (landing) · https://somi-fiscal.vercel.app/app/ (plataforma interativa) |
 | Primary Repository (web + proofs) | https://github.com/caiotheodoro/somi-fiscal (`Apache-2.0`) |
 | Engine Repository (deterministic math) | https://github.com/caiotheodoro/contabench (`PUBLIC`, `Apache-2.0`, commit `00efd98e223757e196ea96254436aa2b0affb2eb`) |
 | Companion Open-Access Paper (outside submitted code) | https://doi.org/10.5281/zenodo.24697525 (*Priced, not passed*, SPED audit study, CC-BY-4.0) |
