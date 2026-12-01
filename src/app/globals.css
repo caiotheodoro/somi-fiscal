@@ -207,7 +207,7 @@ main:focus-visible { outline: none; }
 
 /* Editorial & Audit Bands */
 .editorial-band {
-  padding: 80px 0 72px;
+  padding: 40px 0 36px;
   background: var(--cb-paper, #f7f6f5);
 }
 
@@ -217,7 +217,7 @@ main:focus-visible { outline: none; }
 }
 
 .audit-band {
-  padding: 64px 0;
+  padding: 36px 0;
   background: var(--cb-paper, #f7f6f5);
 }
 
@@ -257,8 +257,62 @@ main:focus-visible { outline: none; }
   color: var(--cb-ink-2, #4a4644);
 }
 
+.clarity-grid {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  background: var(--cb-surface, #ffffff);
+  border: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
+}
+
+.clarity-grid li {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border-left: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
+}
+
+.clarity-grid li:first-child {
+  border-left: 0;
+}
+
+.clarity-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--cb-ink, #1a1919);
+}
+
+.clarity-desc {
+  margin: 0;
+  font-family: var(--cb-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--cb-ink-2, #4a4644);
+}
+
+.proof-link {
+  color: var(--cb-blue, #2143b9);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.proof-link:hover {
+  text-decoration-style: solid;
+}
+
 .proof-strip {
-  margin: 40px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -272,7 +326,7 @@ main:focus-visible { outline: none; }
   display: grid;
   align-content: start;
   gap: 6px;
-  padding: 22px 24px;
+  padding: 16px 20px;
   border-left: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08));
 }
 
@@ -298,15 +352,15 @@ main:focus-visible { outline: none; }
 }
 
 .timeline-wrap {
-  margin-top: 40px;
+  margin-top: 20px;
 }
 
 /* Band headings */
 .band-head {
   max-width: 720px;
-  margin-bottom: 32px;
+  margin-bottom: 18px;
   display: grid;
-  gap: 10px;
+  gap: 6px;
 }
 
 .section-title {
@@ -331,12 +385,12 @@ main:focus-visible { outline: none; }
 /* Section 2: Benchmark vertical stack */
 .benchmark-stack {
   display: grid;
-  gap: 48px;
+  gap: 24px;
 }
 
 .benchmark-item {
   min-width: 0;
-  padding-top: 44px;
+  padding-top: 22px;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -356,10 +410,10 @@ main:focus-visible { outline: none; }
   box-shadow: none;
 }
 
-/* 2-column RFB & negative control verification ledger */
+/* 3-column RFB, negative control, and Zenodo verification ledger */
 .verify-ledger {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -592,6 +646,9 @@ pre.raw { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); back
   .editorial-band { padding: 52px 0 48px; }
   .audit-band { padding: 48px 0; }
 
+  .clarity-grid { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .clarity-grid li { padding: 16px 18px; border-left: 0; border-top: 1px solid var(--cb-hairline, rgba(0, 0, 0, 0.08)); }
+  .clarity-grid li:first-child { border-top: 0; }
   .proof-strip { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
   .proof-strip li {
     padding: 16px 0;

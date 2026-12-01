@@ -188,40 +188,58 @@ function ProblemBand() {
     <section className="editorial-band" id="problema" aria-labelledby="thesis-title">
       <div className="app-shell">
         <div className="thesis-head">
-          <p className="eyebrow">TRANSIÇÃO TRIBUTÁRIA · 2025 A 2033</p>
-          <h1 id="thesis-title">O que muda no Brasil de 2025 a 2033.</h1>
+          <p className="eyebrow">SOMI FISCAL · REFORMA TRIBUTÁRIA BRASILEIRA (2025 A 2033)</p>
+          <h1 id="thesis-title">A IA explica o imposto. O motor determinístico faz a conta.</h1>
           <p className="thesis-lead">
-            Entre 2026 e 2032, o Brasil cobra os dois sistemas tributários na mesma nota fiscal. Planilhas quebram quando a regra muda todo ano, e modelos de linguagem erram a conta ao centavo mesmo com a lei inteira no prompt.
+            De 2026 a 2032, empresas brasileiras vão calcular dois sistemas de imposto ao mesmo tempo na mesma nota. Planilhas quebram todo ano e modelos de linguagem erram ao centavo mesmo lendo a lei inteira.
           </p>
         </div>
 
-        <ul className="proof-strip" aria-label="Indicadores verificados do motor e da pesquisa">
+        <ol className="clarity-grid" aria-label="Resumo em três passos: problema, solução e prova">
           <li>
-            <span className="eyebrow">PARIDADE RECEITA FEDERAL</span>
-            <strong className="proof-strip-metric">
-              {int(r.n_compared)} / {int(r.n_vectors)}
+            <span className="eyebrow">01 · O PROBLEMA</span>
+            <strong className="clarity-title">
+              Dois regimes na mesma nota ({indRel ?? "n/d"} indústria vs {srvRel ?? "n/d"} TI)
             </strong>
-            <p className="proof-strip-desc">
-              Vetores iguais à calculadora open-source da Receita ({int(r.n_discrepancies)} divergências em {brl(r.tolerance_brl)}).
+            <p className="clarity-desc">
+              ICMS, ISS, PIS, Cofins, CBS e IBS convivem de 2026 a 2032 sob a EC 132/2023 e a LC 214/2025. Um erro de cálculo distorce margem e preço, e modelos de linguagem ainda erram ao centavo.
             </p>
           </li>
           <li>
-            <span className="eyebrow">IMPACTO ENTRE SETORES (2025 A 2033)</span>
-            <strong className="proof-strip-metric">
-              {indRel ?? "n/d"} / {srvRel ?? "n/d"}
+            <span className="eyebrow">02 · O QUE RESOLVEMOS</span>
+            <strong className="clarity-title">Leitura com IA, cálculo exato em motor aberto</strong>
+            <p className="clarity-desc">
+              A IA lê o caso, explica a regra e aponta divergências. O motor aberto{" "}
+              <a
+                className="proof-link"
+                href="https://github.com/caiotheodoro/contabench"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                contabench ↗
+              </a>{" "}
+              faz toda a conta em Decimal e entrega o artigo exato da lei para o profissional assinar.
+            </p>
+          </li>
+          <li>
+            <span className="eyebrow">03 · A PROVA E O PAPER</span>
+            <strong className="clarity-title">
+              {int(r.n_compared)}/{int(r.n_vectors)} Receita ({int(r.n_discrepancies)} dif.) · 54/54 SPED
             </strong>
-            <p className="proof-strip-desc">
-              Móveis B2B cai e serviço de TI sobe sob a mesma reforma (EC 132/2023 e LC 214/2025).
+            <p className="clarity-desc">
+              Paridade em {brl(r.tolerance_brl)} contra a calculadora open-source da Receita. No{" "}
+              <a
+                className="proof-link"
+                href="https://doi.org/10.5281/zenodo.24697525"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                paper aberto no Zenodo ↗
+              </a>
+              , a mesma tese venceu agentes híbridos em 54 de 54 mundos SPED (pesquisa complementar exploratória).
             </p>
           </li>
-          <li>
-            <span className="eyebrow">ESTUDO COMPLEMENTAR SPED (ZENODO)</span>
-            <strong className="proof-strip-metric">54 / 54</strong>
-            <p className="proof-strip-desc">
-              Mundos sem empate onde leitor em passada única + regras determinísticas teve 0 derrotas contra agente híbrido.
-            </p>
-          </li>
-        </ul>
+        </ol>
 
         <div className="timeline-wrap">
           <BrazilReformTimeline />
@@ -342,6 +360,22 @@ function EvidenceBand() {
             </strong>
             <p className="ledger-desc">
               Ao trocar o arredondamento de half-even para half-up de propósito, a checagem acusou falhas reais, provando que o teste detecta divergências.
+            </p>
+          </article>
+
+          <article className="ledger-card">
+            <span className="eyebrow">PAPER ABERTO NO ZENODO (SPED)</span>
+            <strong className="ledger-metric">54 / 54</strong>
+            <p className="ledger-desc">
+              Preprint complementar <em>Priced, not passed</em> (ECD e EFD-Contribuições sob a Lei 8.218/1991, art. 12): leitor sem loop + regras teve 0 derrotas contra agente híbrido. Estudo exploratório, não revisado por pares e fora do código submetido.{" "}
+              <a
+                className="proof-link"
+                href="https://doi.org/10.5281/zenodo.24697525"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                DOI 10.5281/zenodo.24697525 ↗
+              </a>
             </p>
           </article>
         </div>

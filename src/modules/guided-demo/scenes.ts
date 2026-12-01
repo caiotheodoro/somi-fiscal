@@ -82,7 +82,7 @@ export function buildDemoScenes(): DemoScene[] {
           id: "choque",
           kind: "show",
           tieOut: { targets: ["kpi-industria", "kpi-servico"] },
-          say: `Em 2027, a CBS substitui PIS e Cofins. Até 2033, na indústria de móveis o débito bruto cai ${indRel}; em serviço de tecnologia, sobe ${srvRel}.`,
+          say: `O Somi Fiscal calcula a Reforma Tributária (2025 a 2033) sem palpite de IA. Sob a mesma lei, a indústria cai ${indRel} e o serviço de TI sobe ${srvRel}.`,
           holdMs: 4200,
           trail: {
             by: "somi",
