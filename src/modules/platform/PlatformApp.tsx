@@ -103,6 +103,37 @@ async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
     .join("");
 }
 
+function RailIcon({ kind }: { kind: NavView }) {
+  if (kind === "operacoes") {
+    return (
+      <svg className={styles.navIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M3 9.5L10 3.5l7 6V16.5a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9.5Z" />
+      </svg>
+    );
+  }
+  if (kind === "revisao") {
+    return (
+      <svg className={styles.navIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M4 5.5h12M4 10h8M4 14.5h6M13.5 13l1.8 1.8L18 11.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === "tesouraria") {
+    return (
+      <svg className={styles.navIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <rect x="3" y="4.5" width="14" height="11" rx="2" />
+        <path d="M3 8.5h14" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={styles.navIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M10 2.8l6 2.4v4.6c0 3.8-2.6 6.4-6 7.4-3.4-1-6-3.6-6-7.4V5.2l6-2.4Z" />
+      <path d="M7.5 10l1.8 1.8L12.8 8.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function PlatformApp() {
   const baseScheduleId = String(presetsData.rate_schedule.schedule_id);
   const [view, setView] = useState<NavView>("operacoes");
@@ -110,7 +141,6 @@ export function PlatformApp() {
   const [year, setYear] = useState<number>(2027);
   const [scheduleId, setScheduleId] = useState<string>(baseScheduleId);
 
-  // Ordered review queue (primary cases first, dev_T6_0007 at top)
   const queueExamples = useMemo(() => {
     const rank = (ex: DuelExample) => {
       if (ex.task_id === "dev_T6_0007") return 0;
@@ -125,7 +155,6 @@ export function PlatformApp() {
   const [opDecisions, setOpDecisions] = useState<Record<string, DecisionRecord>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Web Crypto SHA-256 state
   const [shaState, setShaState] = useState<"idle" | "running" | "done" | "error">("idle");
   const [shaRows, setShaRows] = useState<Array<{ file: string; ok: boolean; actual: string | null }>>([]);
   const [shaError, setShaError] = useState<string | null>(null);
@@ -156,7 +185,6 @@ export function PlatformApp() {
     ? formatRelativeChange(deltaVs2025.deltaCents, deltaVs2025.baselineCents)
     : null;
 
-  // Sectoral benchmarks for KPI cards
   const industria = findPreset(activeData, "industria-moveis");
   const ind25 = industria ? findRow(industria, 2025) : undefined;
   const ind33 = industria ? findRow(industria, 2033) : undefined;
@@ -178,7 +206,6 @@ export function PlatformApp() {
     [preset],
   );
 
-  // Queue metrics
   const pendingCount = queueExamples.length - Object.keys(ticketDecisions).length;
   const activeTicket = queueExamples.find((e) => e.task_id === selectedTaskId) ?? queueExamples[0];
   const activeTruth = activeTicket ? truthTaxBrl(activeTicket) : null;
@@ -276,114 +303,154 @@ export function PlatformApp() {
   const negControl = (rfb.negative_control ?? {}) as { discrepancies?: number; n_compared?: number };
   const shaOkCount = shaRows.filter((r) => r.ok).length;
 
+  const viewTitle: Record<NavView, string> = {
+    operacoes: "Carteira de operações",
+    revisao: "Fila de revisão fiscal",
+    tesouraria: "Tesouraria e split payment",
+    auditoria: "Auditoria e prova RFB",
+  };
+
   return (
     <div className={styles.shell}>
-      {/* Left SaaS Sidebar */}
-      <aside className={styles.sidebar} aria-label="Navegação da plataforma Somi Fiscal">
-        <div className={styles.sideTop}>
-          <Link href="/" className={styles.brand}>
-            <Logo label="Somi" className={styles.brandLockup} />
-            <span className={styles.brandTag}>Fiscal</span>
-          </Link>
-
-          <div className={styles.orgCard}>
-            <span className={styles.orgEyebrow}>AMBIENTE DEMONSTRATIVO</span>
-            <strong>Grupo Sintético BR</strong>
-            <span className={styles.orgSub}>Lucro Real e Presumido · 5 operações</span>
-          </div>
-
-          <nav className={styles.nav} aria-label="Módulos da plataforma">
-            <button
-              type="button"
-              data-testid="nav-operacoes"
-              aria-current={view === "operacoes" ? "page" : undefined}
-              className={view === "operacoes" ? `${styles.navBtn} ${styles.navBtnActive}` : styles.navBtn}
-              onClick={() => setView("operacoes")}
-            >
-              <span>Carteira e Operações</span>
-              <span className={styles.navBadge}>{activeData.presets.length}</span>
-            </button>
-
-            <button
-              type="button"
-              data-testid="nav-revisao"
-              aria-current={view === "revisao" ? "page" : undefined}
-              className={view === "revisao" ? `${styles.navBtn} ${styles.navBtnActive}` : styles.navBtn}
-              onClick={() => setView("revisao")}
-            >
-              <span>Fila de Revisão IA</span>
-              <span
-                data-testid="queue-pending-badge"
-                className={pendingCount > 0 ? `${styles.navBadge} ${styles.navBadgeAlert}` : styles.navBadge}
-              >
-                {pendingCount}
+      {/* 220px Warm Stone Left Rail (Somi Lime layout) */}
+      <aside className={styles.rail} aria-label="Navegação da plataforma Somi Fiscal">
+        <div className={styles.railHead}>
+          <Link href="/" className={styles.companySwitcher} title="Voltar para a demonstração guiada">
+            <span className={styles.companyLeft}>
+              <Logo label="Somi" className={styles.brandLockup} />
+              <span>
+                <span className={styles.companyName}>Grupo Sintético BR</span>
+                <span className={styles.companySub}>Lucro Real · Presumido</span>
               </span>
-            </button>
-
-            <button
-              type="button"
-              data-testid="nav-tesouraria"
-              aria-current={view === "tesouraria" ? "page" : undefined}
-              className={view === "tesouraria" ? `${styles.navBtn} ${styles.navBtnActive}` : styles.navBtn}
-              onClick={() => setView("tesouraria")}
-            >
-              <span>Tesouraria e Caixa</span>
-              <span className={styles.navBadge}>Hipótese</span>
-            </button>
-
-            <button
-              type="button"
-              data-testid="nav-auditoria"
-              aria-current={view === "auditoria" ? "page" : undefined}
-              className={view === "auditoria" ? `${styles.navBtn} ${styles.navBtnActive}` : styles.navBtn}
-              onClick={() => setView("auditoria")}
-            >
-              <span>Auditoria e Prova RFB</span>
-              <span className={styles.navBadge}>SHA-256</span>
-            </button>
-          </nav>
+            </span>
+          </Link>
         </div>
 
-        <div className={styles.sideFoot}>
-          <div className={styles.engineStatus}>
-            <span className={styles.statusDot} aria-hidden="true" />
+        <nav className={styles.railNav} aria-label="Navegação principal">
+          <ul className={styles.navList}>
+            <li>
+              <button
+                type="button"
+                data-testid="nav-operacoes"
+                aria-current={view === "operacoes" ? "page" : undefined}
+                className={view === "operacoes" ? `${styles.navItem} ${styles.navItemOn}` : styles.navItem}
+                onClick={() => setView("operacoes")}
+              >
+                <span className={styles.navItemLeft}>
+                  <RailIcon kind="operacoes" />
+                  <span>Início</span>
+                </span>
+                <span className={styles.navCount}>{activeData.presets.length}</span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                data-testid="nav-revisao"
+                aria-current={view === "revisao" ? "page" : undefined}
+                className={view === "revisao" ? `${styles.navItem} ${styles.navItemOn}` : styles.navItem}
+                onClick={() => setView("revisao")}
+              >
+                <span className={styles.navItemLeft}>
+                  <RailIcon kind="revisao" />
+                  <span>Revisão IA</span>
+                </span>
+                <span
+                  data-testid="queue-pending-badge"
+                  className={pendingCount > 0 ? `${styles.navCount} ${styles.navCountWarn}` : styles.navCount}
+                >
+                  {pendingCount}
+                </span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                data-testid="nav-tesouraria"
+                aria-current={view === "tesouraria" ? "page" : undefined}
+                className={view === "tesouraria" ? `${styles.navItem} ${styles.navItemOn}` : styles.navItem}
+                onClick={() => setView("tesouraria")}
+              >
+                <span className={styles.navItemLeft}>
+                  <RailIcon kind="tesouraria" />
+                  <span>Tesouraria</span>
+                </span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                data-testid="nav-auditoria"
+                aria-current={view === "auditoria" ? "page" : undefined}
+                className={view === "auditoria" ? `${styles.navItem} ${styles.navItemOn}` : styles.navItem}
+                onClick={() => setView("auditoria")}
+              >
+                <span className={styles.navItemLeft}>
+                  <RailIcon kind="auditoria" />
+                  <span>Auditoria RFB</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <div>
+            <div className={styles.navGroupLabel}>Operações ({year})</div>
+            <ul className={styles.navList}>
+              {activeData.presets.map((p) => {
+                const active = view === "operacoes" && p.id === preset.id;
+                return (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      className={active ? `${styles.navItem} ${styles.navItemOn}` : styles.navItem}
+                      onClick={() => {
+                        setPresetId(p.id);
+                        setView("operacoes");
+                      }}
+                    >
+                      <span className={styles.navItemLeft}>
+                        <span className={styles.opDot} aria-hidden="true" />
+                        <span>{splitTitle(p.label)}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </nav>
+
+        <div className={styles.railFoot}>
+          <div className={styles.engineLine}>
+            <span className={styles.greenDot} aria-hidden="true" />
             <span>
-              Motor <code>contabench</code>{" "}
-              <span className={styles.mono}>{presetsData.engine.commit.slice(0, 8)}</span>
+              <code>contabench</code> <span className={styles.mono}>{presetsData.engine.commit.slice(0, 8)}</span>
             </span>
           </div>
-          <p className={styles.sideNote}>
-            Simulação com dados sintéticos. Simples Nacional não coberto. Não constitui parecer fiscal.
-          </p>
+          <p className={styles.footNote}>Dados sintéticos · Simples Nacional não coberto · Não é parecer fiscal.</p>
           <Link href="/" className={styles.backLink}>
-            ← Voltar para a apresentação
+            ← Demonstração guiada
           </Link>
         </div>
       </aside>
 
-      {/* Main Workspace Area */}
-      <div className={styles.workspace}>
-        {/* Sticky Top Command Bar */}
-        <header className={styles.topbar}>
-          <div className={styles.topTitle}>
-            <h1>
-              {view === "operacoes" && "Carteira de Operações 2025–2033"}
-              {view === "revisao" && "Fila de Revisão Fiscal (IA vs. Motor)"}
-              {view === "tesouraria" && "Tesouraria e Split Payment (Hipótese)"}
-              {view === "auditoria" && "Centro de Auditoria e Integridade"}
-            </h1>
-            <span className={styles.topSub}>
-              {view === "operacoes" && `Competência ${year} · ${era.label} · ${isCounterfactual ? "Cenário Senado contrafactual" : "Cenário base MF"}`}
-              {view === "revisao" && `Execuções reais gravadas (${cleanModel(duelReplay.model_id)}) auditadas contra o motor determinístico`}
-              {view === "tesouraria" && `Base ativa: ${splitTitle(preset.label)} (${year}) · LC 214/2025, arts. 31 a 35`}
-              {view === "auditoria" && `Paridade RFB ${rfb.rfb_db_version.version} + verificador criptográfico + preprint Zenodo`}
-            </span>
+      {/* Main ShellPage Canvas (pure white #ffffff) */}
+      <div className={styles.main}>
+        {/* 56px Sticky PageHeading Bar */}
+        <header className={styles.headingBar}>
+          <div className={styles.breadcrumb}>
+            <span>Grupo Sintético BR</span>
+            <span className={styles.crumbSep} aria-hidden="true">›</span>
+            <strong>{viewTitle[view]}</strong>
           </div>
 
-          <div className={styles.topControls}>
+          <div className={styles.barActions}>
             {(view === "operacoes" || view === "tesouraria") && (
               <>
-                <div className={styles.segGroup} role="group" aria-label="Cenário de alíquota de referência">
+                <div className={styles.seg} role="group" aria-label="Cenário de alíquota de referência">
                   {SCHEDULES.map((s) => {
                     const raw = rateSensitivityData.total_reference_rates[s.id];
                     const active = scheduleId === s.id;
@@ -402,26 +469,24 @@ export function PlatformApp() {
                   })}
                 </div>
 
-                <label className={styles.yearSelectWrap}>
-                  <span className="sr-only">Ano fiscal</span>
-                  <select
-                    aria-label="Ano fiscal"
-                    data-testid="app-year-select"
-                    value={year}
-                    onChange={(e) => setYear(Number(e.target.value))}
-                  >
-                    {YEARS.map((y) => (
-                      <option key={y} value={y}>
-                        Ano {y}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <select
+                  aria-label="Ano fiscal"
+                  data-testid="app-year-select"
+                  className={styles.yearSelect}
+                  value={year}
+                  onChange={(e) => setYear(Number(e.target.value))}
+                >
+                  {YEARS.map((y) => (
+                    <option key={y} value={y}>
+                      Ano {y}
+                    </option>
+                  ))}
+                </select>
 
                 <button
                   type="button"
                   data-testid="app-export-csv"
-                  className={styles.actionBtn}
+                  className={styles.ghostBtn}
                   onClick={() => downloadCsv(csvFilename(preset), buildPresetCsv(preset, activeData))}
                 >
                   CSV
@@ -429,7 +494,7 @@ export function PlatformApp() {
                 <button
                   type="button"
                   data-testid="app-export-xlsx"
-                  className={styles.actionBtn}
+                  className={styles.ghostBtn}
                   onClick={() => downloadXlsx(xlsxFilename(preset), buildPresetXlsx(preset, activeData))}
                 >
                   XLSX
@@ -439,32 +504,45 @@ export function PlatformApp() {
           </div>
         </header>
 
-        <main className={styles.content}>
-          {/* VIEW 1: CARTEIRA E OPERAÇÕES */}
+        <main className={styles.body}>
+          {/* VIEW 1: INÍCIO / CARTEIRA DE OPERAÇÕES */}
           {view === "operacoes" && (
             <>
-              <section className={styles.kpiGrid} aria-label="Indicadores principais">
-                <article className={styles.kpiCard} data-testid="kpi-ativa">
-                  <span className={styles.kpiLabel}>OPER. ATIVA ({year})</span>
+              <div className={styles.titleBlock}>
+                <div>
+                  <h1 className={styles.pageTitle}>Transição tributária {year}</h1>
+                  <p className={styles.pageDesc}>
+                    {era.label} · {isCounterfactual ? "Cenário contrafactual do Senado" : "Cenário base de referência"} · cada linha calculada pelo motor determinístico.
+                  </p>
+                </div>
+                <span className={`${styles.statusBadge} ${estimated ? styles.toneWarn : styles.toneInfo}`}>
+                  <span className={styles.statusDot} aria-hidden="true" />
+                  {estimated ? "Alíquota estimada" : "Alíquota estatutária"}
+                </span>
+              </div>
+
+              <section className={styles.kpiRow} aria-label="Indicadores principais">
+                <article className={styles.kpi} data-testid="kpi-ativa">
+                  <span className={styles.kpiLabel}>Operação ativa ({year})</span>
                   <strong className={styles.kpiVal}>{formatBrl(row.answer.net_cash_payable_brl)}</strong>
-                  <span className={styles.kpiMeta}>
+                  <span className={styles.kpiSub}>
                     {splitTitle(preset.label)} · {relVs2025 ? `${relVs2025} vs 2025` : "Ano-base 2025"}
                   </span>
                 </article>
 
-                <article className={styles.kpiCard} data-testid="kpi-industria">
-                  <span className={styles.kpiLabel}>CHOQUE INDÚSTRIA (2025 → 2033)</span>
+                <article className={styles.kpi} data-testid="kpi-industria">
+                  <span className={styles.kpiLabel}>Indústria (2025 → 2033)</span>
                   <strong className={`${styles.kpiVal} ${styles.textOk}`}>{indRel ?? "n/d"}</strong>
-                  <span className={styles.kpiMeta}>
+                  <span className={styles.kpiSub}>
                     {ind25 ? formatBrl(ind25.answer.net_cash_payable_brl) : "n/d"} →{" "}
                     {ind33 ? formatBrl(ind33.answer.net_cash_payable_brl) : "n/d"}
                   </span>
                 </article>
 
-                <article className={styles.kpiCard} data-testid="kpi-servico">
-                  <span className={styles.kpiLabel}>CHOQUE SERVIÇO TI (2025 → 2033)</span>
+                <article className={styles.kpi} data-testid="kpi-servico">
+                  <span className={styles.kpiLabel}>Serviço TI (2025 → 2033)</span>
                   <strong className={`${styles.kpiVal} ${styles.textDanger}`}>{srvRel ?? "n/d"}</strong>
-                  <span className={styles.kpiMeta}>
+                  <span className={styles.kpiSub}>
                     {srv25 ? formatBrl(srv25.answer.net_cash_payable_brl) : "n/d"} →{" "}
                     {srv33 ? formatBrl(srv33.answer.net_cash_payable_brl) : "n/d"}
                   </span>
@@ -472,105 +550,105 @@ export function PlatformApp() {
 
                 <button
                   type="button"
-                  className={`${styles.kpiCard} ${styles.kpiCardAction}`}
+                  className={`${styles.kpi} ${styles.kpiAction}`}
                   onClick={() => setView("revisao")}
                 >
-                  <span className={styles.kpiLabel}>FILA DE REVISÃO IA</span>
-                  <strong className={styles.kpiVal}>{pendingCount} pendentes</strong>
-                  <span className={styles.kpiMeta}>Abrir divergências gravadas →</span>
+                  <span className={styles.kpiLabel}>Precisa da sua atenção</span>
+                  <strong className={styles.kpiVal}>{pendingCount} revisões</strong>
+                  <span className={styles.kpiSub}>Abrir divergências IA vs. motor →</span>
                 </button>
               </section>
 
-              <div className={styles.splitMain}>
-                {/* Left Column: Real Ramp-style Operations Ledger + 9-Year Trajectory */}
-                <div className={styles.leftStack}>
-                  <section className={styles.panel} aria-label="Tabela de operações sintéticas">
-                    <div className={styles.panelHead}>
-                      <div>
-                        <h2>Carteira monitorada ({year})</h2>
-                        <p>Clique em qualquer operação para inspecionar a árvore de prova e os artigos de lei.</p>
-                      </div>
-                      <span className={styles.chip}>{era.short}</span>
+              <div className={styles.split}>
+                <div className={styles.leftCol}>
+                  <section className={styles.sectionBox} aria-label="Carteira monitorada">
+                    <div className={styles.sectionHead}>
+                      <h2>Carteira monitorada ({year})</h2>
+                      <span>{era.short}</span>
                     </div>
 
-                    <div className={styles.tableWrap}>
-                      <table className={styles.ledgerTable}>
-                        <thead>
-                          <tr>
-                            <th scope="col">Operação sintética</th>
-                            <th scope="col">Regime</th>
-                            <th scope="col" className={styles.num}>Base</th>
-                            <th scope="col" className={styles.num}>Débito {year}</th>
-                            <th scope="col" className={styles.num}>vs 2025</th>
-                            <th scope="col">Cobertura</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {activeData.presets.map((p) => {
-                            const rNow = findRow(p, year);
-                            const r25 = findRow(p, 2025);
-                            const d = rNow && r25 && year !== 2025 ? amountDelta(rNow, r25, "net_cash_payable_brl") : null;
-                            const rel = d ? formatRelativeChange(d.deltaCents, d.baselineCents) : null;
-                            const checked = rNow ? isRfbChecked(rNow) : false;
-                            const active = p.id === preset.id;
-                            const decision = opDecisions[`${p.id}:${year}:${scheduleId}`];
-                            return (
-                              <tr
-                                key={p.id}
-                                data-testid={`ledger-row-${p.id}`}
-                                className={active ? styles.rowActive : undefined}
-                                onClick={() => setPresetId(p.id)}
-                              >
-                                <td>
-                                  <button type="button" className={styles.rowBtn} onClick={() => setPresetId(p.id)}>
-                                    <strong>{splitTitle(p.label)}</strong>
-                                    <span>{p.operation}</span>
-                                  </button>
-                                </td>
-                                <td className={styles.muted}>{regimeLabel(p.facts.regime)}</td>
-                                <td className={styles.num}>{formatBrl(String(p.facts.net_price_ex_tax_brl ?? "0"))}</td>
-                                <td className={`${styles.num} ${styles.strong}`}>
-                                  {rNow ? formatBrl(rNow.answer.net_cash_payable_brl) : "n/d"}
-                                </td>
-                                <td className={styles.num}>
-                                  {rel ? (
-                                    <span className={d && d.deltaCents > 0 ? styles.pillUp : styles.pillDown}>{rel}</span>
-                                  ) : (
-                                    <span className={styles.muted}>—</span>
-                                  )}
-                                </td>
-                                <td>
-                                  {decision ? (
-                                    <span className={decision.status === "approved" ? styles.badgeOk : styles.badgeWarn}>
-                                      {decision.status === "approved" ? "Aprovado" : "Escalado"}
-                                    </span>
-                                  ) : (
-                                    <span className={checked ? styles.badgeOk : styles.badgeNeutral}>
-                                      {checked ? "Conferido RFB" : "Modelo próprio"}
-                                    </span>
-                                  )}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
+                    <div className={styles.tableFrame}>
+                      <div className={styles.tableWrap}>
+                        <table className={styles.table}>
+                          <thead>
+                            <tr>
+                              <th scope="col">Operação sintética</th>
+                              <th scope="col">Regime</th>
+                              <th scope="col" className={styles.num}>Base</th>
+                              <th scope="col" className={styles.num}>Débito {year}</th>
+                              <th scope="col" className={styles.num}>vs 2025</th>
+                              <th scope="col">Situação</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {activeData.presets.map((p) => {
+                              const rNow = findRow(p, year);
+                              const r25 = findRow(p, 2025);
+                              const d = rNow && r25 && year !== 2025 ? amountDelta(rNow, r25, "net_cash_payable_brl") : null;
+                              const rel = d ? formatRelativeChange(d.deltaCents, d.baselineCents) : null;
+                              const checked = rNow ? isRfbChecked(rNow) : false;
+                              const active = p.id === preset.id;
+                              const decision = opDecisions[`${p.id}:${year}:${scheduleId}`];
+                              const rowClass = decision?.status === "approved"
+                                ? styles.rowSigned
+                                : active
+                                  ? styles.rowSelected
+                                  : undefined;
+                              return (
+                                <tr
+                                  key={p.id}
+                                  data-testid={`ledger-row-${p.id}`}
+                                  className={rowClass}
+                                  onClick={() => setPresetId(p.id)}
+                                >
+                                  <td>
+                                    <button type="button" className={styles.rowBtn} onClick={() => setPresetId(p.id)}>
+                                      <strong>{splitTitle(p.label)}</strong>
+                                      <span>{p.operation}</span>
+                                    </button>
+                                  </td>
+                                  <td>{regimeLabel(p.facts.regime)}</td>
+                                  <td className={styles.num}>{formatBrl(String(p.facts.net_price_ex_tax_brl ?? "0"))}</td>
+                                  <td className={styles.num}>
+                                    <strong>{rNow ? formatBrl(rNow.answer.net_cash_payable_brl) : "n/d"}</strong>
+                                  </td>
+                                  <td className={styles.num}>
+                                    {rel ? (
+                                      <span className={`${styles.statusBadge} ${d && d.deltaCents > 0 ? styles.toneDanger : styles.toneSuccess}`}>
+                                        {rel}
+                                      </span>
+                                    ) : (
+                                      "—"
+                                    )}
+                                  </td>
+                                  <td>
+                                    {decision ? (
+                                      <span className={`${styles.statusBadge} ${decision.status === "approved" ? styles.toneSign : styles.toneWarn}`}>
+                                        <span className={styles.statusDot} aria-hidden="true" />
+                                        {decision.status === "approved" ? "Assinado" : "Escalado"}
+                                      </span>
+                                    ) : (
+                                      <span className={`${styles.statusBadge} ${checked ? styles.toneSuccess : styles.toneNeutral}`}>
+                                        <span className={styles.statusDot} aria-hidden="true" />
+                                        {checked ? "Conferido RFB" : "Modelo próprio"}
+                                      </span>
+                                    )}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   </section>
 
-                  {/* 9-Year Interactive Bar Chart */}
-                  <section className={styles.panel} aria-label="Curva de transição 2025 a 2033">
-                    <div className={styles.panelHead}>
-                      <div>
-                        <h2>Curva 2025 → 2033 · {splitTitle(preset.label)}</h2>
-                        <p>Clique em um ano para alterar a competência de toda a carteira.</p>
-                      </div>
-                      <span className={styles.chip}>
-                        {estimated ? "Alíquota estimada" : "Alíquota estatutária"}
-                      </span>
+                  <section className={styles.curveCard} aria-label="Curva de transição 2025 a 2033">
+                    <div className={styles.sectionHead}>
+                      <h2>Curva 2025 → 2033 · {splitTitle(preset.label)}</h2>
+                      <span>Clique em um ano para alterar toda a carteira</span>
                     </div>
-
-                    <div className={styles.bars} role="tablist" aria-label="Selecionar ano da carteira">
+                    <div className={styles.bars} role="tablist" aria-label="Selecionar ano fiscal">
                       {YEARS.map((y) => {
                         const r = findRow(preset, y);
                         const cents = Math.max(0, toCentavos(r?.answer.net_cash_payable_brl ?? "0") ?? 0);
@@ -598,22 +676,23 @@ export function PlatformApp() {
                   </section>
                 </div>
 
-                {/* Right Column: Ramp-style Persistent Slide-Over Tax & Proof Inspector */}
+                {/* Somi Right Inspector Panel */}
                 <aside className={styles.inspector} data-testid="app-inspector" aria-label="Inspetor da operação selecionada">
                   <div className={styles.inspectorHead}>
                     <div>
-                      <span className={styles.inspectorEyebrow}>INSPETOR FISCAL · DATA-BASE {row.as_of}</span>
+                      <span className={styles.kpiLabel}>Data-base {row.as_of}</span>
                       <h2>{splitTitle(preset.label)}</h2>
                     </div>
-                    <span className={rfbChecked ? styles.badgeOk : styles.badgeNeutral}>
+                    <span className={`${styles.statusBadge} ${rfbChecked ? styles.toneSuccess : styles.toneNeutral}`}>
+                      <span className={styles.statusDot} aria-hidden="true" />
                       {row.coverage.cbs_ibs_is_arithmetic}
                     </span>
                   </div>
 
-                  <div className={styles.inspectorMetric} data-testid="inspector-amount">
+                  <div className={styles.amountInset} data-testid="inspector-amount">
                     <span>Valor a recolher pelo motor (débito bruto)</span>
                     <strong>{formatBrl(row.answer.net_cash_payable_brl)}</strong>
-                    <div className={styles.miniPair}>
+                    <div className={styles.amountPair}>
                       <div>
                         <span>Destacado na nota</span>
                         <b>{formatBrl(row.answer.highlighted_tax_brl)}</b>
@@ -626,7 +705,7 @@ export function PlatformApp() {
                   </div>
 
                   {slices.length > 0 ? (
-                    <div className={styles.compBox}>
+                    <>
                       <div className={styles.compBar} aria-hidden="true">
                         {slices
                           .filter((s) => s.cents > 0)
@@ -649,40 +728,36 @@ export function PlatformApp() {
                             </li>
                           ))}
                       </ul>
-                    </div>
+                    </>
                   ) : (
-                    <p className={styles.noteBox}>Operação desonerada: total destacado de R$ 0,00 em {row.year}.</p>
+                    <p className={styles.warnBox}>Operação desonerada: total destacado de R$ 0,00 em {row.year}.</p>
                   )}
 
                   {cashDiffers && (
-                    <p className={styles.noteBox}>
+                    <p className={styles.warnBox}>
                       <strong>Dispensa de recolhimento em 2026 (LC 214/2025, art. 348):</strong> CBS/IBS destacados na nota sem desembolso adicional no cenário do motor.
                     </p>
                   )}
                   {gaps && gaps.unprovenLegacyCents !== null && gaps.unprovenLegacyCents !== 0 && (
-                    <p className={styles.noteBox}>
+                    <p className={styles.warnBox}>
                       <strong>Lacuna no DAG:</strong> {formatCentavos(Math.abs(gaps.unprovenLegacyCents))} de tributo legado (IPI) sem nó individual listado.
                     </p>
                   )}
                   {gaps && gaps.componentGapCents !== null && gaps.componentGapCents !== 0 && (
-                    <p className={styles.noteBox}>
+                    <p className={styles.warnBox}>
                       <strong>Arredondamento:</strong> diferença de {formatCentavos(gaps.componentGapCents, { signed: true })} entre soma dos componentes e total da nota.
                     </p>
                   )}
 
-                  {/* Quick human workflow right inside the inspector */}
-                  <div className={styles.inspectorActions}>
+                  {/* Caneta blue sign-off (Somi signature action) */}
+                  <div className={styles.actionPair}>
                     <button
                       type="button"
                       data-testid="inspector-approve"
-                      className={
-                        currentOpDecision?.status === "approved"
-                          ? `${styles.btnPrimary} ${styles.btnFull}`
-                          : `${styles.btnSecondary} ${styles.btnFull}`
-                      }
+                      className={`${styles.btnSign} ${styles.btnFull}`}
                       onClick={() => recordOpDecision("approved")}
                     >
-                      {currentOpDecision?.status === "approved" ? "Apuração aprovada ✓" : "Aprovar apuração"}
+                      {currentOpDecision?.status === "approved" ? "Assinado ✓" : "Assinar e aprovar"}
                     </button>
                     <button
                       type="button"
@@ -694,13 +769,13 @@ export function PlatformApp() {
                       }
                       onClick={() => recordOpDecision("escalated")}
                     >
-                      {currentOpDecision?.status === "escalated" ? "Escalado para contador" : "Escalar contador"}
+                      {currentOpDecision?.status === "escalated" ? "Escalado" : "Escalar contador"}
                     </button>
                   </div>
 
-                  <div className={styles.inspectorSection}>
+                  <div className={styles.subSection}>
                     <h3>Parâmetros da operação</h3>
-                    <dl className={styles.kvList}>
+                    <dl className={styles.kv}>
                       {facts.map((f) => (
                         <div key={f.label}>
                           <dt>{f.label}</dt>
@@ -710,7 +785,7 @@ export function PlatformApp() {
                     </dl>
                   </div>
 
-                  <div className={styles.inspectorSection} data-testid="inspector-proof">
+                  <div className={styles.subSection} data-testid="inspector-proof">
                     <h3>Árvore de prova ({row.proof_dag.length} passos)</h3>
                     <ProofDagExplorer
                       steps={row.proof_dag}
@@ -725,224 +800,248 @@ export function PlatformApp() {
             </>
           )}
 
-          {/* VIEW 2: FILA DE REVISÃO FISCAL (AI-VS-ENGINE INBOX) */}
+          {/* VIEW 2: FILA DE REVISÃO (SOMI SPLIT-PANE INBOX) */}
           {view === "revisao" && activeTicket && (
-            <div className={styles.inboxLayout} data-testid="review-inbox">
-              {/* Left Queue */}
-              <aside className={styles.inboxList} aria-label="Lista de casos gravados para revisão">
-                <div className={styles.inboxListHead}>
-                  <strong>{queueExamples.length} casos gravados</strong>
-                  <span>{pendingCount} pendentes</span>
+            <>
+              <div className={styles.titleBlock}>
+                <div>
+                  <h1 className={styles.pageTitle}>Fila de revisão fiscal</h1>
+                  <p className={styles.pageDesc}>
+                    Execuções reais gravadas de <code>{cleanModel(duelReplay.model_id)}</code> auditadas contra o motor determinístico <code>contabench</code>.
+                  </p>
                 </div>
-                <ul className={styles.ticketUl}>
-                  {queueExamples.map((ex) => {
-                    const truth = truthTaxBrl(ex);
-                    const closed = evaluateSide(ex.closed_book, truth, 5);
-                    const stat = evaluateSide(ex.oracle_statute, truth, 5);
-                    const active = ex.task_id === activeTicket.task_id;
-                    const dec = ticketDecisions[ex.task_id];
-                    const hasStatuteErr = stat.errorCentavos !== null && stat.errorCentavos !== 0;
-                    const hasClosedErr = closed.errorCentavos !== null && closed.errorCentavos !== 0;
-                    return (
-                      <li key={ex.task_id}>
-                        <button
-                          type="button"
-                          data-testid={`ticket-${ex.task_id}`}
-                          aria-pressed={active}
-                          className={active ? `${styles.ticketBtn} ${styles.ticketBtnOn}` : styles.ticketBtn}
-                          onClick={() => setSelectedTaskId(ex.task_id)}
-                        >
-                          <div className={styles.ticketTop}>
-                            <code>{ex.task_id}</code>
-                            {dec ? (
-                              <span className={dec.status === "approved" ? styles.badgeOk : styles.badgeWarn}>
-                                {dec.status === "approved" ? "Aprovado" : "Escalado"}
-                              </span>
-                            ) : hasStatuteErr ? (
-                              <span className={styles.badgeDanger}>Erro c/ lei</span>
-                            ) : hasClosedErr ? (
-                              <span className={styles.badgeWarn}>Erro s/ lei</span>
-                            ) : (
-                              <span className={styles.badgeNeutral}>Exato</span>
-                            )}
-                          </div>
-                          <div className={styles.ticketMid}>
-                            <span>{ex.as_of}</span>
-                            <strong>{formatBrl(truth)}</strong>
-                          </div>
-                          <div className={styles.ticketFoot}>
-                            <span>
+                <span className={`${styles.statusBadge} ${styles.toneWarn}`}>
+                  <span className={styles.statusDot} aria-hidden="true" />
+                  {pendingCount} aguardando decisão
+                </span>
+              </div>
+
+              <div className={styles.inboxSplit} data-testid="review-inbox">
+                <aside className={styles.inboxRail} aria-label="Lista de casos gravados">
+                  <div className={styles.inboxRailHead}>
+                    <strong>{queueExamples.length} casos gravados</strong>
+                    <span>{pendingCount} pendentes</span>
+                  </div>
+                  <ul className={styles.ticketList}>
+                    {queueExamples.map((ex) => {
+                      const truth = truthTaxBrl(ex);
+                      const closed = evaluateSide(ex.closed_book, truth, 5);
+                      const stat = evaluateSide(ex.oracle_statute, truth, 5);
+                      const active = ex.task_id === activeTicket.task_id;
+                      const dec = ticketDecisions[ex.task_id];
+                      const hasStatuteErr = stat.errorCentavos !== null && stat.errorCentavos !== 0;
+                      const hasClosedErr = closed.errorCentavos !== null && closed.errorCentavos !== 0;
+                      return (
+                        <li key={ex.task_id}>
+                          <button
+                            type="button"
+                            data-testid={`ticket-${ex.task_id}`}
+                            aria-pressed={active}
+                            className={`${styles.ticket}${active ? ` ${styles.ticketOn}` : ""}${dec?.status === "approved" ? ` ${styles.ticketSigned}` : ""}`}
+                            onClick={() => setSelectedTaskId(ex.task_id)}
+                          >
+                            <div className={styles.ticketRow}>
+                              <code>{ex.task_id}</code>
+                              {dec ? (
+                                <span className={`${styles.statusBadge} ${dec.status === "approved" ? styles.toneSign : styles.toneWarn}`}>
+                                  {dec.status === "approved" ? "Assinado" : "Escalado"}
+                                </span>
+                              ) : hasStatuteErr ? (
+                                <span className={`${styles.statusBadge} ${styles.toneDanger}`}>Erro c/ lei</span>
+                              ) : hasClosedErr ? (
+                                <span className={`${styles.statusBadge} ${styles.toneWarn}`}>Erro s/ lei</span>
+                              ) : (
+                                <span className={`${styles.statusBadge} ${styles.toneNeutral}`}>Exato</span>
+                              )}
+                            </div>
+                            <div className={styles.ticketRow}>
+                              <span>{ex.as_of}</span>
+                              <strong>{formatBrl(truth)}</strong>
+                            </div>
+                            <div className={styles.ticketFoot}>
                               Sem lei:{" "}
                               {closed.errorCentavos === null
                                 ? "ilegível"
                                 : closed.errorCentavos === 0
                                   ? "exato"
                                   : formatCentavos(closed.errorCentavos, { signed: true })}
-                            </span>
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </aside>
+                            </div>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </aside>
 
-              {/* Right Audit Workbench */}
-              <section className={styles.workbench} aria-label="Mesa de auditoria do caso selecionado">
-                <div className={styles.workHead}>
-                  <div>
-                    <span className={styles.inspectorEyebrow}>
-                      REPLAY GRAVADO · {cleanModel(duelReplay.model_id)} · {activeTicket.family}
-                    </span>
-                    <h2>
-                      Caso <code>{activeTicket.task_id}</code> · data-base {activeTicket.as_of}
-                    </h2>
-                    <p>
-                      Valor da operação: <strong>{formatBrl(activeTicket.transaction_value_brl)}</strong> · Execução gravada em <code>{duelReplay.split}</code> (não é chamada ao vivo).
-                    </p>
+                <section className={styles.workbench} aria-label="Mesa de auditoria do caso">
+                  <div className={styles.workHead}>
+                    <div>
+                      <span className={`${styles.statusBadge} ${styles.toneInfo}`}>
+                        <span className={styles.statusDot} aria-hidden="true" />
+                        Replay gravado · {activeTicket.family}
+                      </span>
+                      <h2>
+                        Caso <code>{activeTicket.task_id}</code> · {activeTicket.as_of}
+                      </h2>
+                      <p>
+                        Valor da operação: <strong>{formatBrl(activeTicket.transaction_value_brl)}</strong> · split <code>{duelReplay.split}</code> (sem chamada ao vivo).
+                      </p>
+                    </div>
+                    <div className={styles.workBtns}>
+                      <button
+                        type="button"
+                        data-testid="inbox-approve"
+                        className={styles.btnSign}
+                        onClick={() => recordTicketDecision(activeTicket.task_id, "approved", formatBrl(activeTruth))}
+                      >
+                        Aprovar referência do motor
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="inbox-escalate"
+                        className={
+                          ticketDecisions[activeTicket.task_id]?.status === "escalated"
+                            ? styles.btnWarn
+                            : styles.btnSecondary
+                        }
+                        onClick={() => recordTicketDecision(activeTicket.task_id, "escalated", formatBrl(activeTruth))}
+                      >
+                        Escalar para contador
+                      </button>
+                    </div>
                   </div>
-                  <div className={styles.workBtns}>
-                    <button
-                      type="button"
-                      data-testid="inbox-approve"
-                      className={
-                        ticketDecisions[activeTicket.task_id]?.status === "approved"
-                          ? styles.btnPrimary
-                          : styles.btnSecondary
-                      }
-                      onClick={() => recordTicketDecision(activeTicket.task_id, "approved", formatBrl(activeTruth))}
-                    >
-                      Aprovar referência do motor
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="inbox-escalate"
-                      className={
-                        ticketDecisions[activeTicket.task_id]?.status === "escalated"
-                          ? styles.btnWarn
-                          : styles.btnSecondary
-                      }
-                      onClick={() => recordTicketDecision(activeTicket.task_id, "escalated", formatBrl(activeTruth))}
-                    >
-                      Escalar para contador
-                    </button>
-                  </div>
-                </div>
 
-                {ticketDecisions[activeTicket.task_id] && (
-                  <div className={styles.receiptBanner} role="status" data-testid="inbox-receipt">
-                    <span>
+                  {ticketDecisions[activeTicket.task_id] && (
+                    <div className={styles.signReceipt} role="status" data-testid="inbox-receipt">
+                      <span>
+                        <strong>
+                          {ticketDecisions[activeTicket.task_id].status === "approved"
+                            ? "Assinado com referência do motor"
+                            : "Escalado para contador"}
+                        </strong>{" "}
+                        · {activeTicket.task_id} · {ticketDecisions[activeTicket.task_id].amount} ·{" "}
+                        <span className={styles.mono}>{ticketDecisions[activeTicket.task_id].at}</span>
+                      </span>
+                      <button
+                        type="button"
+                        className={styles.ghostBtn}
+                        onClick={() => copyTicketReceipt(activeTicket.task_id, ticketDecisions[activeTicket.task_id])}
+                      >
+                        {copiedId === activeTicket.task_id ? "Copiado" : "Copiar registro"}
+                      </button>
+                    </div>
+                  )}
+
+                  <div className={styles.compare3}>
+                    <article className={`${styles.compareCard} ${styles.compareEngine}`} data-testid="compare-engine">
+                      <span className={styles.compareTag}>Motor determinístico (contabench)</span>
+                      <strong>{formatBrl(activeTruth)}</strong>
+                      <p>{activeTicket.proof_dag.length} passos citáveis na árvore de prova.</p>
+                    </article>
+
+                    <article className={styles.compareCard} data-testid="compare-closed">
+                      <span className={styles.compareTag}>Modelo sem texto da lei</span>
                       <strong>
-                        {ticketDecisions[activeTicket.task_id].status === "approved"
-                          ? "Aprovado com referência do motor"
-                          : "Escalado para contador"}
-                      </strong>{" "}
-                      · {activeTicket.task_id} · {ticketDecisions[activeTicket.task_id].amount} ·{" "}
-                      <span className={styles.mono}>{ticketDecisions[activeTicket.task_id].at}</span>
-                    </span>
-                    <button
-                      type="button"
-                      className={styles.actionBtn}
-                      onClick={() => copyTicketReceipt(activeTicket.task_id, ticketDecisions[activeTicket.task_id])}
-                    >
-                      {copiedId === activeTicket.task_id ? "Copiado" : "Copiar registro"}
-                    </button>
+                        {activeTicket.closed_book.parsed_ok
+                          ? formatBrl(activeTicket.closed_book.predicted_tax_brl)
+                          : "Saída ilegível"}
+                      </strong>
+                      <p className={closedEval && closedEval.errorCentavos !== 0 ? styles.textDanger : styles.textOk}>
+                        {closedEval?.errorCentavos === null
+                          ? "Falha de parse"
+                          : closedEval?.errorCentavos === 0
+                            ? "Exato ao centavo (R$ 0,00)"
+                            : `Erro: ${formatCentavos(closedEval?.errorCentavos ?? 0, { signed: true })}`}
+                      </p>
+                    </article>
+
+                    <article className={styles.compareCard} data-testid="compare-statute">
+                      <span className={styles.compareTag}>Modelo com texto integral da lei</span>
+                      <strong>
+                        {activeTicket.oracle_statute.parsed_ok
+                          ? formatBrl(activeTicket.oracle_statute.predicted_tax_brl)
+                          : "Saída ilegível"}
+                      </strong>
+                      <p className={statuteEval && statuteEval.errorCentavos !== 0 ? styles.textDanger : styles.textOk}>
+                        {statuteEval?.errorCentavos === null
+                          ? "Falha de parse"
+                          : statuteEval?.errorCentavos === 0
+                            ? "Exato ao centavo (R$ 0,00)"
+                            : `Erro: ${formatCentavos(statuteEval?.errorCentavos ?? 0, { signed: true })}`}
+                      </p>
+                    </article>
                   </div>
-                )}
 
-                <div className={styles.compare3}>
-                  <article className={`${styles.compareCard} ${styles.compareEngine}`} data-testid="compare-engine">
-                    <span className={styles.compareTag}>MOTOR DETERMINÍSTICO (CONTABENCH)</span>
-                    <strong>{formatBrl(activeTruth)}</strong>
-                    <p>Referência exata com {activeTicket.proof_dag.length} passos citáveis na árvore de prova.</p>
-                  </article>
+                  <div>
+                    <div className={styles.sectionHead}>
+                      <h2>Árvore de prova do motor ({activeTicket.proof_dag.length} passos)</h2>
+                    </div>
+                    <ol className={styles.proofList}>
+                      {activeTicket.proof_dag.map((step, idx) => (
+                        <li key={`${step.rule_id}-${idx}`}>
+                          <div className={styles.proofTop}>
+                            <strong>{step.citation}</strong>
+                            <code>{step.rule_id}</code>
+                          </div>
+                          <div className={styles.proofFormula}>{step.formula}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
 
-                  <article className={styles.compareCard} data-testid="compare-closed">
-                    <span className={styles.compareTag}>MODELO SEM TEXTO DA LEI</span>
-                    <strong>
-                      {activeTicket.closed_book.parsed_ok
-                        ? formatBrl(activeTicket.closed_book.predicted_tax_brl)
-                        : "Saída ilegível"}
-                    </strong>
-                    <p className={closedEval && closedEval.errorCentavos !== 0 ? styles.textDanger : styles.textOk}>
-                      {closedEval?.errorCentavos === null
-                        ? "Falha de parse (não produziu valor válido)"
-                        : closedEval?.errorCentavos === 0
-                          ? "Exato ao centavo (R$ 0,00)"
-                          : `Erro: ${formatCentavos(closedEval?.errorCentavos ?? 0, { signed: true })}`}
+                  <details>
+                    <summary>Ver enunciado original da tarefa e hash SHA-256 dos prompts</summary>
+                    <pre className={styles.rawPre}>{activeTicket.prompt_pt}</pre>
+                    <p className={styles.footNote}>
+                      Sem lei: <code>{activeTicket.closed_book.prompt_sha256}</code> · Com lei:{" "}
+                      <code>{activeTicket.oracle_statute.prompt_sha256}</code>
                     </p>
-                  </article>
-
-                  <article className={styles.compareCard} data-testid="compare-statute">
-                    <span className={styles.compareTag}>MODELO COM TEXTO INTEGRAL DA LEI</span>
-                    <strong>
-                      {activeTicket.oracle_statute.parsed_ok
-                        ? formatBrl(activeTicket.oracle_statute.predicted_tax_brl)
-                        : "Saída ilegível"}
-                    </strong>
-                    <p className={statuteEval && statuteEval.errorCentavos !== 0 ? styles.textDanger : styles.textOk}>
-                      {statuteEval?.errorCentavos === null
-                        ? "Falha de parse"
-                        : statuteEval?.errorCentavos === 0
-                          ? "Exato ao centavo (R$ 0,00)"
-                          : `Erro: ${formatCentavos(statuteEval?.errorCentavos ?? 0, { signed: true })}`}
-                    </p>
-                  </article>
-                </div>
-
-                <div className={styles.workDetails}>
-                  <h3>Árvore de prova do motor ({activeTicket.proof_dag.length} passos)</h3>
-                  <ol className={styles.proofList}>
-                    {activeTicket.proof_dag.map((step, idx) => (
-                      <li key={`${step.rule_id}-${idx}`}>
-                        <div className={styles.proofTop}>
-                          <strong>{step.citation}</strong>
-                          <code>{step.rule_id}</code>
-                        </div>
-                        <div className={styles.proofFormula}>{step.formula}</div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                <details className={styles.workDrawer}>
-                  <summary>Ver enunciado original da tarefa e hash SHA-256 dos prompts</summary>
-                  <pre className={styles.rawPre}>{activeTicket.prompt_pt}</pre>
-                  <p className={styles.hashLine}>
-                    Sem lei: <code>{activeTicket.closed_book.prompt_sha256}</code> · Com lei:{" "}
-                    <code>{activeTicket.oracle_statute.prompt_sha256}</code>
-                  </p>
-                </details>
-              </section>
-            </div>
+                  </details>
+                </section>
+              </div>
+            </>
           )}
 
           {/* VIEW 3: TESOURARIA & SPLIT PAYMENT */}
           {view === "tesouraria" && (
-            <div className={styles.singleCol}>
-              <div className={styles.panel}>
-                <div className={styles.panelHead}>
-                  <div>
-                    <h2>Simulador hipotético de impacto no caixa</h2>
-                    <p>
-                      Conectado à operação ativa <strong>{splitTitle(preset.label)} ({year})</strong> ({formatBrl(row.answer.net_cash_payable_brl)}). Split payment está previsto na LC 214/2025, arts. 31 a 35, mas depende de ato conjunto do CGIBS e da Receita; não está em vigor.
-                    </p>
-                  </div>
+            <>
+              <div className={styles.titleBlock}>
+                <div>
+                  <h1 className={styles.pageTitle}>Tesouraria e split payment</h1>
+                  <p className={styles.pageDesc}>
+                    Base conectada a <strong>{splitTitle(preset.label)} ({year})</strong> ({formatBrl(row.answer.net_cash_payable_brl)}). Split payment (LC 214/2025, arts. 31 a 35) depende de ato conjunto do CGIBS e da Receita; não está em vigor.
+                  </p>
                 </div>
+                <span className={`${styles.statusBadge} ${styles.toneWarn}`}>
+                  <span className={styles.statusDot} aria-hidden="true" />
+                  Cenário hipotético
+                </span>
+              </div>
+
+              <div className={styles.surfacePanel}>
                 <ScenarioLab
                   taxDueBrl={row.answer.net_cash_payable_brl}
                   baseSourceLabel={`${splitTitle(preset.label)} (${year})`}
                 />
               </div>
-            </div>
+            </>
           )}
 
           {/* VIEW 4: AUDITORIA & PROVA RFB */}
           {view === "auditoria" && (
-            <div className={styles.singleCol}>
+            <>
+              <div className={styles.titleBlock}>
+                <div>
+                  <h1 className={styles.pageTitle}>Auditoria e prova RFB</h1>
+                  <p className={styles.pageDesc}>
+                    Paridade verificada contra a calculadora open-source da Receita Federal ({rfb.rfb_db_version.version}), controle negativo, preprint complementar no Zenodo e conferência SHA-256.
+                  </p>
+                </div>
+              </div>
+
               <div className={styles.auditCards}>
                 <article className={`${styles.auditCard} ${styles.auditCardDark}`} data-testid="audit-rfb">
-                  <span>PARIDADE RECEITA FEDERAL ({rfb.rfb_db_version.version})</span>
+                  <span>Paridade Receita Federal ({rfb.rfb_db_version.version})</span>
                   <strong>
                     {intPt(rfb.n_compared)} / {intPt(rfb.n_vectors)}
                   </strong>
@@ -953,7 +1052,7 @@ export function PlatformApp() {
                 </article>
 
                 <article className={styles.auditCard} data-testid="audit-neg">
-                  <span>CONTROLE NEGATIVO (HALF-UP)</span>
+                  <span>Controle negativo (half-up)</span>
                   <strong>
                     {negControl.discrepancies ?? "n/d"} / {negControl.n_compared ?? "n/d"}
                   </strong>
@@ -961,7 +1060,7 @@ export function PlatformApp() {
                 </article>
 
                 <article className={styles.auditCard} data-testid="audit-zenodo">
-                  <span>PREPRINT COMPLEMENTAR (ZENODO SPED)</span>
+                  <span>Preprint complementar (Zenodo SPED)</span>
                   <strong>54 / 54</strong>
                   <p>
                     Leitor sem loop + regras venceu agente híbrido em 54 de 54 mundos (0 derrotas).{" "}
@@ -972,12 +1071,11 @@ export function PlatformApp() {
                 </article>
               </div>
 
-              {/* Live Web Crypto Verifier */}
-              <section className={styles.panel} data-testid="app-sha256-panel">
-                <div className={styles.panelHead}>
+              <section className={styles.surfacePanel} data-testid="app-sha256-panel">
+                <div className={styles.sectionHead}>
                   <div>
                     <h2>Verificador criptográfico Web Crypto SHA-256</h2>
-                    <p>
+                    <p className={styles.pageDesc}>
                       {shaState === "done"
                         ? `${shaOkCount} de ${shaRows.length} arquivos íntegros — recomputados agora no navegador.`
                         : shaState === "error"
@@ -988,7 +1086,7 @@ export function PlatformApp() {
                   <button
                     type="button"
                     data-testid="app-verify-sha256"
-                    className={styles.btnPrimary}
+                    className={styles.btnAccent}
                     onClick={runShaCheck}
                     disabled={shaState === "running"}
                   >
@@ -1000,7 +1098,9 @@ export function PlatformApp() {
                   <ul className={styles.shaGrid}>
                     {shaRows.map((item) => (
                       <li key={item.file}>
-                        <span className={item.ok ? styles.badgeOk : styles.badgeDanger}>{item.ok ? "OK" : "DIF"}</span>
+                        <span className={`${styles.statusBadge} ${item.ok ? styles.toneSuccess : styles.toneDanger}`}>
+                          {item.ok ? "OK" : "DIF"}
+                        </span>
                         <code>{item.file}</code>
                         <span className={styles.mono}>{item.actual?.slice(0, 14) ?? "erro"}…</span>
                       </li>
@@ -1009,45 +1109,43 @@ export function PlatformApp() {
                 )}
               </section>
 
-              {/* 3-Model Pilot Scorecard + Not Covered */}
               <div className={styles.auditSplit}>
-                <section className={styles.panel}>
-                  <div className={styles.panelHead}>
-                    <div>
-                      <h2>Scorecard gravado dos 3 modelos (piloto)</h2>
-                      <p>Splits dev e val_cal (test_frozen intocado). Métrica primária: acerto ao centavo.</p>
-                    </div>
+                <section className={styles.sectionBox}>
+                  <div className={styles.sectionHead}>
+                    <h2>Scorecard gravado dos 3 modelos (piloto)</h2>
+                    <span>dev e val_cal</span>
                   </div>
-                  <div className={styles.tableWrap}>
-                    <table className={styles.ledgerTable}>
-                      <thead>
-                        <tr>
-                          <th scope="col">Modelo</th>
-                          <th scope="col">Braço</th>
-                          <th scope="col" className={styles.num}>Ao centavo</th>
-                          <th scope="col" className={styles.num}>±R$ 0,05</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {scorecardRows.map((r) => (
-                          <tr key={r.artifact}>
-                            <td className={styles.mono}>{cleanModel(r.model_id)}</td>
-                            <td>{ARM_LABELS[r.arm] ?? r.arm}</td>
-                            <td className={`${styles.num} ${styles.strong}`}>{pct(r.centavo_accuracy)}</td>
-                            <td className={styles.num}>{pct(r.exact_accuracy)}</td>
+                  <div className={styles.tableFrame}>
+                    <div className={styles.tableWrap}>
+                      <table className={styles.table}>
+                        <thead>
+                          <tr>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">Braço</th>
+                            <th scope="col" className={styles.num}>Ao centavo</th>
+                            <th scope="col" className={styles.num}>±R$ 0,05</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {scorecardRows.map((r) => (
+                            <tr key={r.artifact}>
+                              <td className={styles.mono}>{cleanModel(r.model_id)}</td>
+                              <td>{ARM_LABELS[r.arm] ?? r.arm}</td>
+                              <td className={styles.num}>
+                                <strong>{pct(r.centavo_accuracy)}</strong>
+                              </td>
+                              <td className={styles.num}>{pct(r.exact_accuracy)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </section>
 
-                <section className={styles.panel}>
-                  <div className={styles.panelHead}>
-                    <div>
-                      <h2>O que fica fora do recibo RFB</h2>
-                      <p>Fronteira explícita de auditoria declarada em todas as telas.</p>
-                    </div>
+                <section className={styles.surfacePanel}>
+                  <div className={styles.sectionHead}>
+                    <h2>O que fica fora do recibo RFB</h2>
                   </div>
                   <ul className={styles.plainBullets}>
                     {rfb.not_covered.map((item) => (
@@ -1056,7 +1154,7 @@ export function PlatformApp() {
                   </ul>
                 </section>
               </div>
-            </div>
+            </>
           )}
         </main>
       </div>

@@ -1,18 +1,19 @@
-/* Guided demo shell: deep forest desk (#16352c) + warm ledger (#eef3ea) + Somi orange (#f0621a) + person blue (#2143b9) */
+/* Guided demo shell: adapted slate-teal desk (#132a2e) + warm parchment ledger (#f3f2ec) + Somi terracotta (#e85a19) + Caneta blue (#2143b9) */
 .desk {
-  --desk: #16352c;
-  --ledger: #eef3ea;
-  --rule: #b9cdb9;
+  --desk: #132a2e;
+  --ledger: #f3f2ec;
+  --rule: #c7c5b8;
   --d-ink: #1a1919;
   --d-ink-soft: #4a4644;
-  --somi-work: #f0621a;
+  --somi-work: #e85a19;
   --person: #2143b9;
   --broken: #b02b27;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   display: flex;
   flex-direction: column;
-  height: clamp(640px, 92vh, 880px);
+  height: 100vh;
+  min-height: 680px;
   background: var(--desk);
   color: var(--d-ink);
   overflow: hidden;
@@ -190,7 +191,7 @@
 .openAppLink {
   padding: 5px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(238, 243, 234, 0.35);
+  border: 1px solid rgba(243, 242, 236, 0.36);
   color: var(--ledger);
   font-size: 12px;
   font-weight: 600;
@@ -201,6 +202,22 @@
 .openAppLink:hover {
   background: var(--ledger);
   color: var(--d-ink);
+}
+
+.quietLink {
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(243, 242, 236, 0.22);
+  color: rgba(243, 242, 236, 0.9);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quietLink:hover {
+  background: rgba(243, 242, 236, 0.14);
+  color: #ffffff;
 }
 
 /* ---- stage ---- */
@@ -247,13 +264,13 @@
   position: absolute;
   border: 2px solid var(--somi-work);
   border-radius: 10px;
-  box-shadow: 0 0 0 9999px rgba(22, 53, 44, 0.08);
+  box-shadow: 0 0 0 9999px rgba(19, 42, 46, 0.08);
   transition: all 320ms var(--ease);
 }
 
 .spotTurn {
   border-color: var(--person);
-  box-shadow: 0 0 0 4px rgba(33, 67, 185, 0.2), 0 0 0 9999px rgba(22, 53, 44, 0.26);
+  box-shadow: 0 0 0 4px rgba(33, 67, 185, 0.2), 0 0 0 9999px rgba(19, 42, 46, 0.26);
 }
 
 .tieout {
@@ -346,7 +363,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(22, 53, 44, 0.56);
+  background: rgba(19, 42, 46, 0.58);
 }
 
 .recapCard {

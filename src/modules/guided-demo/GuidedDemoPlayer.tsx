@@ -152,6 +152,24 @@ export function GuidedDemoPlayer({ fullViewport = false }: { fullViewport?: bool
     if (el) el.inert = !waitingUser;
   }, [waitingUser, iframeKey]);
 
+  // Guard against static-SSR hydration race where /app/ finishes loading before onLoad binds
+  useEffect(() => {
+    if (iframeReady) return;
+    const check = () => {
+      const doc = iframeRef.current?.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.querySelector('[data-testid="kpi-industria"]')) {
+        setIframeReady(true);
+        return true;
+      }
+      return false;
+    };
+    if (check()) return;
+    const id = setInterval(() => {
+      if (check()) clearInterval(id);
+    }, 120);
+    return () => clearInterval(id);
+  }, [iframeReady, iframeKey]);
+
   // Beat choreography engine
   useEffect(() => {
     if (!iframeReady || done || paused) return;
@@ -419,6 +437,11 @@ export function GuidedDemoPlayer({ fullViewport = false }: { fullViewport?: bool
           <Link href="/app/" className={styles.openAppLink} data-testid="demo-open-free-app">
             Plataforma livre ↗
           </Link>
+          {!fullViewport && (
+            <a href="#simulador" className={styles.quietLink} data-testid="demo-jump-audit">
+              Auditoria ↓
+            </a>
+          )}
         </div>
       </header>
 
