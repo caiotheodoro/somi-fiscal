@@ -9,14 +9,14 @@ Python stdlib only. Reads two files and writes four SVGs into docs/assets/:
 * public/data/eval-scorecard.json -> fig-scorecard-light.svg, fig-scorecard-dark.svg
 
 No value is typed here. The hero takes the transition schedule from the proof
-steps of one preset: ten dots per year, solid once the new tax has taken that
-tenth, a ring while the old one still holds it. The figure prints each accuracy
-with the digits the scorecard carries. Rerunning on unchanged artifacts leaves
-the files byte-identical.
+steps of one preset: ten dots per year, lit once the new tax has taken that
+tenth. The figure prints each accuracy with the digits the scorecard carries.
+Rerunning on unchanged artifacts leaves the files byte-identical.
 """
 from __future__ import annotations
 
 import json
+import math
 from decimal import Decimal
 from pathlib import Path
 
@@ -24,10 +24,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "public" / "data"
 OUT = ROOT / "docs" / "assets"
 
-# Palette (public/brand/tokens/somi-tokens.json). Red is the Somi mark only.
+# Tone ladder (docs/brand.md). Large fills take a quiet tone in both themes; the
+# loud tone is kept for lines, words and small marks. "core" is the lit dot as a
+# share of the full dot and "thin" scales strokes: light marks on a dark page
+# look heavier, so the dark file draws them a little smaller.
 THEMES = {
-    "light": {"ink": "#111111", "muted": "#666660", "rule": "#e0e0d8"},
-    "dark": {"ink": "#fffff5", "muted": "#9a9a90", "rule": "#3d3d38"},
+    "light": {"loud": "#111111", "mass": "#d9d8cb", "mid": "#b9b8ab", "muted": "#666660", "core": 0.70, "thin": 1.0},
+    "dark": {"loud": "#fffff5", "mass": "#2f3742", "mid": "#4d5662", "muted": "#9a9a90", "core": 0.64, "thin": 0.9},
 }
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
@@ -37,21 +40,22 @@ def num(v: float) -> str:
 
 
 # ------------------------------------------------------------------ hero
-# The Somi dot and lean, from the mark: diameter 29.88 on a 36 pitch, each row
-# shifted 8.64 to the right of the row below. Test-year amounts (2026 to 2028)
-# are smaller than one dot and are not drawn.
-PITCH = 36.0
-RADIUS = 14.94
-LEAN = 8.64
-RING = 5.0
+# The Somi dot and lean, from the mark (diameter 29.88 on a 36 pitch, each row
+# 8.64 to the right of the row below), scaled to a 22 pitch. Test-year amounts
+# (2026 to 2028) are smaller than one dot and are not drawn.
+HERO_WIDTH = 880
+PITCH = 22.0
+RADIUS = PITCH * 14.94 / 36
+LEAN = PITCH * 8.64 / 36
 BLOCK_COLS, BLOCK_ROWS = 2, 5          # ten dots per year
-STRIDE = 3 * PITCH                      # two columns of dots, one empty
+STRIDE = 3.4 * PITCH                    # from one year to the next
+LABEL_SIZE, LABEL_GAP, MARGIN = 28.0, 14.0, 20.0
 PRESET_ID = "industria-moveis"
 OLD_FEDERAL_STEP = "LEI10637_10833_PIS_COFINS_NC"
 STEPDOWN_STEP = "EC132_ADCT128_STEPDOWN_2029_2032"
 DUAL_STEP = "LC214_ART12_POR_FORA"
 FULL_STEP = "EC132_2033_FULL_DUAL_VAT"
-YEAR_LABELS = ("2025", "2027", "2029", "2033")
+BANDS = ((1, "pis/cofins", "cbs"), (2, "icms/iss", "ibs"))      # schedule column, old taxes, new tax
 
 
 def read_schedule() -> list[tuple[int, int, int]]:
@@ -77,10 +81,10 @@ def read_schedule() -> list[tuple[int, int, int]]:
     return out
 
 
-def label(text: str, x: float, y: float, size: float, fill: str, anchor: str = "start") -> str:
+def label(text: str, x: float, y: float, fill: str, anchor: str = "start") -> str:
     """Outlined lowercase word; (x, y) is the left, right or centre of its baseline."""
     width, d = LABELS[text]
-    k = size / 100.0
+    k = LABEL_SIZE / 100.0
     if anchor == "end":
         x -= width * k
     elif anchor == "middle":
@@ -88,49 +92,59 @@ def label(text: str, x: float, y: float, size: float, fill: str, anchor: str = "
     return f'<path fill="{fill}" transform="translate({num(x)} {num(y - 101 * k)}) scale({num(k)})" d="{d}"/>'
 
 
+def dots(points: list[tuple[float, float]], radius: float) -> str:
+    return "".join(f'<circle cx="{num(x)}" cy="{num(y)}" r="{num(radius)}"/>' for x, y in points)
+
+
 def hero(theme: str, schedule: list[tuple[int, int, int]]) -> str:
+    """Grid: old names | one leaning block per year | new names, and one baseline of years below."""
     c = THEMES[theme]
-    size, pad, gap = 40.0, 4.0, 22.0
-    left = pad + LABELS["pis/cofins"][0] * size / 100 + gap
-    bands = ((BLOCK_ROWS + 1, 1, "pis/cofins", "cbs"), (0, 2, "icms/iss", "ibs"))   # first row, schedule column, old, new
-    rows = 2 * BLOCK_ROWS + 1
-    bottom = pad + (rows - 1) * PITCH + RADIUS        # centre line of the lowest row
-    span = (len(schedule) - 1) * STRIDE + (BLOCK_COLS - 1) * PITCH + 2 * RADIUS
-    width = left + span + (rows - 1) * LEAN + gap + LABELS["cbs"][0] * size / 100 + pad
-    height = bottom + RADIUS + 16 + size * 0.74 + pad
-    old, new = [], []
-    words = []
-    for first, col, old_name, new_name in bands:
+    k = LABEL_SIZE / 100.0
+    old_width = max(LABELS[old][0] for _, old, _ in BANDS) * k
+    new_width = max(LABELS[new][0] for _, _, new in BANDS) * k
+    span = (len(schedule) - 1) * STRIDE + (BLOCK_COLS - 1) * PITCH + 2 * RADIUS + (BLOCK_ROWS - 1) * LEAN
+    side = (HERO_WIDTH - (old_width + LABEL_GAP + span + LABEL_GAP + new_width)) / 2
+    if side < MARGIN:
+        raise SystemExit("hero: the year blocks no longer fit between the labels")
+    left = side + old_width + LABEL_GAP                 # left edge of the lowest row of every band
+    band_height = (BLOCK_ROWS - 1) * PITCH
+    seats, lit, words = [], [], []
+    for b, (col, old_name, new_name) in enumerate(BANDS):
+        floor = MARGIN + RADIUS + band_height + b * (band_height + 2 * PITCH)     # centre line of the band's lowest row
         for i, entry in enumerate(schedule):
             for n in range(BLOCK_COLS * BLOCK_ROWS):
-                r = first + n // BLOCK_COLS
-                cx = left + RADIUS + i * STRIDE + (n % BLOCK_COLS) * PITCH + r * LEAN
-                cy = bottom - r * PITCH
+                r = n // BLOCK_COLS
+                point = (left + RADIUS + i * STRIDE + (n % BLOCK_COLS) * PITCH + r * LEAN, floor - r * PITCH)
+                seats.append(point)
                 if n < entry[col]:
-                    new.append(f'<circle cx="{num(cx)}" cy="{num(cy)}" r="{num(RADIUS)}"/>')
-                else:
-                    old.append(f'<circle cx="{num(cx)}" cy="{num(cy)}" r="{num(RADIUS - RING / 2)}"/>')
-        mid = bottom - (first + BLOCK_ROWS // 2) * PITCH + size * 0.25
-        words.append(label(old_name, left + first * LEAN - gap, mid, size, c["muted"], "end"))
-        words.append(label(new_name, left + span + (first + BLOCK_ROWS - 1) * LEAN + gap, mid, size, c["ink"]))
+                    lit.append(point)
+        mid = floor - band_height / 2 + LABEL_SIZE * 0.25
+        words.append(label(old_name, left - LABEL_GAP, mid, c["muted"], "end"))
+        words.append(label(new_name, left + span + LABEL_GAP, mid, c["loud"]))
+    # Years that get a number: the first, the last, and the year each new tax first takes a dot.
+    marked = {schedule[0][0], schedule[-1][0]}
+    marked.update(next(e[0] for e in schedule if e[col]) for col, _, _ in BANDS)
+    baseline = floor + RADIUS + 16 + LABEL_SIZE * 0.745
     for i, entry in enumerate(schedule):
-        if str(entry[0]) in YEAR_LABELS:
-            x = left + i * STRIDE + ((BLOCK_COLS - 1) * PITCH + 2 * RADIUS) / 2
-            words.append(label(str(entry[0]), x, bottom + RADIUS + 16 + size * 0.72, size, c["muted"], "middle"))
-    first_year, last_year = schedule[0][0], schedule[-1][0]
-    title = (f"Transição de {first_year} a {last_year} em pontos: PIS/Cofins dá lugar à CBS e ICMS/ISS dá lugar ao IBS, "
-             "dez pontos por ano, conforme o cronograma do motor.")
+        if entry[0] in marked:
+            x = left + RADIUS + i * STRIDE + (BLOCK_COLS - 1) * PITCH / 2
+            words.append(label(str(entry[0]), x, baseline, c["muted"], "middle"))
+    height = math.ceil(baseline + MARGIN)
+    years = sorted(marked)
+    title = (f"Calendário de {years[0]} a {years[-1]} em pontos, dez por ano, conforme o cronograma do motor: "
+             f"a CBS ocupa o lugar de PIS/Cofins a partir de {years[1]} e o IBS ocupa o de ICMS/ISS aos poucos, de {years[2]} a {years[-1]}.")
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {num(width)} {num(height)}" role="img">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {HERO_WIDTH} {height}" role="img">'
         f"<title>{title}</title>\n"
-        f'<g fill="none" stroke="{c["muted"]}" stroke-width="{num(RING)}">{"".join(old)}</g>\n'
-        f'<g fill="{c["ink"]}">{"".join(new)}</g>\n'
+        f'<g fill="{c["mass"]}">{dots(seats, RADIUS)}</g>\n'
+        f'<g fill="{c["loud"]}">{dots(lit, RADIUS * c["core"])}</g>\n'
         + "\n".join(words) + "\n</svg>\n"
     )
 
 
 # ------------------------------------------------------------------ figure
 ARMS = ("arm0_parametric", "arm1b_oracle_statute")      # without the law, with the full law text in the prompt
+ARM_HEADS = ("sem lei", "com a lei")
 
 
 def read_scorecard():
@@ -157,37 +171,43 @@ def percent(share: Decimal) -> str:
 
 
 def figure(theme: str, metric_label: str, sizes: list[int], pairs: dict) -> str:
+    """Columns: model and split | track from zero to the engine line | one right-aligned number column per arm."""
     c = THEMES[theme]
-    width, x0, x1, top, step, fs = 760, 230, 716, 80, 62, 20
-    height = top + step * (len(pairs) - 1) + 34
+    width, x0, x1, top, step, fs = 760, 214, 520, 82, 60, 20
+    cols = (634, width)                                 # right edge of each number column
+    last = top + step * (len(pairs) - 1)
+    height = last + 72
+    w = num(2 * c["thin"])
 
     def x(share: Decimal) -> float:
         return x0 + float(share) * (x1 - x0)
 
-    t = [f'<g font-family="{SANS}" font-size="{fs}">']
-    t.append(f'<circle cx="10" cy="17" r="7" fill="none" stroke="{c["ink"]}" stroke-width="2.5"/>'
-             f'<text x="26" y="24" fill="{c["ink"]}">sem lei</text>'
-             f'<circle cx="124" cy="17" r="8.25" fill="{c["ink"]}"/>'
-             f'<text x="140" y="24" fill="{c["ink"]}">com a lei no prompt</text>'
-             f'<path d="M352 9v16" stroke="{c["muted"]}" stroke-width="2.5"/>'
-             f'<text x="364" y="24" fill="{c["muted"]}">demais execuções</text>'
-             f'<text x="{width}" y="24" text-anchor="end" fill="{c["ink"]}">motor (referência)</text>'
-             f'<path d="M{x1} 36V{height}" stroke="{c["ink"]}" stroke-width="2.5"/>')
+    ring = f'r="6" fill="none" stroke="{c["muted"]}" stroke-width="{w}"'
+    solid = f'r="7" fill="{c["loud"]}"'
+    t = [f'<g font-family="{SANS}" font-size="{fs}" style="font-variant-numeric:tabular-nums">']
+    t.append(f'<text x="{x1 - 12}" y="24" text-anchor="end" fill="{c["loud"]}">motor (referência)</text>'
+             f'<path d="M{x1} 6V{last + 26}" stroke="{c["loud"]}" stroke-width="{w}"/>'
+             f'<circle cx="{cols[0] - 80}" cy="17" {ring}/>'
+             f'<text x="{cols[0]}" y="24" text-anchor="end" fill="{c["muted"]}">{ARM_HEADS[0]}</text>'
+             f'<circle cx="{cols[1] - 102}" cy="17" {solid}/>'
+             f'<text x="{cols[1]}" y="24" text-anchor="end" fill="{c["loud"]}">{ARM_HEADS[1]}</text>')
     for i, ((model, split), slot) in enumerate(pairs.items()):
         y = top + i * step
         a, b = (slot["main"][arm] for arm in ARMS)
         xa, xb = x(a), x(b)
-        t.append(f'<text x="0" y="{y - 3}" fill="{c["ink"]}">{model.split("/")[-1]}</text>'
+        t.append(f'<text x="0" y="{y - 4}" fill="{c["loud"]}">{model.split("/")[-1]}</text>'
                  f'<text x="0" y="{y + 20}" fill="{c["muted"]}">{split}</text>')
-        t.append(f'<path d="M{x0} {y}H{num(xa - 7)}M{num(xb)} {y}H{x1}" stroke="{c["rule"]}" stroke-width="2"/>'
-                 f'<path d="M{num(xa + 7)} {y}H{num(xb)}" stroke="{c["ink"]}" stroke-width="2.5"/>'
-                 f'<circle cx="{num(xa)}" cy="{y}" r="7" fill="none" stroke="{c["ink"]}" stroke-width="2.5"/>'
-                 f'<circle cx="{num(xb)}" cy="{y}" r="8.25" fill="{c["ink"]}"/>')
-        ticks = "".join(f"M{num(x(v))} {y + 13}v10" for arm in ARMS for v in slot["other"][arm])
+        t.append(f'<path d="M{x0} {y}H{num(xa - 6)}M{num(xb)} {y}H{x1}" stroke="{c["mass"]}" stroke-width="{w}"/>'
+                 f'<path d="M{num(xa + 6)} {y}H{num(xb)}" stroke="{c["mid"]}" stroke-width="{w}"/>'
+                 f'<circle cx="{num(xa)}" cy="{y}" {ring}/>'
+                 f'<circle cx="{num(xb)}" cy="{y}" {solid}/>')
+        ticks = "".join(f"M{num(x(v))} {y + 12}v9" for arm in ARMS for v in slot["other"][arm])
         if ticks:
-            t.append(f'<path d="{ticks}" stroke="{c["muted"]}" stroke-width="2.5"/>')
-        t.append(f'<text x="{num(xa)}" y="{y - 16}" text-anchor="middle" fill="{c["ink"]}">{percent(a)}</text>'
-                 f'<text x="{num(xb)}" y="{y - 16}" text-anchor="middle" fill="{c["ink"]}">{percent(b)}</text>')
+            t.append(f'<path d="{ticks}" stroke="{c["muted"]}" stroke-width="{w}"/>')
+        t.append(f'<text x="{cols[0]}" y="{y + 7}" text-anchor="end" fill="{c["muted"]}">{percent(a)}</text>'
+                 f'<text x="{cols[1]}" y="{y + 7}" text-anchor="end" fill="{c["loud"]}">{percent(b)}</text>')
+    t.append(f'<path d="M{x0 + 1} {height - 22}v9" stroke="{c["muted"]}" stroke-width="{w}"/>'
+             f'<text x="{x0 + 12}" y="{height - 10}" fill="{c["muted"]}">demais execuções</text>')
     t.append("</g>")
     per_run = " ou ".join(str(n) for n in sizes)
     title = (f"{metric_label} por execução gravada do piloto, sem lei e com a lei no prompt, "

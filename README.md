@@ -13,7 +13,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Linha do tempo de 2025 a 2033 em pontos: no cronograma do motor, PIS/Cofins dá lugar à CBS em 2027 e ICMS/ISS dá lugar ao IBS de 2029 a 2033." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Calendário de 2025 a 2033 em pontos, dez por ano, no cronograma do motor: na faixa de cima a CBS ocupa o lugar de PIS/Cofins a partir de 2027; na de baixo o IBS ocupa o de ICMS/ISS aos poucos, de 2029 a 2033." width="880">
   </picture>
 </p>
 
@@ -27,7 +27,12 @@
 - **Preprint complementar (SPED, acesso aberto):** https://doi.org/10.5281/zenodo.24697525
 - **Vídeo de demonstração (PT-BR, ≤ 3 min):** _[adicionar URL pública do YouTube antes do envio final]_
 
-![Somi Fiscal — Simulador 2025–2033](docs/assets/somi-fiscal-preview.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/somi-fiscal-preview-dark.png">
+    <img src="docs/assets/somi-fiscal-preview.png" alt="Tela do Somi Fiscal, simulador 2025–2033" width="880">
+  </picture>
+</p>
 
 ## Evidência medida (dois domínios fiscais brasileiros)
 
