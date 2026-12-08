@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img"><title>Acerto ao centavo por execução gravada do piloto, sem lei e com a lei no prompt, 110 itens por execução. A linha à direita é o motor, referência da métrica.</title>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20">
+<circle cx="10" cy="17" r="7" fill="none" stroke="#111111" stroke-width="2.5"/><text x="26" y="24" fill="#111111">sem lei</text><circle cx="124" cy="17" r="8.25" fill="#111111"/><text x="140" y="24" fill="#111111">com a lei no prompt</text><path d="M352 9v16" stroke="#666660" stroke-width="2.5"/><text x="364" y="24" fill="#666660">demais execuções</text><text x="760" y="24" text-anchor="end" fill="#111111">motor (referência)</text><path d="M716 36V300" stroke="#111111" stroke-width="2.5"/>
+<text x="0" y="77" fill="#111111">deepseek-v4.1-flash</text><text x="0" y="100" fill="#666660">dev</text>
+<path d="M230 80H448.31M596.69 80H716" stroke="#e0e0d8" stroke-width="2"/><path d="M462.31 80H596.69" stroke="#111111" stroke-width="2.5"/><circle cx="455.31" cy="80" r="7" fill="none" stroke="#111111" stroke-width="2.5"/><circle cx="596.69" cy="80" r="8.25" fill="#111111"/>
+<text x="455.31" y="64" text-anchor="middle" fill="#111111">46,36%</text><text x="596.69" y="64" text-anchor="middle" fill="#111111">75,45%</text>
+<text x="0" y="139" fill="#111111">deepseek-v4.1-flash</text><text x="0" y="162" fill="#666660">val_cal</text>
+<path d="M230 142H430.67M618.8 142H716" stroke="#e0e0d8" stroke-width="2"/><path d="M444.67 142H618.8" stroke="#111111" stroke-width="2.5"/><circle cx="437.67" cy="142" r="7" fill="none" stroke="#111111" stroke-width="2.5"/><circle cx="618.8" cy="142" r="8.25" fill="#111111"/>
+<path d="M464.15 155v10M455.31 155v10M455.31 155v10M450.89 155v10M627.65 155v10M614.38 155v10M618.8 155v10M636.49 155v10" stroke="#666660" stroke-width="2.5"/>
+<text x="437.67" y="126" text-anchor="middle" fill="#111111">42,73%</text><text x="618.8" y="126" text-anchor="middle" fill="#111111">80,00%</text>
+<text x="0" y="201" fill="#111111">glm-5.3-flash</text><text x="0" y="224" fill="#666660">val_cal</text>
+<path d="M230 204H337.89M477.42 204H716" stroke="#e0e0d8" stroke-width="2"/><path d="M351.89 204H477.42" stroke="#111111" stroke-width="2.5"/><circle cx="344.89" cy="204" r="7" fill="none" stroke="#111111" stroke-width="2.5"/><circle cx="477.42" cy="204" r="8.25" fill="#111111"/>
+<text x="344.89" y="188" text-anchor="middle" fill="#111111">23,64%</text><text x="477.42" y="188" text-anchor="middle" fill="#111111">50,91%</text>
+<text x="0" y="263" fill="#111111">qwen3.8-flash</text><text x="0" y="286" fill="#666660">val_cal</text>
+<path d="M230 266H390.91M574.62 266H716" stroke="#e0e0d8" stroke-width="2"/><path d="M404.91 266H574.62" stroke="#111111" stroke-width="2.5"/><circle cx="397.91" cy="266" r="7" fill="none" stroke="#111111" stroke-width="2.5"/><circle cx="574.62" cy="266" r="8.25" fill="#111111"/>
+<text x="397.91" y="250" text-anchor="middle" fill="#111111">34,55%</text><text x="574.62" y="250" text-anchor="middle" fill="#111111">70,91%</text>
+</g>
+</svg>
